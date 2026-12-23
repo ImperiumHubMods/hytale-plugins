@@ -1,5 +1,3 @@
-<img src="icone.png" alt="" width="96" align="right">
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumReino — live-data holograms and a Realm Guide on its own screen

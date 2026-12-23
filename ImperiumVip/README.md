@@ -1,5 +1,3 @@
-<img src="icone.png" alt="" width="96" align="right">
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumVip — Passe VIP com prazo no LuckPerms, avisos, bônus, tag no chat e vagas reservadas

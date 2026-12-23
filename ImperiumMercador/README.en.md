@@ -1,5 +1,3 @@
-<img src="icone.png" alt="" width="96" align="right">
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumMercador — the chest that sells by itself, plus a Tailor of mob outfits

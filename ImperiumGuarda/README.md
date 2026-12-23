@@ -1,5 +1,3 @@
-<img src="icone.png" alt="" width="96" align="right">
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumGuarda — escada de punições do anticheat, áreas sem voo e marca de combate

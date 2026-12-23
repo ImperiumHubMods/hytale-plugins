@@ -1,5 +1,3 @@
-<img src="icone.png" alt="" width="96" align="right">
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumTempo — ranking de tempo ativo por dia, semana e mês, com prêmios e Mural dos Campeões

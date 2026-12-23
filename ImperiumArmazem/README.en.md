@@ -1,5 +1,3 @@
-<img src="icone.png" alt="" width="96" align="right">
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumArmazem — virtual clan storage, with screen, search and selling

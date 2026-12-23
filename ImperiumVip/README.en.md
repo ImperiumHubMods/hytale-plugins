@@ -1,5 +1,3 @@
-<img src="icone.png" alt="" width="96" align="right">
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumVip — time-limited VIP Pass on LuckPerms, reminders, bonus, chat tag and reserved slots

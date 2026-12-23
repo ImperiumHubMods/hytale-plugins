@@ -1,5 +1,3 @@
-<img src="icone.png" alt="" width="96" align="right">
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumBanco — banco pessoal com extrato, limite por rank e rendimento controlado

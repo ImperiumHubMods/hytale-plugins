@@ -1,5 +1,3 @@
-<img src="icone.png" alt="" width="96" align="right">
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumVotos — recompensas por voto, voto offline, festa de votos, sequência e ranking mensal
