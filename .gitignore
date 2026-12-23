@@ -1,0 +1,6 @@
+*.jar
+*.zip
+sql/
+configs-producao/
+__pycache__/
+.env*

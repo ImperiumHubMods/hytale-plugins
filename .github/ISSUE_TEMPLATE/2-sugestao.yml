@@ -1,0 +1,56 @@
+name: "Sugerir melhoria / Suggest an improvement"
+description: "Ideia de recurso ou melhoria / Feature or improvement idea"
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: "Plugin"
+      options:
+        - "Novo plugin / New plugin"
+        - ImperiumArmazem
+        - ImperiumAventura
+        - ImperiumBanco
+        - ImperiumClas
+        - ImperiumCompeticao
+        - ImperiumCore
+        - ImperiumDiscord
+        - ImperiumEspaco
+        - ImperiumEssentials
+        - ImperiumFiltro
+        - ImperiumForja
+        - ImperiumFrascos
+        - ImperiumGeradores
+        - ImperiumGuarda
+        - ImperiumHistoria
+        - ImperiumIdioma
+        - ImperiumInvasao
+        - ImperiumLive
+        - ImperiumMercador
+        - ImperiumMissoes
+        - ImperiumPortal
+        - ImperiumRankup
+        - ImperiumRegistro
+        - ImperiumReino
+        - ImperiumReliquias
+        - ImperiumSorte
+        - ImperiumTempo
+        - ImperiumTerreno
+        - ImperiumTesouros
+        - ImperiumTumulo
+        - ImperiumVigia
+        - ImperiumVip
+        - ImperiumVotos
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: "Versão que você usa / Version you use"
+      placeholder: "1.2.3"
+  - type: textarea
+    id: ideia
+    attributes:
+      label: "Sua ideia / Your idea"
+    validations:
+      required: true
