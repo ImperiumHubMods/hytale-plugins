@@ -11,6 +11,7 @@ Achou uma falha de segurança (duplicação de itens ou dinheiro, permissão con
 
 Respondemos em até 3 dias úteis. Só divulgue depois que a correção for publicada.
 Versão coberta: a mais recente de cada plugin.
+Dúvidas de uso (não de segurança): [Discord](https://discord.gg/h6AZN8qkQm). Bugs comuns: Issues.
 
 ## English
 
@@ -23,3 +24,4 @@ Found a security issue (item or money duplication, permission bypass, data leak)
 
 We reply within 3 business days. Please disclose only after the fix is published.
 Supported version: the latest of each plugin.
+Usage questions (not security): [Discord](https://discord.gg/h6AZN8qkQm). Regular bugs: Issues.

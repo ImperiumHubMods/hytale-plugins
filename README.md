@@ -4,6 +4,8 @@
 
 **Português** · [English](README.en.md)
 
+[💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+
 Plugins para servidores de Hytale, em português e inglês. Aqui ficam os downloads, os manuais e o suporte.
 
 ## Plugins
@@ -63,6 +65,7 @@ Uso grátis em qualquer servidor. Proibido revender ou redistribuir, original ou
 
 ## Contato
 
-- Problemas e sugestões: [Issues](https://github.com/ImperiumHubMods/hytale-plugins/issues)
+- Dúvidas, ajuda e novidades: [Discord](https://discord.gg/h6AZN8qkQm)
+- Problemas (bugs) e sugestões: [Issues](https://github.com/ImperiumHubMods/hytale-plugins/issues)
 - Falhas de segurança: contato@imperiumhub.com.br ([SECURITY.md](SECURITY.md))
 - Site: [imperiumhub.com.br](https://imperiumhub.com.br) · CurseForge: em breve

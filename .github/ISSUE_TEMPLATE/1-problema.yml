@@ -5,7 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Falha de segurança não vai aqui: veja o SECURITY.md. / Security issues do not belong here: see SECURITY.md.
+        Aqui é para bug. Dúvida ou ajuda: Discord (https://discord.gg/h6AZN8qkQm). Falha de segurança: veja o SECURITY.md.
+        This is for bugs. Questions or help: Discord (https://discord.gg/h6AZN8qkQm). Security issues: see SECURITY.md.
   - type: dropdown
     id: plugin
     attributes:
