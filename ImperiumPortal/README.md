@@ -6,7 +6,7 @@
 
 # ImperiumPortal — viagem aleatória segura por nível e capital protegida
 
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 

@@ -6,7 +6,7 @@
 
 # ImperiumPortal — safe level-based random travel and a protected capital
 
-> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 

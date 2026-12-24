@@ -6,7 +6,7 @@
 
 # ImperiumGuarda — anticheat punishment ladder, no-fly zones and combat tag
 
-> Version 1.2.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumGuarda is a companion to HyAntiCheat. The anticheat detects and corrects cheating; the guard decides **what to do with the

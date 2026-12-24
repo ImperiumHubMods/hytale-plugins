@@ -6,7 +6,7 @@
 
 # ImperiumClas — Declared Clan Wars, with time windows, banner sieges and prestige
 
-> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumClas turns **SimpleClaims** clans into factions that can **declare war** on each other. The leader declares (paying a cost),

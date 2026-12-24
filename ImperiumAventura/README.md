@@ -6,7 +6,7 @@
 
 # ImperiumAventura — Masmorra sem fim e Caçada às Elites com ranking semanal
 
-> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.5 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumAventura traz dois modos de aventura com ranking semanal.

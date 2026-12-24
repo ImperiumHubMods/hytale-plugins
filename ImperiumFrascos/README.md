@@ -6,7 +6,7 @@
 
 # ImperiumFrascos — frascos de experiência para o MMOSkillTree
 
-> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.5 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O Hytale não tem uma barra de XP "gastável". O ImperiumFrascos usa o XP de cada habilidade do mod **MMOSkillTree** (Mineração, Espadas, Ferraria, Construção…) e deixa o jogador **guardar XP de uma habilidade num frasco e despejar em outra**. Quem subiu Construção sem querer, por exemplo, pode levar parte disso para Espadas.

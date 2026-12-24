@@ -6,7 +6,7 @@
 
 # ImperiumVotos — vote rewards, offline votes, vote party, streaks and monthly ranking
 
-> Version 1.3.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.3.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Rewards players who vote for the server on server lists. The voting protocol (Votifier V1/V2, HTTP, validation and duplicates) is

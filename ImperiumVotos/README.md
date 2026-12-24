@@ -6,7 +6,7 @@
 
 # ImperiumVotos — recompensas por voto, voto offline, festa de votos, sequência e ranking mensal
 
-> Versão 1.3.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.3.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Recompensa quem vota no servidor nas listas de servidores. O protocolo de votação (Votifier V1/V2, HTTP, validação e duplicados) fica

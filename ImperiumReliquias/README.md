@@ -6,7 +6,7 @@
 
 # ImperiumReliquias — relíquias VIP: machado que derruba a árvore, cristal de XP, amuleto do domador e lanterna
 
-> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.5 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Dá aos jogadores com a permissão (pensado para o VIP) quatro **relíquias** com visual próprio, presas ao dono:

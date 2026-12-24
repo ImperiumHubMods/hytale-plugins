@@ -6,7 +6,7 @@
 
 # ImperiumCompeticao — Coliseu PvP 1x1, Temporadas e Gincana
 
-> Versão 1.2.6 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.7 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumCompeticao junta três modos de competição num plugin só, com uma tela de 4 abas (Coliseu, Temporada, Gincana e Hall).

@@ -6,7 +6,7 @@
 
 # ImperiumTumulo — túmulo seguro com lápide ao morrer, sem perder nem duplicar itens
 
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Quando o jogador morre, os itens dele (inventário, barra, armadura, utilidades, ferramentas e mochila) vão para um **túmulo** com uma

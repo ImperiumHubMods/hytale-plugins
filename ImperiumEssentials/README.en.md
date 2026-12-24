@@ -6,7 +6,7 @@
 
 # ImperiumEssentials — economy, chat, teleports, kits, Realm Menu and staff panel
 
-> Version 1.4.6 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.4.7 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumEssentials bundles in one plugin what a server uses every day: **money**, **chat with channels**, **teleports** (homes, warps,

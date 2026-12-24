@@ -6,7 +6,7 @@
 
 # ImperiumCompeticao — 1v1 PvP Colosseum, Seasons and Gymkhana
 
-> Version 1.2.6 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.7 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumCompeticao brings three competition modes into one plugin, with a 4-tab screen (Colosseum, Season, Gymkhana and Hall).

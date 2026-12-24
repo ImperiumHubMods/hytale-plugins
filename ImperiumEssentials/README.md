@@ -6,7 +6,7 @@
 
 # ImperiumEssentials — economia, chat, teleportes, kits, Menu do Reino e painel da equipe
 
-> Versão 1.4.6 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.4.7 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumEssentials reúne num só plugin o que um servidor usa todo dia: **dinheiro**, **chat com canais**, **teleportes** (casas,

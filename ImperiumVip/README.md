@@ -6,7 +6,7 @@
 
 # ImperiumVip — Passe VIP com prazo no LuckPerms, avisos, bônus, tag no chat e vagas reservadas
 
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Transforma um grupo do LuckPerms (padrão `vip`) num **Passe VIP com prazo**. Dar o Passe de novo **soma** os dias ao prazo que já

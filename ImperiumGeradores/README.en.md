@@ -6,7 +6,7 @@
 
 # ImperiumGeradores — lag-free creature generators with production caps
 
-> Version 1.2.5 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.6 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Hytale has no player "spawner". ImperiumGeradores adds **generator blocks** with their own look: each one produces the items of a creature (chicken, zombie, spirits, golems…) by rolling the **game's official drop table**, without spawning any creature. Zero entities, zero AI, zero farm lag.

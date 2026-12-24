@@ -6,7 +6,7 @@
 
 # ImperiumTerreno — opções avançadas para o terreno do clã (SimpleClaims)
 
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Dá ao dono de um clã do **SimpleClaims** opções avançadas que valem no terreno inteiro do clã, todas numa tela (`/terreno`): voar

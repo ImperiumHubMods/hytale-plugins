@@ -6,7 +6,7 @@
 
 # ImperiumReliquias — VIP relics: tree-felling axe, XP crystal, tamer's amulet and lantern
 
-> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.5 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Gives players with the permission (designed for VIPs) four **relics** with their own look, bound to their owner:

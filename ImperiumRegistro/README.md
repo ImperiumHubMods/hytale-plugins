@@ -6,7 +6,7 @@
 
 # ImperiumRegistro — registro de blocos, baús e itens com inspetor, pesquisa, desfazer com prévia e backup de inventário
 
-> Versão 1.1.0 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.1.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Saiba quem quebrou, colocou, tirou do baú ou matou — e desfaça com prévia. O Registro anota o que acontece no servidor num **diário

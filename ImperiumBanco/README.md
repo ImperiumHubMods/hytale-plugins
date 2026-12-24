@@ -6,7 +6,7 @@
 
 # ImperiumBanco — banco pessoal com extrato, limite por rank e rendimento controlado
 
-> Versão 1.2.5 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.6 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O Banco deixa o jogador **guardar dinheiro da carteira** numa conta só dele. O que está no banco **não aparece para ninguém**: rankings de

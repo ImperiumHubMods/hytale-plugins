@@ -6,7 +6,7 @@
 
 # ImperiumFrascos — experience flasks for MMOSkillTree
 
-> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.5 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Hytale has no "spendable" XP bar. ImperiumFrascos uses the per-skill XP of the **MMOSkillTree** mod (Mining, Swords, Smithing, Building…) and lets players **store XP from one skill in a flask and pour it into another**. Someone who levelled Building by accident, for example, can move part of it to Swords.

@@ -6,7 +6,7 @@
 
 # ImperiumIdioma — server console and fixed messages in Portuguese
 
-> Version 1.1.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.1.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 

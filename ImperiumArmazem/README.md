@@ -6,7 +6,7 @@
 
 # ImperiumArmazem — armazém virtual do clã, com tela, busca e venda
 
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O Armazém é um **núcleo** (um bloco especial) que o dono do clã coloca no terreno do clã (SimpleClaims). Ele guarda itens num

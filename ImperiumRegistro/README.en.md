@@ -6,7 +6,7 @@
 
 # ImperiumRegistro — block, container and item logging with inspector, lookup, previewed rollback and inventory backups
 
-> Version 1.1.0 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.1.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Find out who broke, placed, took from a chest or killed — and undo it with a preview. ImperiumRegistro logs what happens on the server

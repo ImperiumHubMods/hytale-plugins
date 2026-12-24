@@ -6,7 +6,7 @@
 
 # ImperiumDiscord — a complete bridge between your server and Discord
 
-> Version 1.2.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumDiscord connects your server to a Discord server through **your own bot**, with no heavy library (Discord REST API and Gateway

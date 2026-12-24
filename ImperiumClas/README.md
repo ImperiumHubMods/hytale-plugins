@@ -6,7 +6,7 @@
 
 # ImperiumClas — Guerra de Clãs declarada, com janelas, cerco ao estandarte e prestígio
 
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumClas transforma os clãs do **SimpleClaims** em facções que podem **declarar guerra** umas às outras. O líder declara

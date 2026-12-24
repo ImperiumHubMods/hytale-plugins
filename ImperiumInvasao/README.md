@@ -6,7 +6,7 @@
 
 # ImperiumInvasao — chefe cooperativo em hora marcada, com clima de guerra, hordas, placar justo e prêmios
 
-> Versão 1.3.0 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.3.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 A Invasão do Reino é um evento de chefe cooperativo que acontece sozinho em horários marcados (padrão: sexta e sábado às 21h). O

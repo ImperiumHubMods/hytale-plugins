@@ -6,7 +6,7 @@
 
 # ImperiumInvasao — scheduled co-op boss event with a war mood, hordes, a fair scoreboard and rewards
 
-> Version 1.3.0 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.3.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 The Realm Invasion is a co-op boss event that runs on its own at scheduled times (default: Friday and Saturday at 21:00). The server

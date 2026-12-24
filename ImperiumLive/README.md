@@ -6,7 +6,7 @@
 
 # ImperiumLive — câmera automática para transmissões ao vivo
 
-> Versão 1.0.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.0.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumLive transforma uma conta da equipe numa câmera de transmissão. Ao ligar, a conta entra no modo espectador nativo do Hytale (o mesmo do `/spectate`), fica invisível para os jogadores e passa a acompanhar, em terceira pessoa, um jogador sorteado. A cada intervalo (60 s por padrão) a câmera troca para outro jogador, se houver.

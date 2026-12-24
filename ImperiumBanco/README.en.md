@@ -6,7 +6,7 @@
 
 # ImperiumBanco — personal bank with statement, per-rank limit and controlled interest
 
-> Version 1.2.5 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.6 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 The Bank lets players **store money from their wallet** in an account of their own. What is in the bank **is hidden from everyone**:

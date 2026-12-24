@@ -6,7 +6,7 @@
 
 # ImperiumGuarda — escada de punições do anticheat, áreas sem voo e marca de combate
 
-> Versão 1.2.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumGuarda é um complemento do HyAntiCheat. O anticheat detecta e corrige trapaças; a guarda decide **o que fazer com o jogador**,

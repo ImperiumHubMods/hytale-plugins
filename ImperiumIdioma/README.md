@@ -6,7 +6,7 @@
 
 # ImperiumIdioma — console e mensagens fixas do servidor em português
 
-> Versão 1.1.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.1.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 

@@ -6,7 +6,7 @@
 
 # ImperiumLive — automatic camera for live streams
 
-> Version 1.0.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.0.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumLive turns a staff account into a streaming camera. When turned on, the account enters Hytale's native spectator mode (the same one used by `/spectate`), becomes invisible to players and follows a randomly picked player in third person. Every interval (60 s by default) the camera switches to another player, if there is one.

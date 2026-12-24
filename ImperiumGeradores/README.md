@@ -6,7 +6,7 @@
 
 # ImperiumGeradores — geradores de criaturas sem lag e com teto de produção
 
-> Versão 1.2.5 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.6 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O Hytale não tem "spawner" para o jogador. O ImperiumGeradores cria **blocos geradores** com visual próprio: cada um produz os itens de uma criatura (galinha, zumbi, espíritos, golens…) sorteando a **tabela de drop oficial do jogo**, sem fazer nenhuma criatura nascer. Zero entidade, zero IA, zero lag de fazenda.
