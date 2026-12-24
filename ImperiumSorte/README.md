@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumSorte — Blocos da Sorte com prêmios, pegadinhas e teto anti-abuso

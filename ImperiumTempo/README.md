@@ -4,7 +4,7 @@
 
 # ImperiumTempo — ranking de tempo ativo, coroação semanal (Top do Reino), prêmios e Mural dos Campeões
 
-> Versão 1.3.0 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.3.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Conta quanto tempo cada jogador joga de verdade, só o tempo **ativo**. Mexer a câmera, andar, quebrar ou colocar bloco, fabricar e
@@ -241,6 +241,7 @@ extras é "o comando terminou sem erro" (o Hytale não devolve a resposta do con
 - **Sem banco funciona?** Sim. O banco é só uma cópia para site.
 
 ## Histórico de versões
+- **1.3.1** (23/12/2026) — valores na moeda do servidor (símbolo do ImperiumCore 1.4.4+; com Core antigo, "$"); linha do site no `/tempoadm status` no idioma de quem pede.
 - **1.3.0** (23/12/2026) — Coroação semanal / Top do Reino: rankings online, ativo, missões e criaturas, pontos por posição, cerimônia
   (anúncio, título e som para todos) e prêmios por operação única com a classificação gravada antes; aba Top do Reino e `/tempo reino`.
 - **1.2.3** — banco opcional de verdade (`banco.ligado`, padrão `false`; config antigo migra sozinho); exige ImperiumCore 1.4.3+.

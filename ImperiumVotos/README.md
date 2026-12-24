@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumVotos — recompensas por voto, voto offline, festa de votos, sequência e ranking mensal
@@ -200,6 +202,7 @@ momento não é paga e o teste/festa forçada ficam recusados; contagem, ranking
   servidor de testes.
 
 ## Histórico de versões
+- **1.3.4** (23/12/2026) — `/votosadmin status` e `recarregar` nos dois idiomas (no idioma de quem pediu).
 - **1.3.3** (23/12/2026) — textos e valores padrão neutros (sem o nome, site ou loja do servidor de origem — o seu vai no config e em `idiomas/`).
 - **1.3.2** — opções editáveis no painel de configurações do ImperiumCore 1.4+.
 - **1.3.1** — revisão de segurança: recompensa guardada só sai da lista quando a prova é gravada; economia conferida; teste só com

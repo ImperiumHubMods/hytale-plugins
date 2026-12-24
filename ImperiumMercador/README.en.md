@@ -1,8 +1,10 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumMercador — the chest that sells by itself, and the Tailor of mob outfits
 
-> Version 1.3.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.3.5 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 The **Merchant Chest** is a chest with its own look that **sells its contents by itself** at the sell price of the server shop
@@ -130,10 +132,10 @@ the settings panel).
 | Option | Default | What it does |
 |---|---|---|
 | `ligado` | `true` | Turns the Tailor on |
-| `comandoLoja` | `shop select main 5` | Command run as the player by the "Clothing shop" button — **point it to YOUR shop's clothing category** (empty = no button) |
+| `comandoLoja` | empty (no button) | Command run as the player by the "Clothing shop" button — **point it to YOUR shop's clothing category** (empty = no button) |
 | `fuso` | `America/Sao_Paulo` | Time zone for the weekly reset (Monday 00:00) |
 | `vitrinePorSemana` | `6` | How many pool trades show each week (0–12) |
-| `semente` | factory text | Seed of the weekly draw — **change it to any text of yours** for a different showcase |
+| `semente` | `padrao` | Seed of the weekly draw — **change it to any text of yours** for a different showcase |
 | `limitePadraoSemana` | `2` | Times per player per trade per week (0–64) |
 | `permitirTestes` | `false` | Enables `/alfaiateadm teste` |
 | `fixas[]` / `vitrine[]` | 3 scraps / 22 trades | Each trade: `id` (a-z, 0-9 and -), `tema`, `peso` (draw weight), `limiteSemana` (-1 = use the default; 0 = no limit), `saida` {item, qtd}, `entrada[]` |
@@ -259,6 +261,7 @@ items from nearby chests would pull from this one too.
 - **My outfit wasn't accepted in a trade.** Enchanted, named, forged, worn-out or equipped pieces don't count as payment.
 
 ## Version history
+- **1.3.5** (2026-12-23) — amounts in the server currency (symbol from ImperiumCore 1.4.4+; with an older Core, "$"); `/mercadoradm status`, `recarregar` and `simular` in the language of whoever asks (pt-BR and en-US); Tailor hint without paths from the original server; factory Tailor with an empty `comandoLoja` (no button) and `semente` = `padrao`.
 - **1.3.4** (2026-12-23) — truly optional database: `banco.ligado` key (factory default `false`; old configs migrate on their own,
   keeping what they used); requires ImperiumCore 1.4.3+; texts and defaults without the origin server's name.
 - **1.3.2** — options editable in the ImperiumCore 1.4+ settings panel; permissions in the catalog and LuckPerms.

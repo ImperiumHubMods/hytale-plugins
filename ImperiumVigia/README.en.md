@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumVigia — staff AI agents connected to the server, safely and with human approval
@@ -127,7 +129,7 @@ File: `mods/ImperiumHub_ImperiumVigia/config.json` (written owner-only). Reload:
 | `limites.textoMax` | `200` | Maximum length of sent texts (20–500) |
 | `limites.filaEventos` | `5000` | Events kept in the live queue (100–50000) |
 | `limites.longPollPorAgente` | `2` | Simultaneous long-polls per agent (1–4) |
-| `agentes` | two sample agents | Agent name (a-z, 0-9, `_`, `-`) → `ligado`. Replace with your agents' names |
+| `agentes` | one sample agent (`assistente`) | Agent name (a-z, 0-9, `_`, `-`) → `ligado`. Replace with your agents' names |
 | `acoes.avisar` / `privada` / `alerta` / `recarregar` | `true` | Level-2 actions |
 | `acoes.discord` | `false` | Reply on Discord (needs ImperiumDiscord and the channels filled in) |
 | `recarregar` | `vigia`, `registro` | Short name → **fixed** command line (the agent only picks the name) |
@@ -214,7 +216,7 @@ en-US.
 - **Can I expose the door to the internet?** Don't. It was made for the internal network, behind the IP list.
 
 ## Version history
-- **1.0.2** (2026-12-23) — factory `http.endereco` is now `127.0.0.1` (this machine only); existing configs keep their value.
+- **1.0.2** (2026-12-23) — factory `http.endereco` is now `127.0.0.1` (this machine only) and the sample agent is `assistente`; existing configs keep their values.
 - **1.0.1** (2026-12-23) — `config.json` editable in the ImperiumCore 1.4+ settings panel (sensitive options protected by
   `imperiumcore.config.comandos`; address, port, IPs and `laboratorio` kept off the screen); level-3 approval with the exact line and one
   argument per placeholder.

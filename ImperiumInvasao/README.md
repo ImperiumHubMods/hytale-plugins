@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumInvasao — chefe cooperativo em hora marcada, com clima de guerra, hordas, placar justo e prêmios
@@ -101,11 +103,11 @@ Arquivo: `mods/ImperiumHub_ImperiumInvasao/config.json`. Recarregar: `/invasaoad
 | `calendario.somGuerra` | `SFX_Gobliterator_Arena_Horn` | Som tocado para todos nos avisos do clima de guerra (vazio = sem) |
 | `calendario.minimoOnline` | `1` | Mínimo online; menos que isso adia |
 | `arena.mundo` | `default` | Mundo da arena |
-| `arena.x` / `arena.y` / `arena.z` | `797` / `108` / `478` | Centro da arena (exemplo; use `/invasaoadm arena`) |
+| `arena.x` / `arena.y` / `arena.z` | `null` | Centro da arena — vazio = spawn do mundo + 40 blocos em x; marque com `/invasaoadm arena` |
 | `arena.definida` | `false` | Marca se a arena foi definida em jogo |
 | `arena.raio` / `arena.altura` | `40` / `18` | Tamanho da arena |
 | `arena.portalNoSpawn` | `true` | Abre um portal no spawn |
-| `arena.spawnX` / `arena.spawnY` / `arena.spawnZ` | `757` / `108` / `478` | Posição do portal no spawn (exemplo; ajuste ao seu mapa) |
+| `arena.spawnX` / `arena.spawnY` / `arena.spawnZ` | `null` | Posição do portal — vazio = spawn do mundo |
 | `arena.segundosAbertura` | `90` | Tempo do portal aberto |
 | `arena.irLiberado` | `true` | Libera `/invasao ir` |
 | `arena.chunksCarregados` | `2` | Raio de trechos do mapa mantidos carregados |
@@ -149,8 +151,8 @@ Arquivo: `mods/ImperiumHub_ImperiumInvasao/config.json`. Recarregar: `/invasaoad
 | `integracoes.site` / `segundosSite` / `eventos` | `true` / `10` / `true` | Cópia e eventos no banco (só agem com o banco ligado) |
 
 **Antes de abrir o servidor, ajuste ao seu mundo:**
-- `arena.x/y/z` e `arena.spawnX/Y/Z` são coordenadas de exemplo. Use `/invasaoadm arena` num lugar plano e aberto e ajuste o portal do
-  spawn.
+- `arena.x/y/z` e `arena.spawnX/Y/Z` vêm vazios (spawn do mundo). Use `/invasaoadm arena` num lugar plano e aberto e, se quiser, grave a
+  posição do portal.
 - `hordas.criaturas`, `hordas.elites` e `chefe.rodizio` são papéis de NPC de mods de terceiros. Papel que não existe no servidor é
   ignorado; se nenhum chefe existir, a invasão não começa e o `/invasaoadm status` avisa.
 - Valores de prêmio e caixas `comum/rara/epica/lendaria`: ajuste à sua economia.
@@ -265,6 +267,7 @@ invasão, as consultas e as telas continuam.
 - **O chefe pode ser derrubado por outro mod?** Não. Só a "vida do Reino", com as regras do evento, derruba o chefe.
 
 ## Histórico de versões
+- **1.3.1** (23/12/2026) — moeda do servidor pelo ImperiumCore 1.4.4 (sem "R$" fixo); arena e portal vazios de fábrica (spawn do mundo; sem spawn legível a invasão não começa); respostas de `/invasaoadm` (status, recarregar, iniciar, parar, pular, arena, diagnóstico, testar) no idioma de quem lê.
 - **1.3.0** (23/12/2026) — clima de guerra: título "A HORDA SE APROXIMA" e trombeta de guerra para todos nos avisos dos últimos 10
   minutos (`calendario.minutosClimaGuerra`, `calendario.somGuerra`).
 - **1.2.4** — banco opcional de verdade (`banco.ligado`, padrão `false`; config antigo migra sozinho); exige ImperiumCore 1.4.3+; textos

@@ -73,12 +73,12 @@ and never grants more than the commands.
 | Node | Who should have it | What it grants |
 |---|---|---|
 | `imperiumarmazem.admin` | Administrators | `/armazemadm` and picking up/upgrading any storage |
-| `imperiumarmazem.nivel.<classe>` | Rank group | Upgrading to the levels that require that class (default: `plebeu`, `militar`, `baixanobreza`, `clero`, `medianobreza`, `altanobreza`, `soberano`, `prestigio`) |
+| `imperiumarmazem.nivel.<classe>` | Rank group | Upgrading to the levels that require that class (default: `iniciante`, `aprendiz`, `veterano`, `elite`, `mestre`, `heroi`, `lenda`, `prestigio`) |
 | `imperiumarmazem.vip` | VIP | VIP-marked levels take effect (node configurable in `permissaoVip`) |
 
 Who can open the storage is decided by SimpleClaims: the clan owner and members with chest permission.
 
-**Default rank classes:** the names `plebeu`, `militar`… are the rank classes of an example server. On your server you can (a) give these
+**Default rank classes:** the names `iniciante`, `aprendiz`… are the rank classes of an example server. On your server you can (a) give these
 nodes to your LuckPerms groups, (b) replace the `permissao` field of each level in `niveis[]` with nodes named after your ranks (e.g.
 `imperiumarmazem.nivel.iron`), or (c) leave `permissao` empty so the level is free for everyone.
 
@@ -216,6 +216,7 @@ can leave a difference (taking out saves the stock before delivering, so the ris
 - **I can't upgrade.** You're missing the level's permission (`niveis[].permissao`) or money; see the requirement on the Levels tab.
 
 ## Version history
+- **1.2.4** (23/12/2026) — server currency through ImperiumCore 1.4.4+ (previously a fixed "R$"); example factory rank classes (`iniciante`…`lenda`, `prestigio`).
 - **1.2.3** (12/23/2026) — license notice (`LICENSE.txt`, pt/en) inside the jar; nothing changes in game.
 - **1.2.2** — the wallet refusal reason (insufficient balance, economy unavailable, refused) is shown in the language of whoever buys or
   upgrades.

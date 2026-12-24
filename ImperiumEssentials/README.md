@@ -217,7 +217,7 @@ Pasta: `mods/ImperiumHub_ImperiumEssentials/`. Recarregar: `/essadm recarregar`.
 | `idioma` | `pt-BR` | Idioma do console e de quem não tem idioma reconhecido |
 | `idiomaDoJogador` | `true` | Cada jogador vê no idioma do jogo dele (`false` = todos no `idioma`) |
 | `fusoHorario` | `America/Sao_Paulo` | Fuso para os dias da razão e as datas |
-| `prefixo` | `&6[Reino] &r` | Prefixo das mensagens |
+| `prefixo` | `&6[Servidor] &r` | Prefixo das mensagens |
 | `permitirTestes` | `false` | Libera `/essadm teste` (deixe `false`) |
 | `banco.ligado` | `false` | Liga a cópia no banco de dados (veja Banco de dados) |
 | `curaMinutos` | `20` | Espera do `/heal` (equipe sem espera) |
@@ -230,8 +230,8 @@ Pasta: `mods/ImperiumHub_ImperiumEssentials/`. Recarregar: `/essadm recarregar`.
 | Chave | Padrão | O que faz |
 |---|---|---|
 | `economia.ligada` | `true` | Liga a economia (só ativa se o EssentialsPlus estiver com a economia dele desligada) |
-| `economia.nomeMoeda` / `nomeMoedaPlural` | `Real` / `Reais` | Nome da moeda |
-| `economia.simbolo` | `R$` | Símbolo |
+| `economia.nomeMoeda` / `nomeMoedaPlural` | `Moeda` / `Moedas` | Nome da moeda |
+| `economia.simbolo` | `$` | Símbolo |
 | `economia.saldoInicial` | `0.0` | Saldo dado uma vez no primeiro login (0 a 1 bilhão) |
 | `economia.minimoPagar` | `1.0` | Menor valor do `/pagar` |
 | `economia.confirmarAcima` | `10000.0` | Acima disso o `/pagar` pede confirmação (30 s) |
@@ -274,7 +274,7 @@ Pasta: `mods/ImperiumHub_ImperiumEssentials/`. Recarregar: `/essadm recarregar`.
 | `teleporte.casasPadrao` | `1` | Casas de quem não tem `essentialsplus.sethome.limit.<N>` (0–50) |
 | `teleporte.voltarNaMorte` | `true` | `/back` leva ao lugar da morte |
 | `teleporte.warpsAbertos` | `false` | Warps abertas a todos (senão, cada warp exige permissão) |
-| `teleporte.mundosSoPortal` | `reino` | Mundos de onde só se sai por portal (exemplo; troque pelos seus ou deixe vazio) |
+| `teleporte.mundosSoPortal` | *(vazio)* | Mundos de onde só se sai por portal (exemplo; troque pelos seus ou deixe vazio) |
 | `teleporte.mundosFechados` | `instance`, `tempo`, `masmorra`, `espacos` | Começo do nome de mundos sem teleporte, casa nem `/back` |
 | `correio.maxPorJogador` | `50` | Cartas guardadas por jogador (1–200) |
 | `correio.segundosEntreCartas` | `60` | Espera entre cartas (0–3600) |
@@ -282,8 +282,8 @@ Pasta: `mods/ImperiumHub_ImperiumEssentials/`. Recarregar: `/essadm recarregar`.
 **vantagens.json:** nível `padrao` + lista `niveis[]` (cada um com `id`, `nome`, `permissao`, `pagarPorDia`, `esperaChat`,
 `corMensagem`, `corNome`), bloco `vip` (`permissao` = `imperiumessentials.vip`, `bonusPagar` 0.5, `esperaChat` 1.0, `corMensagem`,
 `corNome`) e bloco `equipe` (`permissao` = `imperiumessentials.admin`: sem limite e sem espera). Vale o melhor valor entre os níveis do
-jogador; o VIP soma por cima. Os níveis de fábrica (`plebeu`, `militar`, `baixanobreza`, `clero`, `medianobreza`, `altanobreza`,
-`soberano`, `prestigio`, nó `imperiumessentials.nivel.<id>`) são um exemplo: renomeie ou troque pelos ranks do seu servidor.
+jogador; o VIP soma por cima. Os níveis de fábrica (`iniciante`, `aprendiz`, `veterano`, `elite`, `mestre`, `heroi`,
+`lenda`, `prestigio`, nó `imperiumessentials.nivel.<id>`) são um exemplo: renomeie ou troque pelos ranks do seu servidor.
 `corNome` aceita: `Red`, `Ember`, `LegendaryGold`, `Sunlit`, `KweebecGreen`, `Teal`, `Sky`, `Orchid`, `Rose`, `Violet`, `Azure` ou vazio.
 
 **Menu:** `menu-extras.json` (cadastrar comandos no menu; `desligar` esconde opções ou perfis) e `compat/*.json` (perfis de
@@ -429,6 +429,7 @@ registro, banco, operações pendentes e últimos avisos/erros (detalhes só com
 - **Como mudo a tecla da lista?** Nas configurações de controle do jogo; o padrão é F6.
 
 ## Histórico de versões
+- **1.4.7** (23/12/2026) — moeda configurável: valores com o `economia.simbolo` do config (fábrica `$`, nome `Moeda`/`Moedas`) e os separadores do ImperiumCore 1.4.4+; `/essadm status` e `recarregar` no idioma de quem pede; níveis, prefixo e `mundosSoPortal` de fábrica genéricos.
 - **1.4.6** (23/12/2026) — banco de dados opcional de verdade: `banco.ligado` (padrão `false`; config antigo decide sozinho e mantém o
   que já usava); exige ImperiumCore 1.4.3+; funciona num servidor sem o VaultUnlocked.
 - **1.4.5** — primeira versão de `banco.ligado` e textos sem nomes do servidor de origem.

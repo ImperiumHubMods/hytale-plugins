@@ -138,7 +138,7 @@ File: `mods/ImperiumHub_ImperiumClas/config.json` (created on first start). Relo
 | `prestigio.niveis` / `nomes` | 0…6000 / Acampamento…Império | 10 clan levels |
 | `tag.ligado` / `formato` / `corPadrao` | `true` / `<{cor}>[{tag}]</{cor}> ` / `#C9A227` | Chat tag |
 | `morte.modo` | `tumulo` | `tumulo` (follows ImperiumTumulo) or `sem-perda` (no loss) |
-| `zonasSemGuerra[]` | world `default`, center (757, 478), radius 160 | Areas where war never enables PvP (example; set your spawn) |
+| `zonasSemGuerra[]` | `[]` (empty) | Areas where war never enables PvP — mark your spawn |
 | `discord.ligado` / `canal` | `true` / `conquistas` | Announcements through ImperiumDiscord (channel name set there) |
 | `espelho.ligado` / `segundos` / `eventos` | `true` / `60` / `true` | Copy to the database (only acts with the database on) |
 | `minutosClaSumido` | `10` | Clan missing from SimpleClaims for this long = disbanded |
@@ -255,6 +255,7 @@ every 10 s (leaving and being kicked can't be told apart); invites, roles and gr
 - **Rewards weren't paid.** Without ImperiumEssentials 1.4.2+ they stay stored; staff pay them later in `/guerraadm` › Stored rewards.
 
 ## Version history
+- **1.2.4** (2026-12-23) — server currency through ImperiumCore 1.4.4 (no fixed "R$"); `zonasSemGuerra` empty by default; `/guerraadm status` and `recarregar` in the reader's language.
 - **1.2.3** (23/12/2026) — truly optional database (`banco.ligado`, default `false`; old configs migrate on their own); requires
   ImperiumCore 1.4.3+; nothing from the origin server in the texts.
 - **1.2.1** — config editable in the ImperiumCore 1.4+ settings panel.

@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumGeradores — geradores de criaturas sem lag e com teto de produção
@@ -68,11 +70,11 @@ No bloco: **F** coleta; **F com um gerador igual na mão** empilha.
 |---|---|---|
 | `imperiumgeradores.admin` | Administração | `/geradoresadm` (tela e subcomandos); usar e quebrar geradores de outros |
 | `imperiumgeradores.limite.<n>` | Ranks/grupos | Até `<n>` blocos de gerador (vale o maior; acima do padrão `limites.porJogador`, até 64) |
-| `imperiumgeradores.teto.baixanobreza` | Ranks/grupos | Teto diário de 25.000 (nome e valor editáveis em `limites.reaisDiaPorPermissao`) |
-| `imperiumgeradores.teto.clero` | Ranks/grupos | Teto diário de 35.000 (editável em `limites.reaisDiaPorPermissao`) |
-| `imperiumgeradores.teto.medianobreza` | Ranks/grupos | Teto diário de 45.000 (editável em `limites.reaisDiaPorPermissao`) |
-| `imperiumgeradores.teto.altanobreza` | Ranks/grupos | Teto diário de 55.000 (editável em `limites.reaisDiaPorPermissao`) |
-| `imperiumgeradores.teto.soberano` | Ranks/grupos | Teto diário de 70.000 (editável em `limites.reaisDiaPorPermissao`) |
+| `imperiumgeradores.teto.veterano` | Ranks/grupos | Teto diário de 25.000 (nome e valor editáveis em `limites.reaisDiaPorPermissao`) |
+| `imperiumgeradores.teto.elite` | Ranks/grupos | Teto diário de 35.000 (editável em `limites.reaisDiaPorPermissao`) |
+| `imperiumgeradores.teto.mestre` | Ranks/grupos | Teto diário de 45.000 (editável em `limites.reaisDiaPorPermissao`) |
+| `imperiumgeradores.teto.heroi` | Ranks/grupos | Teto diário de 55.000 (editável em `limites.reaisDiaPorPermissao`) |
+| `imperiumgeradores.teto.lenda` | Ranks/grupos | Teto diário de 70.000 (editável em `limites.reaisDiaPorPermissao`) |
 | `imperium.ver-invisiveis` | Equipe | Ver jogadores invisíveis (vanish do EssentialsPlus) nas sugestões de nick |
 
 Os nós `imperiumgeradores.teto.*` vêm com nomes de exemplo; troque as chaves de `limites.reaisDiaPorPermissao` pelos nomes que quiser (ex.: `imperiumgeradores.teto.vip`). Os comandos de jogador são livres para todos.
@@ -109,7 +111,7 @@ Arquivo: `mods/ImperiumHub_ImperiumGeradores/config.json`
 | `diasDeLog` | `14` | Dias de diário local guardados |
 | `permitirTestes` | `false` | Libera `/geradoresadm teste` (só para testes; deixe `false` em servidor aberto) |
 
-O campo `loja` de cada tipo é só um rótulo mostrado em `/geradores precos` (onde o bloco é vendido). Os padrões (`plebeu`, `militar`, `baixanobreza`, `clero`, `medianobreza`, `altanobreza`, `soberano`) são nomes de exemplo: troque pelo nome das suas lojas ou deixe vazio.
+O campo `loja` de cada tipo é só um rótulo mostrado em `/geradores precos` (onde o bloco é vendido). Os padrões (`iniciante`, `aprendiz`, `veterano`, `elite`, `mestre`, `heroi`, `lenda`) são nomes de exemplo: troque pelo nome das suas lojas ou deixe vazio.
 
 Sem a loja do BetterShopAuction e sem `precosExtras`, nenhum item conta como "vendável": os tetos em valor não cortam nada e só os limites de blocos seguram a produção.
 
@@ -205,6 +207,7 @@ Os geradores gravam na **auditoria central do ImperiumCore** (diário só de acr
 **Não uso o BetterShopAuction.** Tudo funciona; defina os preços de venda em `precosExtras` para os tetos em valor valerem, ou aponte `arquivoLoja` para vazio.
 
 ## Histórico de versões
+- **1.2.6** (23/12/2026) — moeda do servidor pelo ImperiumCore 1.4.4+ (antes "R$" fixo); tetos por permissão e rótulos `loja` de fábrica com ranks de exemplo (`veterano`…`lenda`).
 - **1.2.5** (23/12/2026) — aviso de licença (`LICENSE.txt`, pt/en) dentro do jar; nada muda no jogo.
 - **1.2.4** (23/12/2026) — resumo, recarregar e info da equipe, motivo da recusa da carteira e o "Nível N guardado" do item no idioma
   de quem lê (pt-BR ou en-US).

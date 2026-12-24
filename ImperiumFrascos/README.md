@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumFrascos — frascos de experiência para o MMOSkillTree
@@ -177,6 +179,7 @@ Os frascos gravam na **auditoria central do ImperiumCore** (diário só de acré
 **Como desinstalar sem perder XP dos jogadores?** O XP guardado fica em `frascos.json`; use `/frascosadm ver <nick>` para saber quanto cada um tem antes de tirar o jar.
 
 ## Histórico de versões
+- **1.2.5** (23/12/2026) — moeda do servidor pelo ImperiumCore 1.4.4+ (antes "R$" fixo); `/frascosadm status` e `recarregar` no idioma de quem pede.
 - **1.2.4** (23/12/2026) — aviso de licença (`LICENSE.txt`, pt/en) dentro do jar; nada muda no jogo.
 - **1.2.3** (23/12/2026) — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.2.2** (23/12/2026) — economia em três estados: só a recusa com código (`RECUSADO:`) conta como "nada saiu"; o resto fica pendente para a equipe.

@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumVotos — vote rewards, offline votes, vote party, streaks and monthly ranking
@@ -203,6 +205,7 @@ streak and party too. A stored reward only leaves the list when its proof is sav
   server.
 
 ## Version history
+- **1.3.4** (2026-12-23) — `/votosadmin status` and `recarregar` in both languages (in the requester's language).
 - **1.3.3** (23/12/2026) — neutral texts and defaults (no name, website or store of the original server — yours goes in the config and in `idiomas/`).
 - **1.3.2** — options editable in the ImperiumCore 1.4+ settings panel.
 - **1.3.1** — security review: a stored reward only leaves the list once its proof is saved; economy checked; test only with

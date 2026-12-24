@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumTesouros — extra treasures in the natural chests of structures and dungeons
@@ -102,7 +104,7 @@ The plugin works in two modes, chosen in `config.json` with the `banco.ligado` k
 - **With a database — `"ligado": true` and the connection filled in `banco` (`host`, `porta`, `base`, `usuario`, `senha`):** on top of
   all that, every announced rare find (with `eventoNoSite: true`) is also written to the MariaDB/MySQL database, for a website or panel
   to show. The event goes to the `ponte_evento` table (columns `tipo`, `uuid`, `nick`, `dados`, `publico`; type `TESOURO`). The plugin
-  **does not create** that table: if it doesn't exist, a warning is logged once and rare finds stay in the in-game announcement only.
+  **does not create** that table (create it with the sample `evento.sql` in the download package): if it doesn't exist, a warning is logged once and rare finds stay in the in-game announcement only.
   The files remain the source of truth; database down = the game goes on and the event is retried.
 - **Upgrading from an older version:** without the key in `config.json`, the plugin decides once at startup — on if there was already a
   connection, off otherwise — and writes the value to the file. Nothing changes for existing users.

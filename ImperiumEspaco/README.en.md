@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumEspaco — a private island for each player, in a separate world
@@ -180,6 +182,7 @@ The plugin writes to the **ImperiumCore central audit** (browse with `/auditoria
 **I deleted a player's space. Does the island disappear?** No: only the record is deleted. If they create it again, a new island is made.
 
 ## Version history
+- **1.2.3** (2026-12-23) — ImperiumCore 1.4.4 currency (no hard-coded "R$").
 
 - **1.2.2** (12/23/2026) — license notice (`LICENSE.txt`, pt/en) inside the jar; nothing changes in game.
 - **1.2.1** — options editable through the ImperiumCore 1.4+ settings panel.

@@ -73,12 +73,12 @@ libera mais do que os comandos.
 | Nó | Quem deve ter | O que libera |
 |---|---|---|
 | `imperiumarmazem.admin` | Administradores | `/armazemadm` e recolher/melhorar qualquer armazém |
-| `imperiumarmazem.nivel.<classe>` | Grupo do rank | Melhorar para os níveis que pedem aquela classe (padrão: `plebeu`, `militar`, `baixanobreza`, `clero`, `medianobreza`, `altanobreza`, `soberano`, `prestigio`) |
+| `imperiumarmazem.nivel.<classe>` | Grupo do rank | Melhorar para os níveis que pedem aquela classe (padrão: `iniciante`, `aprendiz`, `veterano`, `elite`, `mestre`, `heroi`, `lenda`, `prestigio`) |
 | `imperiumarmazem.vip` | VIP | Níveis marcados como VIP passam a valer (nó configurável em `permissaoVip`) |
 
 Quem abre o armazém é decidido pelo SimpleClaims: dono e membros do clã com permissão de baús.
 
-**Classes de rank padrão:** os nomes `plebeu`, `militar`… são as classes de rank de um servidor de exemplo. No seu servidor você pode
+**Classes de rank padrão:** os nomes `iniciante`, `aprendiz`… são as classes de rank de um servidor de exemplo. No seu servidor você pode
 (a) dar esses nós aos seus grupos do LuckPerms, (b) trocar o campo `permissao` de cada nível em `niveis[]` por nós com os nomes dos seus
 ranks (ex.: `imperiumarmazem.nivel.ferro`), ou (c) deixar `permissao` vazio para o nível ficar livre a todos.
 
@@ -213,6 +213,7 @@ deixar diferença (a retirada grava o estoque antes de entregar, para o risco se
 - **Não consigo melhorar o nível.** Falta a permissão do nível (`niveis[].permissao`) ou dinheiro; veja o requisito na aba Níveis.
 
 ## Histórico de versões
+- **1.2.4** (23/12/2026) — moeda do servidor pelo ImperiumCore 1.4.4+ (antes "R$" fixo); classes de rank de fábrica de exemplo (`iniciante`…`lenda`, `prestigio`).
 - **1.2.3** (23/12/2026) — aviso de licença (`LICENSE.txt`, pt/en) dentro do jar; nada muda no jogo.
 - **1.2.2** — o motivo da recusa da carteira (saldo insuficiente, economia indisponível, recusado) sai no idioma de quem compra ou
   melhora.

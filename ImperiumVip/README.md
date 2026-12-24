@@ -105,7 +105,7 @@ Arquivo: `mods/ImperiumHub_ImperiumVip/config.json`. Recarregar: `/vipadm recarr
 
 **Ajuste antes de abrir o servidor:**
 - `loja` — ponha o endereço da sua loja ou deixe vazio (aí o link não aparece).
-- `vantagens` — a lista de fábrica é só um exemplo (kit, casas, frascos, túmulo, cargo no Discord…). Reescreva com o que o seu grupo
+- `vantagens` — a lista de fábrica é só um exemplo genérico (tag, vaga reservada). Reescreva com o que o seu grupo
   `vip` realmente dá.
 - `comandosAoReceber` — vazio de fábrica (1.2.4); exemplo: `lootbox givekey {nick} lendaria 1` dá 1 chave do Better LootBox.
 
@@ -217,6 +217,7 @@ de bônus que estourou o tempo aparece como `[INCERTO] … — confira à mão` 
 - **O chat mostra `%imperiumvip_tag%` cru.** Falta o PlaceholderAPI, ou o jar foi tirado sem limpar o formato do chat.
 
 ## Histórico de versões
+- **1.2.4** (23/12/2026) — moeda do ImperiumCore 1.4.4; status, recarregar e lista do ADM nos dois idiomas; `vantagens` de exemplo genérico e `comandosAoReceber` vazio de fábrica.
 - **1.2.3** (23/12/2026) — textos e valores padrão neutros: `loja` vazia de fábrica e aviso de servidor cheio sem o nome do servidor de
   origem.
 - **1.2.2** — opções editáveis no painel de configurações do ImperiumCore 1.4+.

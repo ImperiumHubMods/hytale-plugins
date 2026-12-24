@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumPortal — safe level-based random travel and a protected capital

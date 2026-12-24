@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumTerreno — opções avançadas para o terreno do clã (SimpleClaims)
@@ -232,6 +234,7 @@ vida/vigor de conforto, monstros barrados e danos cancelados ficam só nos conta
 - **Vou desinstalar.** Acessos vendidos continuam como aliados no SimpleClaims até vencerem ou serem revogados; revogue antes.
 
 ## Histórico de versões
+- **1.2.4** (23/12/2026) — moeda do servidor pelo ImperiumCore 1.4.4+ (antes "R$" fixo, também no preço da venda de acesso); textos de requisito sem as classes do servidor de origem.
 - **1.2.3** (23/12/2026) — versão de publicação (sem mudança de funcionamento).
 - **1.2.2** — `status`, `recarregar` e `/terrenoadm ver` da equipe no idioma de quem pede (pt-BR/en-US).
 - **1.2.1** — opções editáveis no painel de configurações do ImperiumCore 1.4+.

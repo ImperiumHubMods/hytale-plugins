@@ -72,10 +72,10 @@ account + amount + reason: to repeat an identical adjustment, use another reason
 |---|---|---|
 | `imperiumbanco.admin` | Administrators | `/bancoadm` and the Admin tab |
 | `imperiumbanco.vip` | VIP | +50% limit (node and bonus configurable in `permissaoVip` and `bonusVip`) |
-| `imperiumbanco.nivel.<classe>` | Rank group | That level's limit (default: `plebeu`, `militar`, `baixanobreza`, `clero`, `medianobreza`, `altanobreza`, `soberano`, `prestigio`) |
+| `imperiumbanco.nivel.<classe>` | Rank group | That level's limit (default: `iniciante`, `aprendiz`, `veterano`, `elite`, `mestre`, `heroi`, `lenda`, `prestigio`) |
 | `imperium.ver-invisiveis` | Staff | See invisible players (EssentialsPlus /vanish) in nick suggestions and player pickers (node shared by all Imperium plugins) |
 
-**Example levels:** `plebeu`, `militar`… are only examples. On your server you can (a) give those nodes to your LuckPerms groups,
+**Example levels:** `iniciante`, `aprendiz`… are only examples. On your server you can (a) give those nodes to your LuckPerms groups,
 (b) replace `niveis[]` with your own ranks — each level has `permissao` (the node), `nome` (shown on screen) and `limite` —, for example
 `{"permissao": "imperiumbanco.nivel.iron", "nome": "Iron", "limite": 50000}`, or (c) clear the list and use only `limitePadrao` for
 everyone.
@@ -89,7 +89,7 @@ File: `mods/ImperiumHub_ImperiumBanco/config.json`. Reload: `/bancoadm recarrega
 | `prefixo` | `&8[&6Banco&8] &r` | Chat message prefix |
 | `fusoHorario` | `America/Sao_Paulo` | Time zone for the day rollover (interest) |
 | `limitePadrao` | `10000` | Limit for players with no level node |
-| `niveis[]` | Plebeu 25k · Militar 100k · Baixa Nobreza 400k · Clero 1M · Média Nobreza 2.5M · Alta Nobreza 5M · Soberano 10M · Prestígio 10M | Levels with `permissao`, `nome` and `limite` (the highest the player has counts) |
+| `niveis[]` | Iniciante 25k · Aprendiz 100k · Veterano 400k · Elite 1M · Mestre 2.5M · Herói 5M · Lenda 10M · Prestígio 10M | Levels with `permissao`, `nome` and `limite` (the highest the player has counts) |
 | `permissaoVip` | `imperiumbanco.vip` | VIP node |
 | `bonusVip` | `0.5` | VIP limit bonus (0.5 = +50%; 0–5) |
 | `valorMinimo` | `1` | Smallest deposit/withdrawal |
@@ -227,6 +227,7 @@ The wallet balance itself belongs to the economy provider; the bank records the 
 - **Amounts show as "R$".** In this version the currency symbol is fixed; the amounts themselves follow your server's economy.
 
 ## Version history
+- **1.2.6** (23/12/2026) — server currency through ImperiumCore 1.4.4+ (previously a fixed "R$"); `/bancoadm status` and `reload` in the requester's language; example factory levels (`iniciante`…`lenda`, `prestigio`).
 - **1.2.5** (2026-12-23) — truly optional database (requires ImperiumCore 1.4.3+): `banco.ligado` key, off by default; old configs
   migrate on their own keeping what they used; neutral texts and defaults.
 - **1.2.3** — options editable in the ImperiumCore 1.4+ settings panel.

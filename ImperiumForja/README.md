@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumForja — ferramentas e armas que sobem de nível com o uso (Maestria)
@@ -186,6 +188,7 @@ A Forja grava na **auditoria central do ImperiumCore** (consulta em `/auditoria`
 
 ## Histórico de versões
 
+- **1.2.3** (23/12/2026) — moeda do servidor pelo ImperiumCore 1.4.4+ (antes "R$" fixo, também no detalhe do prêmio de marco).
 - **1.2.2** (23/12/2026) — aviso de licença (`LICENSE.txt`, pt/en) dentro do jar; nada muda no jogo.
 - **1.2.1** — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.2.0** — auditoria central (subida de nível, prêmios, ações da equipe), prêmio de marco como operação única com retomada segura, modo seguro, economia ImperiumEssentials 1.4.2+, idioma por jogador e log técnico.

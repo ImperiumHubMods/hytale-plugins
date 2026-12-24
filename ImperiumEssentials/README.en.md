@@ -214,7 +214,7 @@ Folder: `mods/ImperiumHub_ImperiumEssentials/`. Reload: `/essadm recarregar`.
 | `idioma` | `pt-BR` | Language for the console and players with an unrecognized language |
 | `idiomaDoJogador` | `true` | Each player sees their game language (`false` = everyone uses `idioma`) |
 | `fusoHorario` | `America/Sao_Paulo` | Time zone for ledger days and dates |
-| `prefixo` | `&6[Reino] &r` | Message prefix |
+| `prefixo` | `&6[Servidor] &r` | Message prefix |
 | `permitirTestes` | `false` | Enables `/essadm teste` (keep `false`) |
 | `banco.ligado` | `false` | Turns on the database copy (see Database) |
 | `curaMinutos` | `20` | `/heal` cooldown (staff: none) |
@@ -227,8 +227,8 @@ Folder: `mods/ImperiumHub_ImperiumEssentials/`. Reload: `/essadm recarregar`.
 | Key | Default | What it does |
 |---|---|---|
 | `economia.ligada` | `true` | Turns the economy on (only active if EssentialsPlus has its own economy off) |
-| `economia.nomeMoeda` / `nomeMoedaPlural` | `Real` / `Reais` | Currency name |
-| `economia.simbolo` | `R$` | Symbol |
+| `economia.nomeMoeda` / `nomeMoedaPlural` | `Moeda` / `Moedas` | Currency name |
+| `economia.simbolo` | `$` | Symbol |
 | `economia.saldoInicial` | `0.0` | Balance given once on first join (0 to 1 billion) |
 | `economia.minimoPagar` | `1.0` | Smallest `/pagar` amount |
 | `economia.confirmarAcima` | `10000.0` | Above this `/pagar` asks for confirmation (30 s) |
@@ -271,7 +271,7 @@ Folder: `mods/ImperiumHub_ImperiumEssentials/`. Reload: `/essadm recarregar`.
 | `teleporte.casasPadrao` | `1` | Homes for players without `essentialsplus.sethome.limit.<N>` (0–50) |
 | `teleporte.voltarNaMorte` | `true` | `/back` goes to the death spot |
 | `teleporte.warpsAbertos` | `false` | Warps open to everyone (otherwise each warp needs a permission) |
-| `teleporte.mundosSoPortal` | `reino` | Worlds you can only leave through a portal (example; replace with yours or leave empty) |
+| `teleporte.mundosSoPortal` | *(empty)* | Worlds you can only leave through a portal (example; replace with yours or leave empty) |
 | `teleporte.mundosFechados` | `instance`, `tempo`, `masmorra`, `espacos` | Name prefixes of worlds with no teleport, homes or `/back` |
 | `correio.maxPorJogador` | `50` | Letters kept per player (1–200) |
 | `correio.segundosEntreCartas` | `60` | Delay between letters (0–3600) |
@@ -279,8 +279,8 @@ Folder: `mods/ImperiumHub_ImperiumEssentials/`. Reload: `/essadm recarregar`.
 **vantagens.json:** a `padrao` level + a `niveis[]` list (each with `id`, `nome`, `permissao`, `pagarPorDia`, `esperaChat`,
 `corMensagem`, `corNome`), a `vip` block (`permissao` = `imperiumessentials.vip`, `bonusPagar` 0.5, `esperaChat` 1.0, `corMensagem`,
 `corNome`) and an `equipe` block (`permissao` = `imperiumessentials.admin`: no limit and no cooldown). The best value among the
-player's levels applies; VIP stacks on top. The factory levels (`plebeu`, `militar`, `baixanobreza`, `clero`, `medianobreza`,
-`altanobreza`, `soberano`, `prestigio`, node `imperiumessentials.nivel.<id>`) are an example: rename them or replace them with your
+player's levels applies; VIP stacks on top. The factory levels (`iniciante`, `aprendiz`, `veterano`, `elite`, `mestre`,
+`heroi`, `lenda`, `prestigio`, node `imperiumessentials.nivel.<id>`) are an example: rename them or replace them with your
 server's ranks. `corNome` accepts: `Red`, `Ember`, `LegendaryGold`, `Sunlit`, `KweebecGreen`, `Teal`, `Sky`, `Orchid`, `Rose`, `Violet`,
 `Azure` or empty.
 
@@ -426,6 +426,7 @@ database, pending operations and latest warnings/errors (details only with `impe
 - **How do I change the list key?** In the game's control settings; the default is F6.
 
 ## Version history
+- **1.4.7** (23/12/2026) — configurable currency: amounts use the config `economia.simbolo` (factory `$`, name `Moeda`/`Moedas`) and the ImperiumCore 1.4.4+ separators; `/essadm status` and `reload` in the requester's language; generic factory levels, prefix and `mundosSoPortal`.
 - **1.4.6** (2026-12-23) — truly optional database: `banco.ligado` (default `false`; an old config decides on its own and keeps what it
   used); requires ImperiumCore 1.4.3+; works on a server without VaultUnlocked.
 - **1.4.5** — first version of `banco.ligado` and texts without the origin server's names.

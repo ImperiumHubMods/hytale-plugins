@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumReliquias — VIP relics: tree-felling axe, XP crystal, tamer's amulet and lantern

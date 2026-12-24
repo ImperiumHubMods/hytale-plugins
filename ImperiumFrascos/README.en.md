@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumFrascos — experience flasks for MMOSkillTree
@@ -177,6 +179,7 @@ Flasks write to the **ImperiumCore central audit log** (append-only journal with
 **How do I uninstall without losing players' XP?** Stored XP lives in `frascos.json`; use `/frascosadm ver <nick>` to see how much each player has before removing the jar.
 
 ## Version history
+- **1.2.5** (23/12/2026) — server currency through ImperiumCore 1.4.4+ (previously a fixed "R$"); `/frascosadm status` and `reload` in the requester's language.
 - **1.2.4** (2026-12-23) — license notice (`LICENSE.txt`, pt/en) inside the jar; nothing changes in game.
 - **1.2.3** (2026-12-23) — options editable from the ImperiumCore 1.4+ settings panel.
 - **1.2.2** (2026-12-23) — three-state economy: only a refusal with a code (`RECUSADO:`) counts as "nothing left"; everything else stays pending for staff.

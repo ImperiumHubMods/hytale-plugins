@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumTumulo — túmulo seguro com lápide ao morrer, sem perder nem duplicar itens
@@ -215,6 +217,7 @@ pode perder o que recebeu (nunca ganhar em dobro — o conteúdo fica na auditor
 - **O túmulo diz "em conferência".** Uma retirada foi interrompida por uma queda; a equipe decide em `/auditoria` › Operações.
 
 ## Histórico de versões
+- **1.2.4** (23/12/2026) — `/tumuloadm status` e `recarregar` (chat e tela) nos dois idiomas.
 - **1.2.3** (23/12/2026) — `mundosSemTumulo` vem vazio de fábrica (cada servidor põe os seus mundos de minijogo).
 - **1.2.2** — opções editáveis no painel de configurações do ImperiumCore 1.4+.
 - **1.2.1** — revisão de segurança: falha depois de criar o túmulo nunca derruba itens de novo; a janela não leva a culpa do que o

@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumIdioma — server console and fixed messages in Portuguese
@@ -88,6 +90,7 @@ The plugin performs no player actions, so it writes no audit entries. In the ser
 **Can I put the console in another language (Spanish, for example)?** Not in this version: the source is fixed to pt-BR.
 
 ## Version history
+- **1.1.3** (2026-12-23) — rebuilt with the licence notice (`LICENSE.txt`) inside the jar; same code as 1.1.2.
 
 - **1.1.2** (12/23/2026) — plugin description revised; nothing changes in how it works.
 - **1.1.1** — bilingual Imperium plugins keep their own English (not overwritten by pt-BR).

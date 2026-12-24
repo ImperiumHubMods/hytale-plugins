@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumAventura — Masmorra sem fim e Caçada às Elites com ranking semanal

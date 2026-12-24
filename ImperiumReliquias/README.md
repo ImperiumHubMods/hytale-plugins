@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumReliquias — relíquias VIP: machado que derruba a árvore, cristal de XP, amuleto do domador e lanterna

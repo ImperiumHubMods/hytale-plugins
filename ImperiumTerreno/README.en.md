@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumTerreno — advanced options for clan claims (SimpleClaims)
@@ -232,6 +234,7 @@ time/weather, comfort health/stamina, blocked mobs and cancelled damage only sho
 - **I'm uninstalling.** Sold access remains as allies in SimpleClaims until it expires or is revoked; revoke it first.
 
 ## Version history
+- **1.2.4** (23/12/2026) — server currency through ImperiumCore 1.4.4+ (previously a fixed "R$", also in the access sale price); requirement texts without the origin server's classes.
 - **1.2.3** (2026-12-23) — release build (no behaviour change).
 - **1.2.2** — staff `status`, `recarregar` and `/terrenoadm ver` in the language of whoever asks (pt-BR/en-US).
 - **1.2.1** — options editable in the ImperiumCore 1.4+ settings panel.

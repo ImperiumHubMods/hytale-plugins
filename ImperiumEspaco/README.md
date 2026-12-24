@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumEspaco — ilha privada para cada jogador, num mundo à parte
@@ -180,6 +182,7 @@ O plugin grava na **auditoria central do ImperiumCore** (consulta em `/auditoria
 **Apaguei o espaço de um jogador. A ilha some?** Não: só o registro é apagado. Se ele criar de novo, nasce outra ilha.
 
 ## Histórico de versões
+- **1.2.3** (23/12/2026) — moeda do ImperiumCore 1.4.4 (sem "R$" fixo no código).
 
 - **1.2.2** (23/12/2026) — aviso de licença (`LICENSE.txt`, pt/en) dentro do jar; nada muda no jogo.
 - **1.2.1** — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.

@@ -138,7 +138,7 @@ Arquivo: `mods/ImperiumHub_ImperiumClas/config.json` (criado na primeira partida
 | `prestigio.niveis` / `nomes` | 0…6000 / Acampamento…Império | 10 níveis do clã |
 | `tag.ligado` / `formato` / `corPadrao` | `true` / `<{cor}>[{tag}]</{cor}> ` / `#C9A227` | Tag no chat |
 | `morte.modo` | `tumulo` | `tumulo` (segue o ImperiumTumulo) ou `sem-perda` |
-| `zonasSemGuerra[]` | mundo `default`, centro (757, 478), raio 160 | Áreas onde a guerra nunca libera PvP (exemplo; troque pelo seu spawn) |
+| `zonasSemGuerra[]` | `[]` (vazia) | Áreas onde a guerra nunca libera PvP — marque o seu spawn |
 | `discord.ligado` / `canal` | `true` / `conquistas` | Anúncios pelo ImperiumDiscord (nome do canal configurado lá) |
 | `espelho.ligado` / `segundos` / `eventos` | `true` / `60` / `true` | Cópia no banco (só age com o banco ligado) |
 | `minutosClaSumido` | `10` | Clã sumido do SimpleClaims por esse tempo = desfeito |
@@ -256,6 +256,7 @@ placar e telas continuam.
   guardados.
 
 ## Histórico de versões
+- **1.2.4** (23/12/2026) — moeda do servidor pelo ImperiumCore 1.4.4 (sem "R$" fixo); `zonasSemGuerra` vazia de fábrica; `/guerraadm status` e `recarregar` no idioma de quem lê.
 - **1.2.3** (23/12/2026) — banco opcional de verdade (`banco.ligado`, padrão `false`; config antigo migra sozinho); exige ImperiumCore
   1.4.3+; nada do servidor de origem nos textos.
 - **1.2.1** — config editável no painel de configurações do ImperiumCore 1.4+.

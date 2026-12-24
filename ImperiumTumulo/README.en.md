@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumTumulo — safe grave with a tombstone on death, without losing or duplicating items
@@ -215,6 +217,7 @@ lose what they received (never gain it twice — the content stays in the audit 
 - **The grave says "under review".** A take was interrupted by a crash; staff decides in `/auditoria` › Operations.
 
 ## Version history
+- **1.2.4** (2026-12-23) — `/tumuloadm status` and `recarregar` (chat and screen) in both languages.
 - **1.2.3** (23/12/2026) — `mundosSemTumulo` ships empty (each server adds its own minigame worlds).
 - **1.2.2** — options editable in the ImperiumCore 1.4+ settings panel.
 - **1.2.1** — security review: a failure after creating the grave never drops items again; the window isn't blamed for what the system

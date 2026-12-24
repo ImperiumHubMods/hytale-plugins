@@ -72,10 +72,10 @@ por conta + valor + motivo: para repetir um ajuste igual, use outro motivo.
 |---|---|---|
 | `imperiumbanco.admin` | Administradores | `/bancoadm` e a aba Admin |
 | `imperiumbanco.vip` | VIP | Limite +50% (nó e bônus configuráveis em `permissaoVip` e `bonusVip`) |
-| `imperiumbanco.nivel.<classe>` | Grupo do rank | Limite daquele nível (padrão: `plebeu`, `militar`, `baixanobreza`, `clero`, `medianobreza`, `altanobreza`, `soberano`, `prestigio`) |
+| `imperiumbanco.nivel.<classe>` | Grupo do rank | Limite daquele nível (padrão: `iniciante`, `aprendiz`, `veterano`, `elite`, `mestre`, `heroi`, `lenda`, `prestigio`) |
 | `imperium.ver-invisiveis` | Equipe | Ver jogadores invisíveis (/vanish do EssentialsPlus) nas sugestões de nick e nas listas de escolher jogador (nó comum a todos os plugins Imperium) |
 
-**Níveis de exemplo:** os níveis `plebeu`, `militar`… vêm só como exemplo. No seu servidor você pode (a) dar esses nós aos seus grupos do
+**Níveis de exemplo:** os níveis `iniciante`, `aprendiz`… vêm só como exemplo. No seu servidor você pode (a) dar esses nós aos seus grupos do
 LuckPerms, (b) trocar `niveis[]` pelos seus ranks — cada nível tem `permissao` (o nó), `nome` (mostrado na tela) e `limite` —, por
 exemplo `{"permissao": "imperiumbanco.nivel.ferro", "nome": "Ferro", "limite": 50000}`, ou (c) apagar a lista e usar só o
 `limitePadrao` para todos.
@@ -89,7 +89,7 @@ Arquivo: `mods/ImperiumHub_ImperiumBanco/config.json`. Recarregar: `/bancoadm re
 | `prefixo` | `&8[&6Banco&8] &r` | Prefixo das mensagens no chat |
 | `fusoHorario` | `America/Sao_Paulo` | Fuso da virada do dia (rendimento) |
 | `limitePadrao` | `10000` | Limite de quem não tem nenhum nó de nível |
-| `niveis[]` | Plebeu 25 mil · Militar 100 mil · Baixa Nobreza 400 mil · Clero 1 mi · Média Nobreza 2,5 mi · Alta Nobreza 5 mi · Soberano 10 mi · Prestígio 10 mi | Níveis com `permissao`, `nome` e `limite` (o maior que o jogador tiver vale) |
+| `niveis[]` | Iniciante 25 mil · Aprendiz 100 mil · Veterano 400 mil · Elite 1 mi · Mestre 2,5 mi · Herói 5 mi · Lenda 10 mi · Prestígio 10 mi | Níveis com `permissao`, `nome` e `limite` (o maior que o jogador tiver vale) |
 | `permissaoVip` | `imperiumbanco.vip` | Nó do VIP |
 | `bonusVip` | `0.5` | Bônus do VIP no limite (0,5 = +50%; 0–5) |
 | `valorMinimo` | `1` | Menor depósito/saque |
@@ -226,6 +226,7 @@ O saldo da carteira em si é do provedor de economia; o banco registra o antes/d
 - **Os valores aparecem como "R$".** Nesta versão o símbolo da moeda é fixo; os valores em si seguem a economia do seu servidor.
 
 ## Histórico de versões
+- **1.2.6** (23/12/2026) — moeda do servidor pelo ImperiumCore 1.4.4+ (antes "R$" fixo); `/bancoadm status` e `recarregar` no idioma de quem pede; níveis de fábrica de exemplo (`iniciante`…`lenda`, `prestigio`).
 - **1.2.5** (23/12/2026) — banco de dados opcional de verdade (exige ImperiumCore 1.4.3+): chave `banco.ligado`, desligada de fábrica;
   config antigo migra sozinho mantendo o que já usava; textos e padrões neutros.
 - **1.2.3** — opções editáveis no painel de configurações do ImperiumCore 1.4+.

@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumDiscord — ponte completa entre o servidor e o Discord
@@ -248,6 +250,7 @@ sobrescrito, até você consertar e usar `/discordadm recarregar`.
 - **Dá para ganhar o presente de vínculo duas vezes?** Não: ele é único por conta do jogo e por conta do Discord.
 
 ## Histórico de versões
+- **1.2.3** (23/12/2026) — status do ADM (motivo do robô desligado) e exemplos do `/discordadm testar` nos dois idiomas.
 - **1.2.2** (23/12/2026) — textos e valores padrão neutros, sem o nome do servidor de origem (o seu vai no config e em `idiomas/`).
 - **1.2.1** — opções editáveis no painel de configurações do ImperiumCore 1.4+.
 - **1.2.0** — auditoria central do ImperiumCore; presente de vínculo como operação única (por conta do jogo e do Discord); modo seguro;

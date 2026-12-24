@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumIdioma — console e mensagens fixas do servidor em português
@@ -88,6 +90,7 @@ O plugin não executa ações de jogador, por isso não grava auditoria. No log 
 **Posso pôr o console em outro idioma (espanhol, por exemplo)?** Não nesta versão: a origem é fixa em pt-BR.
 
 ## Histórico de versões
+- **1.1.3** (23/12/2026) — recompilação com o aviso de licença (`LICENSE.txt`) dentro do jar; código igual à 1.1.2.
 
 - **1.1.2** (23/12/2026) — descrição do plugin revisada; nada muda no funcionamento.
 - **1.1.1** — plugins Imperium bilíngues mantêm o próprio inglês (não são sobrescritos pelo pt-BR).

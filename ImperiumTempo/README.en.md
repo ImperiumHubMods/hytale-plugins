@@ -4,7 +4,7 @@
 
 # ImperiumTempo — active playtime ranking, weekly coronation (Kingdom Top), rewards and Champions Wall
 
-> Version 1.3.0 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.3.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Counts how long each player really plays, only **active** time. Moving the camera, walking, breaking or placing blocks, crafting and
@@ -241,6 +241,7 @@ and is delivered when the journal is back. Counting, rankings and screens keep w
 - **Does it work without a database?** Yes. The database is only a copy for a website.
 
 ## Version history
+- **1.3.1** (2026-12-23) — amounts in the server currency (symbol from ImperiumCore 1.4.4+; with an older Core, "$"); website line in `/tempoadm status` in the language of whoever asks.
 - **1.3.0** (23/12/2026) — Weekly coronation / Kingdom Top: online, active, missions and creatures rankings, points per position,
   ceremony (announcement, title and sound for everyone) and rewards as single-use operations with the standings saved first; Kingdom Top
   tab and `/tempo reino`.

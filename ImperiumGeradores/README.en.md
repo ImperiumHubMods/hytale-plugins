@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumGeradores — lag-free creature generators with production caps
@@ -68,11 +70,11 @@ On the block: **F** collects; **F with an identical generator in hand** stacks.
 |---|---|---|
 | `imperiumgeradores.admin` | Administration | `/geradoresadm` (screen and subcommands); use and break other players' generators |
 | `imperiumgeradores.limite.<n>` | Ranks/groups | Up to `<n>` generator blocks (highest wins; above the `limites.porJogador` default, up to 64) |
-| `imperiumgeradores.teto.baixanobreza` | Ranks/groups | Daily cap of 25,000 (name and value editable in `limites.reaisDiaPorPermissao`) |
-| `imperiumgeradores.teto.clero` | Ranks/groups | Daily cap of 35,000 (editable in `limites.reaisDiaPorPermissao`) |
-| `imperiumgeradores.teto.medianobreza` | Ranks/groups | Daily cap of 45,000 (editable in `limites.reaisDiaPorPermissao`) |
-| `imperiumgeradores.teto.altanobreza` | Ranks/groups | Daily cap of 55,000 (editable in `limites.reaisDiaPorPermissao`) |
-| `imperiumgeradores.teto.soberano` | Ranks/groups | Daily cap of 70,000 (editable in `limites.reaisDiaPorPermissao`) |
+| `imperiumgeradores.teto.veterano` | Ranks/groups | Daily cap of 25,000 (name and value editable in `limites.reaisDiaPorPermissao`) |
+| `imperiumgeradores.teto.elite` | Ranks/groups | Daily cap of 35,000 (editable in `limites.reaisDiaPorPermissao`) |
+| `imperiumgeradores.teto.mestre` | Ranks/groups | Daily cap of 45,000 (editable in `limites.reaisDiaPorPermissao`) |
+| `imperiumgeradores.teto.heroi` | Ranks/groups | Daily cap of 55,000 (editable in `limites.reaisDiaPorPermissao`) |
+| `imperiumgeradores.teto.lenda` | Ranks/groups | Daily cap of 70,000 (editable in `limites.reaisDiaPorPermissao`) |
 | `imperium.ver-invisiveis` | Staff | See invisible players (EssentialsPlus vanish) in nick suggestions |
 
 The `imperiumgeradores.teto.*` nodes ship with example names; replace the keys of `limites.reaisDiaPorPermissao` with any names you like (e.g. `imperiumgeradores.teto.vip`). Player commands are free for everyone.
@@ -109,7 +111,7 @@ File: `mods/ImperiumHub_ImperiumGeradores/config.json`
 | `diasDeLog` | `14` | Days of local log kept |
 | `permitirTestes` | `false` | Enables `/geradoresadm teste` (testing only; keep `false` on a live server) |
 
-Each type's `loja` field is just a label shown in `/geradores precos` (where the block is sold). The defaults (`plebeu`, `militar`, `baixanobreza`, `clero`, `medianobreza`, `altanobreza`, `soberano`) are example names: replace them with your shops' names or leave them empty.
+Each type's `loja` field is just a label shown in `/geradores precos` (where the block is sold). The defaults (`iniciante`, `aprendiz`, `veterano`, `elite`, `mestre`, `heroi`, `lenda`) are example names: replace them with your shops' names or leave them empty.
 
 Without the BetterShopAuction shop and without `precosExtras`, no item counts as "sellable": the value caps cut nothing and only the block limits hold production back.
 
@@ -205,6 +207,7 @@ Generators write to the **ImperiumCore central audit log** (append-only journal 
 **I don't use BetterShopAuction.** Everything works; set sell prices in `precosExtras` for the value caps to apply, or set `arquivoLoja` to empty.
 
 ## Version history
+- **1.2.6** (23/12/2026) — server currency through ImperiumCore 1.4.4+ (previously a fixed "R$"); factory per-permission caps and `loja` labels with example ranks (`veterano`…`lenda`).
 - **1.2.5** (2026-12-23) — license notice (`LICENSE.txt`, pt/en) inside the jar; nothing changes in game.
 - **1.2.4** (2026-12-23) — staff summary, reload and info, the wallet refusal reason and the item's "Level N stored" line in the
   reader's language (pt-BR or en-US).

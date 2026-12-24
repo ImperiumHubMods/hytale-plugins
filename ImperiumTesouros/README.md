@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumTesouros — tesouros extras nos baús naturais de estruturas e masmorras
@@ -102,7 +104,8 @@ O plugin funciona em dois modos, escolhidos no `config.json` pela chave `banco.l
 - **Com banco — `"ligado": true` e a conexão preenchida em `banco` (`host`, `porta`, `base`, `usuario`, `senha`):** além de tudo isso,
   cada achado raro anunciado (com `eventoNoSite: true`) também é gravado no banco MariaDB/MySQL, para um site ou painel mostrar. O
   evento vai para a tabela `ponte_evento` (colunas `tipo`, `uuid`, `nick`, `dados`, `publico`; tipo `TESOURO`). O plugin **não cria**
-  essa tabela: se ela não existir, o aviso sai uma vez no log e os raros ficam só no anúncio do jogo. Os arquivos continuam sendo a
+  essa tabela (crie-a com o exemplo `evento.sql` do pacote de download): se ela não existir, o aviso sai
+  uma vez no log e os raros ficam só no anúncio do jogo. Os arquivos continuam sendo a
   fonte da verdade; banco fora do ar = o jogo segue e o evento é tentado de novo.
 - **Atualizando de uma versão anterior:** sem a chave no `config.json`, o plugin decide uma vez na partida — liga se já havia conexão,
   senão desliga — e grava o valor no arquivo. Nada muda para quem já usava banco.

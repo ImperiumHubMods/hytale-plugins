@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumDiscord — a complete bridge between your server and Discord
@@ -250,6 +252,7 @@ overwritten, until you fix it and run `/discordadm recarregar`.
 - **Can someone get the link gift twice?** No: it's unique per game account and per Discord account.
 
 ## Version history
+- **1.2.3** (2026-12-23) — admin status (reason the bot is off) and `/discordadm testar` samples in both languages.
 - **1.2.2** (23/12/2026) — neutral default texts and values, without the original server's name (yours goes in the config and `idiomas/`).
 - **1.2.1** — options editable in the ImperiumCore 1.4+ settings panel.
 - **1.2.0** — ImperiumCore central audit; link gift as a single-use operation (per game and Discord account); safe mode; technical log;

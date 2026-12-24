@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumInvasao — scheduled co-op boss event with a war mood, hordes, a fair scoreboard and rewards
@@ -101,11 +103,11 @@ File: `mods/ImperiumHub_ImperiumInvasao/config.json`. Reload: `/invasaoadm recar
 | `calendario.somGuerra` | `SFX_Gobliterator_Arena_Horn` | Sound played to everyone in war-mood warnings (empty = none) |
 | `calendario.minimoOnline` | `1` | Minimum online; fewer postpones |
 | `arena.mundo` | `default` | Arena world |
-| `arena.x` / `arena.y` / `arena.z` | `797` / `108` / `478` | Arena center (example; use `/invasaoadm arena`) |
+| `arena.x` / `arena.y` / `arena.z` | `null` | Arena center — empty = world spawn + 40 blocks on x; mark it with `/invasaoadm arena` |
 | `arena.definida` | `false` | Marks whether the arena was set in game |
 | `arena.raio` / `arena.altura` | `40` / `18` | Arena size |
 | `arena.portalNoSpawn` | `true` | Opens a portal at spawn |
-| `arena.spawnX` / `arena.spawnY` / `arena.spawnZ` | `757` / `108` / `478` | Spawn portal position (example; adjust to your map) |
+| `arena.spawnX` / `arena.spawnY` / `arena.spawnZ` | `null` | Portal position — empty = world spawn |
 | `arena.segundosAbertura` | `90` | How long the portal stays open |
 | `arena.irLiberado` | `true` | Enables `/invasao ir` |
 | `arena.chunksCarregados` | `2` | Radius of map sections kept loaded |
@@ -149,8 +151,8 @@ File: `mods/ImperiumHub_ImperiumInvasao/config.json`. Reload: `/invasaoadm recar
 | `integracoes.site` / `segundosSite` / `eventos` | `true` / `10` / `true` | Copy and events in the database (only act with the database on) |
 
 **Before opening the server, adjust to your world:**
-- `arena.x/y/z` and `arena.spawnX/Y/Z` are example coordinates. Use `/invasaoadm arena` in a flat, open place and adjust the spawn
-  portal.
+- `arena.x/y/z` and `arena.spawnX/Y/Z` start empty (world spawn). Use `/invasaoadm arena` in a flat, open place and, if you want, set the
+  portal position.
 - `hordas.criaturas`, `hordas.elites` and `chefe.rodizio` are NPC roles from third-party mods. A role that doesn't exist on the server is
   ignored; if no boss exists, the invasion won't start and `/invasaoadm status` warns you.
 - Reward values and the `comum/rara/epica/lendaria` crates: adjust to your economy.
@@ -266,6 +268,7 @@ invasion, lookups and screens keep working.
 - **Can another mod take down the boss?** No. Only the "Realm health", under the event rules, takes down the boss.
 
 ## Version history
+- **1.3.1** (2026-12-23) — server currency through ImperiumCore 1.4.4 (no fixed "R$"); arena and portal empty by default (world spawn; with no readable spawn the invasion does not start); `/invasaoadm` replies (status, reload, start, stop, skip, arena, diagnostics, test) in the reader's language.
 - **1.3.0** (23/12/2026) — war mood: "THE HORDE APPROACHES" title and a war horn for everyone in the last 10 minutes' warnings
   (`calendario.minutosClimaGuerra`, `calendario.somGuerra`).
 - **1.2.4** — truly optional database (`banco.ligado`, default `false`; old configs migrate on their own); requires ImperiumCore 1.4.3+;

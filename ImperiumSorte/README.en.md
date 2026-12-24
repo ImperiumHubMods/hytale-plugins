@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumSorte — Lucky Blocks with prizes, pranks and anti-abuse caps

@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumAventura — Endless Dungeon and Elite Hunt with weekly rankings

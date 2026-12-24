@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumForja — tools and weapons that level up with use (Mastery)
@@ -186,6 +188,7 @@ The Forge writes to the **ImperiumCore central audit** (browse with `/auditoria`
 
 ## Version history
 
+- **1.2.3** (23/12/2026) — server currency through ImperiumCore 1.4.4+ (previously a fixed "R$", also in the milestone reward detail).
 - **1.2.2** (12/23/2026) — license notice (`LICENSE.txt`, pt/en) inside the jar; nothing changes in game.
 - **1.2.1** — options editable through the ImperiumCore 1.4+ settings panel.
 - **1.2.0** — central audit (level-ups, rewards, staff actions), milestone reward as a single operation with safe resume, safe mode, ImperiumEssentials 1.4.2+ economy, per-player language and technical log.

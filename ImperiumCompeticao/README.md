@@ -4,7 +4,7 @@
 
 # ImperiumCompeticao — Coliseu PvP 1x1, Temporadas e Gincana
 
-> Versão 1.2.5 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.6 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumCompeticao junta três modos de competição num plugin só, com uma tela de 4 abas (Coliseu, Temporada, Gincana e Hall).
@@ -128,7 +128,7 @@ Arquivo: `mods/ImperiumHub_ImperiumCompeticao/config.json`. Recarregar: `/compet
 | `segundosLeitura` / `segundosSalvar` / `segundosPorComando` | `300` / `60` / `10` | Leitura dos contadores, gravação e intervalo entre comandos de prêmio |
 | `permitirTestes` | `false` | Libera os comandos de teste e fechar antes da hora. Deixe `false` num servidor real |
 | `arena.ligada` | `true` | Liga o Coliseu |
-| `arena.mundo` / `centroX` / `centroY` / `centroZ` | `minijogos` / `0.5` / `100` / `80.5` | Onde fica o Coliseu — troque pelo mundo do seu servidor (ou use `arena centro`) |
+| `arena.mundo` / `centroX` / `centroY` / `centroZ` | `default` / `null` / `null` / `null` | Onde fica o Coliseu (`null` = spawn do mundo; o piso fica 1 bloco abaixo) — troque pelo mundo do seu servidor (ou use `arena centro`) |
 | `arena.raio` | `13` | Raio interno do Coliseu (6–40); passar dele + 2 blocos = perde |
 | `arena.distanciaInicio` | `8` | Distância de cada duelista ao centro no início |
 | `arena.blocos.piso` / `detalhe` / `base` / `vidro` / `centro` | `Rock_Stone_Brick` / `Rock_Marble_Brick` / `Rock_Stone` / `Glass_Block` / `Glass_Block_Yellow` | Blocos da construção (inexistente vira `Rock_Stone`) |
@@ -270,6 +270,7 @@ salvos na hora; baús, blocos e itens no chão dependem do salvamento do mundo (
   guardado e nunca é pago em dobro. Use `/competicaoadm pagar <nick>` com o jogador online.
 
 ## Histórico de versões
+- **1.2.6** (23/12/2026) — valores na moeda do servidor (símbolo do ImperiumCore 1.4.4+; com Core antigo, "$"); `/competicaoadm status` e `recarregar` no idioma de quem pede (pt-BR e en-US); Coliseu de fábrica no mundo `default` com centro no spawn do mundo (`centroX/Y/Z` = null).
 - **1.2.5** (23/12/2026) — banco opcional com `banco.ligado` (instalação nova sem banco; exige ImperiumCore 1.4.3+).
 - **1.2.4** — apostas reescritas sem dinheiro perdido nem duplicado (cobrança gravada antes do saque, acerto duplo bloqueado, desligar no
   meio não cobra), prêmios pelo UUID, telas `/duelo`, `/temporada` e `/gincana` no molde novo (desafiar escolhendo o jogador na lista,

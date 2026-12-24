@@ -1,8 +1,10 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumMercador — o baú que vende sozinho, e o Alfaiate de roupas de mobs
 
-> Versão 1.3.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.3.5 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O **Baú do Mercador** é um baú com visual próprio que **vende sozinho o que tem dentro** pelo preço de venda da loja do servidor
@@ -129,10 +131,10 @@ de configurações).
 | Opção | Padrão | O que faz |
 |---|---|---|
 | `ligado` | `true` | Liga o Alfaiate |
-| `comandoLoja` | `shop select main 5` | Comando rodado como o jogador no botão "Loja de roupas" — **aponte para a categoria de roupas da SUA loja** (vazio = sem botão) |
+| `comandoLoja` | vazio (sem botão) | Comando rodado como o jogador no botão "Loja de roupas" — **aponte para a categoria de roupas da SUA loja** (vazio = sem botão) |
 | `fuso` | `America/Sao_Paulo` | Fuso da virada da semana (segunda 00:00) |
 | `vitrinePorSemana` | `6` | Quantas trocas da roda aparecem por semana (0–12) |
-| `semente` | texto de fábrica | Semente do sorteio semanal — **troque por qualquer texto seu** para ter uma vitrine diferente |
+| `semente` | `padrao` | Semente do sorteio semanal — **troque por qualquer texto seu** para ter uma vitrine diferente |
 | `limitePadraoSemana` | `2` | Vezes por jogador por troca por semana (0–64) |
 | `permitirTestes` | `false` | Libera `/alfaiateadm teste` |
 | `fixas[]` / `vitrine[]` | 3 retalhos / 22 trocas | Cada troca: `id` (a-z, 0-9 e -), `tema`, `peso` (chance no sorteio), `limiteSemana` (-1 = usa o padrão; 0 = sem limite), `saida` {item, qtd}, `entrada[]` |
@@ -256,6 +258,7 @@ baús vizinhos também puxaria deste.
   pagamento.
 
 ## Histórico de versões
+- **1.3.5** (23/12/2026) — valores na moeda do servidor (símbolo do ImperiumCore 1.4.4+; com Core antigo, "$"); `/mercadoradm status`, `recarregar` e `simular` no idioma de quem pede (pt-BR e en-US); dica do Alfaiate sem caminhos do servidor de origem; Alfaiate de fábrica com `comandoLoja` vazio (sem botão) e `semente` = `padrao`.
 - **1.3.4** (23/12/2026) — banco opcional de verdade: chave `banco.ligado` (padrão de fábrica `false`; config antigo migra sozinho
   mantendo o que já usava); exige ImperiumCore 1.4.3+; textos e padrões sem o nome do servidor de origem.
 - **1.3.2** — opções editáveis no painel de configurações do ImperiumCore 1.4+; permissões no catálogo e no LuckPerms.

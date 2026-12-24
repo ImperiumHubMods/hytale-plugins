@@ -4,7 +4,7 @@
 
 # ImperiumCompeticao — 1v1 PvP Colosseum, Seasons and Gymkhana
 
-> Version 1.2.5 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.6 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumCompeticao brings three competition modes into one plugin, with a 4-tab screen (Colosseum, Season, Gymkhana and Hall).
@@ -129,7 +129,7 @@ File: `mods/ImperiumHub_ImperiumCompeticao/config.json`. Reload: `/competicaoadm
 | `segundosLeitura` / `segundosSalvar` / `segundosPorComando` | `300` / `60` / `10` | Counter reading, saving and interval between prize commands |
 | `permitirTestes` | `false` | Enables test commands and early closing. Keep `false` on a real server |
 | `arena.ligada` | `true` | Turns the Colosseum on |
-| `arena.mundo` / `centroX` / `centroY` / `centroZ` | `minijogos` / `0.5` / `100` / `80.5` | Where the Colosseum is — change to your server's world (or use `arena centro`) |
+| `arena.mundo` / `centroX` / `centroY` / `centroZ` | `default` / `null` / `null` / `null` | Where the Colosseum is (`null` = world spawn; the floor is 1 block below) — change to your server's world (or use `arena centro`) |
 | `arena.raio` | `13` | Colosseum inner radius (6–40); going past it + 2 blocks = loss |
 | `arena.distanciaInicio` | `8` | Each duelist's distance from the centre at the start |
 | `arena.blocos.piso` / `detalhe` / `base` / `vidro` / `centro` | `Rock_Stone_Brick` / `Rock_Marble_Brick` / `Rock_Stone` / `Glass_Block` / `Glass_Block_Yellow` | Building blocks (missing → `Rock_Stone`) |
@@ -268,6 +268,7 @@ inventory are saved immediately; chests, blocks and items on the ground depend o
   stays stored and is never paid twice. Use `/competicaoadm pagar <nick>` with the player online.
 
 ## Version history
+- **1.2.6** (2026-12-23) — amounts in the server currency (symbol from ImperiumCore 1.4.4+; with an older Core, "$"); `/competicaoadm status` and `recarregar` in the language of whoever asks (pt-BR and en-US); factory Colosseum in the `default` world centred on the world spawn (`centroX/Y/Z` = null).
 - **1.2.5** (2026-12-23) — optional database with `banco.ligado` (new installs without a database; requires ImperiumCore 1.4.3+).
 - **1.2.4** — wagers rewritten with no money lost or duplicated (charge recorded before withdrawal, double settlement blocked, turning off
   midway charges nothing), prizes by UUID, `/duelo`, `/temporada` and `/gincana` screens in the new layout (challenge by picking the

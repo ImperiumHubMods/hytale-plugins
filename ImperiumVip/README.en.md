@@ -107,7 +107,7 @@ File: `mods/ImperiumHub_ImperiumVip/config.json`. Reload: `/vipadm recarregar`.
 
 **Adjust before opening the server:**
 - `loja` — set your store address or leave it empty (then the link is not shown).
-- `vantagens` — the factory list is only a sample (kit, homes, flasks, grave, Discord role…). Rewrite it with what your `vip` group
+- `vantagens` — the factory list is only a generic sample (tag, reserved slot). Rewrite it with what your `vip` group
   really gives.
 - `comandosAoReceber` — empty by default (1.2.4); example: `lootbox givekey {nick} lendaria 1` gives 1 Better LootBox key.
 
@@ -218,6 +218,7 @@ bonus command that timed out shows as `[INCERTO] … — confira à mão` (check
 - **Chat shows a raw `%imperiumvip_tag%`.** PlaceholderAPI is missing, or the jar was removed without cleaning the chat format.
 
 ## Version history
+- **1.2.4** (2026-12-23) — ImperiumCore 1.4.4 currency; admin status, reload and list in both languages; generic sample `vantagens` and empty `comandosAoReceber` by default.
 - **1.2.3** (2026-12-23) — neutral default texts and values: `loja` empty by default and server-full message without the origin
   server's name.
 - **1.2.2** — options editable in the ImperiumCore 1.4+ settings panel.

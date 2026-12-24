@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumVigia — agentes de IA da equipe ligados ao servidor, com segurança e aprovação humana
@@ -128,7 +130,7 @@ Arquivo: `mods/ImperiumHub_ImperiumVigia/config.json` (gravado só para o dono).
 | `limites.textoMax` | `200` | Tamanho máximo dos textos enviados (20–500) |
 | `limites.filaEventos` | `5000` | Eventos guardados na fila ao vivo (100–50000) |
 | `limites.longPollPorAgente` | `2` | Long-polls simultâneos por agente (1–4) |
-| `agentes` | dois agentes de exemplo | Nome do agente (a-z, 0-9, `_`, `-`) → `ligado`. Troque pelos nomes dos seus agentes |
+| `agentes` | um agente de exemplo (`assistente`) | Nome do agente (a-z, 0-9, `_`, `-`) → `ligado`. Troque pelos nomes dos seus agentes |
 | `acoes.avisar` / `privada` / `alerta` / `recarregar` | `true` | Ações de nível 2 |
 | `acoes.discord` | `false` | Responder no Discord (precisa do ImperiumDiscord e dos canais preenchidos) |
 | `recarregar` | `vigia`, `registro` | Nome curto → linha de comando **fixa** (o agente escolhe só o nome) |
@@ -216,7 +218,7 @@ en-US.
 - **Posso expor a porta na internet?** Não faça isso. Ela foi feita para a rede interna, atrás da lista de IPs.
 
 ## Histórico de versões
-- **1.0.2** (23/12/2026) — `http.endereco` de fábrica passa a ser `127.0.0.1` (só a própria máquina); quem já tem config continua com o seu.
+- **1.0.2** (23/12/2026) — `http.endereco` de fábrica passa a ser `127.0.0.1` (só a própria máquina) e o agente de exemplo é `assistente`; quem já tem config continua com o seu.
 - **1.0.1** (23/12/2026) — `config.json` editável no painel de configurações do ImperiumCore 1.4+ (opções sensíveis protegidas por
   `imperiumcore.config.comandos`; endereço, porta, IPs e `laboratorio` fora da tela); aprovação de nível 3 com a linha exata e um
   argumento por marcador.
