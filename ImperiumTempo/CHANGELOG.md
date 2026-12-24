@@ -1,6 +1,6 @@
 # Changelog — ImperiumTempo
 
-## 1.3.0 — Português
+## 1.3.1 — Português
 - Primeira versão pública.
 - Ranking de tempo ativo (AFK não conta) por dia, semana, mês e total, com pódio premiado e Mural dos Campeões.
 - Coroação semanal / Top do Reino: rankings de tempo online, tempo ativo, missões concluídas e criaturas derrotadas, pontos por
@@ -11,8 +11,9 @@
 - Tela `/tempo` com abas (inclusive Top do Reino) e painel da equipe; entrada opcional no Menu do Reino do ImperiumEssentials.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; banco de dados opcional
   (`banco.ligado`, desligado de fábrica).
+- **1.3.1:** valores na moeda do servidor (símbolo do ImperiumCore 1.4.4+; com Core antigo, "$"); linha do site no `/tempoadm status` no idioma de quem pede.
 
-## 1.3.0 — English
+## 1.3.1 — English
 - First public release.
 - Active playtime ranking (AFK doesn't count) by day, week, month and total, with a rewarded podium and a Champions Wall.
 - Weekly coronation / Kingdom Top: online time, active time, missions completed and creatures defeated rankings, points per position,
@@ -22,6 +23,7 @@
   safe mode.
 - `/tempo` tabbed screen (including Kingdom Top) and staff panel; optional ImperiumEssentials Realm Menu entry.
 - Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; optional database (`banco.ligado`, off by default).
+- **1.3.1:** amounts in the server currency (symbol from ImperiumCore 1.4.4+; with an older Core, "$"); website line in `/tempoadm status` in the language of whoever asks.
 
 ### Versões anteriores / Previous versions
 - 1.2.3 — banco opcional (`banco.ligado`) / optional database (`banco.ligado`).

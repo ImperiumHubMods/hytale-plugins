@@ -1,6 +1,6 @@
 # Changelog — ImperiumVip
 
-## 1.2.3 — Português
+## 1.2.4 — Português
 - Primeira versão pública.
 - Passe VIP como grupo do LuckPerms com prazo: dar de novo soma os dias; vencido, as vantagens somem sozinhas.
 - Avisos antes de vencer e ao acabar; bônus de boas-vindas nas compras (guardado para quem está offline).
@@ -9,8 +9,9 @@
 - Telas `/vip` e `/vipadm`; entrada opcional no Menu do Reino do ImperiumEssentials; entrega por loja externa pelo console.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; banco de dados opcional.
 - Padrões neutros: `loja` vazia de fábrica e lista de vantagens de exemplo para trocar.
+- **1.2.4:** moeda do ImperiumCore 1.4.4; status, recarregar e lista do ADM nos dois idiomas; `vantagens` de exemplo genérico e `comandosAoReceber` vazio de fábrica.
 
-## 1.2.3 — English
+## 1.2.4 — English
 - First public release.
 - VIP Pass as a LuckPerms group with an expiry: giving it again adds days; once expired, perks disappear by themselves.
 - Reminders before and on expiry; welcome bonus on purchases (kept for offline players).
@@ -19,6 +20,7 @@
 - `/vip` and `/vipadm` screens; optional ImperiumEssentials Realm Menu entry; external store delivery through the console.
 - Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; optional database.
 - Neutral defaults: `loja` empty by default and a sample perk list to replace.
+- **1.2.4:** ImperiumCore 1.4.4 currency; admin status, reload and list in both languages; generic sample `vantagens` and empty `comandosAoReceber` by default.
 
 ### Versões anteriores / Previous versions
 - 1.2.2 — painel de configurações do ImperiumCore 1.4+ / ImperiumCore 1.4+ settings panel.

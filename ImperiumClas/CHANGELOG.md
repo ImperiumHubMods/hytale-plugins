@@ -1,6 +1,6 @@
 # Changelog — ImperiumClas
 
-## 1.2.3 — Português
+## 1.2.4 — Português
 - Primeira versão pública.
 - Guerra de Clãs sobre os clãs do SimpleClaims: declarar (com custo), aceitar, cancelar, trégua, paz e rendição, com regras de
   equilíbrio entre os clãs.
@@ -11,8 +11,9 @@
 - Painel do clã e painel da equipe; entrada opcional no Menu do Reino do ImperiumEssentials.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; banco de dados opcional
   (`banco.ligado`, desligado de fábrica).
+- **1.2.4:** moeda do servidor pelo ImperiumCore 1.4.4 (sem "R$" fixo); `zonasSemGuerra` vazia de fábrica; `/guerraadm status` e `recarregar` no idioma de quem lê.
 
-## 1.2.3 — English
+## 1.2.4 — English
 - First public release.
 - Clan Wars on top of SimpleClaims clans: declare (with a cost), accept, cancel, truce, peace and surrender, with balance rules between
   clans.
@@ -22,6 +23,7 @@
 - Nothing paid twice: rewards and refund as single-use operations, with ImperiumCore central audit and safe mode.
 - Clan panel and staff panel; optional ImperiumEssentials Realm Menu entry.
 - Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; optional database (`banco.ligado`, off by default).
+- **1.2.4:** server currency through ImperiumCore 1.4.4 (no fixed "R$"); `zonasSemGuerra` empty by default; `/guerraadm status` and `recarregar` in the reader's language.
 
 ### Versões anteriores / Previous versions
 - 1.2.1 — painel de configurações do ImperiumCore 1.4+ / ImperiumCore 1.4+ settings panel.

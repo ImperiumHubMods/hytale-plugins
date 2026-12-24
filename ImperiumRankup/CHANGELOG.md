@@ -1,6 +1,6 @@
 # Changelog — ImperiumRankup
 
-## 1.5.1 — Português
+## 1.5.2 — Português
 - Primeira versão pública.
 - Escada de ranks com `/rankup`, `/ranks`, `/maxrankup` e prestígios, com editor visual no jogo (`/rankup3 editor`).
 - Cerimônia de promoção: título, som e partícula a cada rank; campo `categoria` e anúncio especial (som e título para todos) ao trocar
@@ -10,9 +10,10 @@
 - Rankup e prestígio como operação única: nunca cobrados duas vezes, com auditoria central do ImperiumCore e modo seguro.
 - Telas no Menu do Reino com o ImperiumEssentials; painel de ADM com escolha do jogador e do rank em lista.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; banco de dados opcional.
-- Escada de exemplo com 36 ranks, sem vantagens prontas (cada servidor descreve as suas).
+- Escada de exemplo genérica (7 ranks em 3 categorias, só dinheiro), sem vantagens prontas: cada servidor monta a sua escada.
+- **1.5.2:** escada de exemplo genérica (7 ranks em 3 categorias: Iniciante, Aventureiro, Lenda; só dinheiro); `economia.simbolo` vazio de fábrica = moeda do servidor (ImperiumCore 1.4.4+); resumo das integrações do `/rankup3 reload` no idioma de quem pede.
 
-## 1.5.1 — English
+## 1.5.2 — English
 - First public release.
 - Rank ladder with `/rankup`, `/ranks`, `/maxrankup` and prestiges, with an in-game visual editor (`/rankup3 editor`).
 - Promotion ceremony: title, sound and particle on every rank; `categoria` field and a special announcement (sound and title for
@@ -22,7 +23,8 @@
 - Rankup and prestige as a single-use operation: never charged twice, with ImperiumCore central audit and safe mode.
 - Realm Menu screens with ImperiumEssentials; admin panel picking the player and the rank from a list.
 - Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; optional database.
-- 36-rank example ladder with no ready-made perks (each server describes its own).
+- Generic example ladder (7 ranks in 3 categories, money only) with no ready-made perks: each server builds its own ladder.
+- **1.5.2:** generic example ladder (7 ranks in 3 categories: Iniciante, Aventureiro, Lenda; money only); empty factory `economia.simbolo` = server currency (ImperiumCore 1.4.4+); `/rankup3 reload` integrations summary in the language of whoever asks.
 
 ### Versões anteriores / Previous versions
 - 1.5.0 — cerimônia de promoção / promotion ceremony.

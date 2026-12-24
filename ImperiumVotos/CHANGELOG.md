@@ -1,6 +1,6 @@
 # Changelog — ImperiumVotos
 
-## 1.3.3 — Português
+## 1.3.4 — Português
 - Primeira versão pública.
 - Recompensas por voto recebidas pelo JHS-Votifier, com voto offline guardado e entregue no login.
 - Festa de votos, sequência de dias com marcos e ranking mensal; lembrete para quem não votou.
@@ -8,8 +8,9 @@
 - Nada pago em dobro: voto, sequência e festa como operação única do ImperiumCore; auditoria central, modo seguro e log técnico.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; banco de dados opcional.
 - Textos e valores padrão neutros: o nome do seu servidor vai no config e em `idiomas/`.
+- **1.3.4:** `/votosadmin status` e `recarregar` nos dois idiomas (no idioma de quem pediu).
 
-## 1.3.3 — English
+## 1.3.4 — English
 - First public release.
 - Vote rewards received through JHS-Votifier, with offline votes stored and delivered on login.
 - Vote party, daily streak milestones and monthly ranking; reminder for players who haven't voted.
@@ -17,6 +18,7 @@
 - Nothing paid twice: vote, streak and party as ImperiumCore single-use operations; central audit, safe mode and technical log.
 - Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; optional database.
 - Neutral texts and defaults: your server's name goes in the config and in `idiomas/`.
+- **1.3.4:** `/votosadmin status` and `recarregar` in both languages (in the requester's language).
 
 ### Versões anteriores / Previous versions
 - 1.3.2 — opções no painel de configurações do ImperiumCore 1.4+ / options in the ImperiumCore 1.4+ settings panel.

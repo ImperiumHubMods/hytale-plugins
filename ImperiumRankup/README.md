@@ -39,7 +39,8 @@ Foi inspirado no Rankup 3 do Minecraft: os nomes dos placeholders são os mesmos
 - Dados por jogador em JSON (padrão) ou MySQL/MariaDB.
 - Rankup e prestígio cobrados **uma vez só**, mesmo com clique duplo, dois admins ao mesmo tempo ou queda do servidor.
 - Idiomas pt-BR e en-US completos; cada jogador vê no idioma do próprio jogo.
-- Escada de exemplo com 36 ranks prontos (de Aldeão a Imperador) e 3 prestígios (desligados).
+- Escada de exemplo genérica com 7 ranks em 3 categorias (de Novato a Lenda) e 3 prestígios (desligados) — configure a sua
+  escada inteira (quantos ranks quiser, nomes, custos, grupos e recompensas) no `/rankup3 editor` ou no `config.json`.
 - Todas as opções do `config.json` editáveis dentro do jogo com o ImperiumCore 1.4+.
 
 ## Telas
@@ -158,8 +159,8 @@ destino tem categoria diferente da do rank atual, a mensagem pública é a do ra
 "NOVA CATEGORIA", todos ouvem `anuncios.somCategoria` e, com `tituloParaTodosNaCategoria`, veem o título. Som, partícula e título
 nunca travam a subida: se falharem, vão só para o log.
 
-**A escada de exemplo é um ponto de partida.** Os 36 ranks vêm com custos em dinheiro, nível RPG (RPGLeveling) e tempo de jogo, e as
-listas `desbloqueia` vêm vazias para cada servidor descrever as próprias vantagens. Antes de abrir o servidor, revise pelo
+**A escada de exemplo é um ponto de partida.** Os 7 ranks vêm com custos só em dinheiro (1.000 a 250.000, sem depender de
+outros mods) e as listas `desbloqueia` vêm vazias para cada servidor descrever as próprias vantagens. Antes de abrir o servidor, revise pelo
 `/rankup3 editor` (ou no `config.json`) nomes, custos, grupos, recompensas e textos de cada rank, ou apague a lista e monte a sua escada.
 
 Textos: `mods/ImperiumHub_ImperiumRankup/idiomas/pt-BR.lang` e `en-US.lang` (criados no primeiro início; a cópia editável vale mais

@@ -1,6 +1,6 @@
 # Changelog — ImperiumInvasao
 
-## 1.3.0 — Português
+## 1.3.1 — Português
 - Primeira versão pública.
 - Invasão do Reino em hora marcada: avisos com título e contagem, clima de guerra nos últimos minutos ("A HORDA SE APROXIMA" e trombeta
   para todos), portal para a arena, 3 ondas de hordas e chefe com 3 barras de vida, escudo, regeneração e habilidades.
@@ -10,8 +10,9 @@
 - Tela da invasão e painel da equipe; entrada opcional no Menu do Reino do ImperiumEssentials.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; banco de dados opcional
   (`banco.ligado`, desligado de fábrica).
+- **1.3.1:** moeda do servidor pelo ImperiumCore 1.4.4 (sem "R$" fixo); arena e portal vazios de fábrica (spawn do mundo; sem spawn legível a invasão não começa); respostas de `/invasaoadm` (status, recarregar, iniciar, parar, pular, arena, diagnóstico, testar) no idioma de quem lê.
 
-## 1.3.0 — English
+## 1.3.1 — English
 - First public release.
 - Scheduled Realm Invasion: warnings with title and countdown, war mood in the last minutes ("THE HORDE APPROACHES" and a horn for
   everyone), arena portal, 3 horde waves and a boss with 3 health bars, shield, regeneration and abilities.
@@ -20,6 +21,7 @@
 - Nothing paid twice: each reward is a single-use operation, with ImperiumCore central audit and safe mode.
 - Invasion screen and staff panel; optional ImperiumEssentials Realm Menu entry.
 - Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; optional database (`banco.ligado`, off by default).
+- **1.3.1:** server currency through ImperiumCore 1.4.4 (no fixed "R$"); arena and portal empty by default (world spawn; with no readable spawn the invasion does not start); `/invasaoadm` replies (status, reload, start, stop, skip, arena, diagnostics, test) in the reader's language.
 
 ### Versões anteriores / Previous versions
 - 1.2.4 — banco opcional (`banco.ligado`) e textos em inglês completos / optional database (`banco.ligado`) and complete English texts.

@@ -1,6 +1,6 @@
 # Changelog — ImperiumDiscord
 
-## 1.2.2 — Português
+## 1.2.3 — Português
 - Primeira versão pública.
 - Chat jogo ↔ Discord por robô próprio, com bloqueio de silenciados/banidos e menções neutralizadas.
 - Avisos de entrada, saída, morte, servidor ligado/desligado e conquistas (rank, votos, chefes, masmorras); contador de online.
@@ -10,8 +10,9 @@
 - Auditoria central (sem gravar textos nem códigos); presente de vínculo nunca em dobro; modo seguro e log técnico.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos e valores padrão neutros; pt-BR e en-US; banco de
   dados opcional.
+- **1.2.3:** status do ADM (motivo do robô desligado) e exemplos do `/discordadm testar` nos dois idiomas.
 
-## 1.2.2 — English
+## 1.2.3 — English
 - First public release.
 - Game ↔ Discord chat through your own bot, with muted/banned blocking and neutralized mentions.
 - Join, leave, death, server start/stop and achievement notices (rank, votes, bosses, dungeons); online counter.
@@ -20,6 +21,7 @@
 - My account and Admin screens; optional ImperiumEssentials Realm Menu entry.
 - Central audit (never storing texts or codes); link gift never given twice; safe mode and technical log.
 - Every config option editable in game with ImperiumCore 1.4+; neutral default texts and values; pt-BR and en-US; optional database.
+- **1.2.3:** admin status (reason the bot is off) and `/discordadm testar` samples in both languages.
 
 ### Versões anteriores / Previous versions
 - 1.2.1 — painel de configurações do ImperiumCore 1.4+ / ImperiumCore 1.4+ settings panel.

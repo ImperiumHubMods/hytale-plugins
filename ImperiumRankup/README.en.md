@@ -39,7 +39,8 @@ It was inspired by Rankup 3 for Minecraft: the placeholder names are the same, w
 - Per-player data in JSON (default) or MySQL/MariaDB.
 - Rankup and prestige charged **only once**, even with a double click, two admins at the same time or a server crash.
 - Full pt-BR and en-US languages; each player sees their own game language.
-- Example ladder with 36 ready ranks (from Aldeão to Imperador) and 3 prestiges (disabled).
+- Generic example ladder with 7 ranks in 3 categories (from Novato to Lenda) and 3 prestiges (disabled) — configure your whole
+  ladder (as many ranks as you want, names, costs, groups and rewards) in `/rankup3 editor` or in `config.json`.
 - Every `config.json` option editable in game with ImperiumCore 1.4+.
 
 ## Screens
@@ -158,8 +159,8 @@ destination rank has a different category from the current one, the public messa
 one), the player sees "NEW CATEGORY", everyone hears `anuncios.somCategoria` and, with `tituloParaTodosNaCategoria`, sees the title.
 Sound, particle and title never block a rankup: if they fail, they only go to the log.
 
-**The example ladder is a starting point.** The 36 ranks come with money, RPG level (RPGLeveling) and playtime costs, and the
-`desbloqueia` lists are empty so each server can describe its own perks. Before opening the server, review with `/rankup3 editor` (or in
+**The example ladder is a starting point.** The 7 ranks come with money-only costs (1,000 to 250,000, no other mods needed) and
+the `desbloqueia` lists are empty so each server can describe its own perks. Before opening the server, review with `/rankup3 editor` (or in
 `config.json`) the names, costs, groups, rewards and texts of each rank, or delete the list and build your own ladder.
 
 Texts: `mods/ImperiumHub_ImperiumRankup/idiomas/pt-BR.lang` and `en-US.lang` (created on first start; the editable copy wins over the

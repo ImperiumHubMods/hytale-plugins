@@ -1,6 +1,6 @@
 # Changelog — ImperiumRegistro
 
-## 1.1.0 — Português
+## 1.1.1 — Português
 - Desfazer/refazer e devolução de inventário com as garantias contra duplicação (continuam nascendo desligados: `rollbackAtivo` e
   `devolucaoAtiva`).
 - A prévia é refeita e comparada antes de executar e vale `rollback.validadePrevia` minutos (padrão 10).
@@ -12,8 +12,9 @@
   `devolucao.morteSemForcar` para servidores sem o ImperiumTumulo.
 - Decisão da equipe nunca durante a execução; estado danificado bloqueia as ações sensíveis sem desfazer nada sozinho.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+.
+- **1.1.1:** recarregar e alertas do banco no `/registroadm estado` nos dois idiomas; `servidor` = `principal` de fábrica.
 
-## 1.1.0 — English
+## 1.1.1 — English
 - Undo/redo and inventory returns with the anti-duplication guarantees (still shipped turned off: `rollbackAtivo` and
   `devolucaoAtiva`).
 - The preview is rebuilt and compared before running and is valid for `rollback.validadePrevia` minutes (default 10).
@@ -25,6 +26,7 @@
   `devolucao.morteSemForcar` for servers without ImperiumTumulo.
 - Staff decisions never during execution; a damaged state blocks sensitive actions without undoing anything on its own.
 - Every config option editable in game with ImperiumCore 1.4+.
+- **1.1.1:** reload and database alerts in `/registroadm estado` in both languages; `servidor` = `principal` by default.
 
 ### Versões anteriores / Previous versions
 - 1.0.1 — registro, inspetor, pesquisa e estatísticas; diário mais resistente / logging, inspector, lookup and statistics; sturdier journal.

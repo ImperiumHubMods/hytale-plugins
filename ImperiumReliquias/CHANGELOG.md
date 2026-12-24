@@ -1,6 +1,6 @@
 # Changelog — ImperiumReliquias
 
-## 1.2.4 — Português
+## 1.2.5 — Português
 - Primeira versão pública.
 - Quatro relíquias presas ao dono: Machado do Rei (derruba a árvore inteira e replanta), Cristal do Saber (XP do RPGLeveling), Amuleto do Domador (feras do Tamework) e Lanterna do Reino.
 - Entrega automática a quem tem a permissão e recuperação com espera, sem gerar cópias.
@@ -9,8 +9,9 @@
 - Auditoria central do ImperiumCore, operação única com marca de origem (nada em dobro) e modo seguro.
 - Opções editáveis pelo painel de configurações do ImperiumCore 1.4+; textos em pt-BR e en-US e traduções da comunidade.
 - Respostas da equipe (`/reliquiasadm status`, `recarregar`, `teste` e aba Admin) no idioma de quem pede.
+- **1.2.5:** moeda do ImperiumCore 1.4.4 (sem "R$" fixo no código).
 
-## 1.2.4 — English
+## 1.2.5 — English
 - First public release.
 - Four owner-bound relics: King's Axe (fells the whole tree and replants), Crystal of Knowledge (RPGLeveling XP), Tamer's Amulet (Tamework creatures) and Kingdom Lantern.
 - Automatic delivery to players with the permission and recovery with a cooldown, without creating copies.
@@ -19,6 +20,7 @@
 - ImperiumCore central audit, single-use operations with an origin mark (nothing twice) and safe mode.
 - Options editable from the ImperiumCore 1.4+ settings panel; texts in pt-BR and en-US plus community translations.
 - Staff replies (`/reliquiasadm status`, `recarregar`, `teste` and Admin tab) in the language of whoever asks.
+- **1.2.5:** ImperiumCore 1.4.4 currency (no hard-coded "R$").
 
 ### Versões anteriores / Previous versions
 - 1.2.3 — respostas da equipe no idioma de quem pede / staff replies in the asker's language.

@@ -139,7 +139,7 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 - Texts live in `mods/ImperiumHub_ImperiumLive/idiomas/<language>.lang` (copied from the jar on first start; editable). The `cmd.*` and `arg.*` keys are also the in-game command descriptions.
 - The message language is the server's, chosen with `idioma` in the config.
 - For a new language, create `idiomas/<code>.lang` (e.g. `es-ES.lang`) in the same folder; missing keys fall back to the default. With ImperiumCore 1.3+, `/imperiumcore idioma exportar` generates the template with every key and `/imperiumcore idioma conferir` points out missing or extra keys.
-- **Note:** in version 1.0.3 the `en-US.lang` file shipped in the jar still contains the Portuguese texts. To use English, translate the `idiomas/en-US.lang` copy and set `"idioma": "en-US"`.
+- The `en-US.lang` shipped in the jar is fully in English (since 1.0.4); status, reload and tour point messages follow each viewer's game language, and the rest follows the config `idioma` (set `"idioma": "en-US"` for everything in English).
 - The subtitle shown on the camera's screen (key `hud.sub`) ships as "Live broadcast": to show your server's name, change that key in your `idiomas/<language>.lang` and run `/live recarregar`.
 
 ## Audit and logs

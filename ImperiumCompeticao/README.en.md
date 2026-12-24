@@ -143,11 +143,11 @@ File: `mods/ImperiumHub_ImperiumCompeticao/config.json`. Reload: `/competicaoadm
 | `arena.pontosVitoria` / `pontosEmpate` / `pontosCla` | `3` / `1` / `1` | Season and clan points |
 | `arena.aposta.ligada` / `minimo` / `maximo` / `taxa` | `true` / `100` / `50000` / `0.05` | Wager (fee from 0 to 0.5) |
 | `arena.anunciar` / `protegerConstrucao` / `soDanoDoAdversario` | `true` / `true` / `true` | Broadcasts, Colosseum protection and damage filter |
-| `temporada.ligada` / `alinharComPasse` | `true` / `true` | Turns on and follows the Pass dates (ImperiumMissoes) |
-| `temporada.id` / `nome` / `inicio` / `fim` | sample season | Season without the Pass (`YYYY-MM-DD` dates) |
+| `temporada.ligada` / `alinharComPasse` | `false` / `true` | Turns the season on (ships **off**: it is an example) and follows the Pass dates (ImperiumMissoes) |
+| `temporada.id` / `nome` / `inicio` / `fim` | `t1` / `Temporada 1` / `2027-01-01` / `2027-03-31` (example) | Season without the Pass (`YYYY-MM-DD` dates) |
 | `temporada.mostrar` | `10` | Ranking lines (3–50) |
 | `temporada.categorias` | 6 categories | `id`, `nome`, `fonte`, `modo` (`ganho`/`absoluto`), `formato` (`reais`/`minutos`/`numero`), `unidade`, `minimo`, `premios`, `tituloGrupo`, `tituloNome` |
-| `gincanas` | 1 sample gymkhana | `id`, `nome`, `inicio`, `fim` (`YYYY-MM-DDTHH:MM`), `descricao`, `missoes` (`id`, `nome`, `fonte`, `meta`, `pontos`), `premios`, `tituloGrupo`, `tituloNome`, `minimo`, `mostrar` |
+| `gincanas` | none (empty list; example under Installation) | `id`, `nome`, `inicio`, `fim` (`YYYY-MM-DDTHH:MM`), `descricao`, `missoes` (`id`, `nome`, `fonte`, `meta`, `pontos`), `premios`, `tituloGrupo`, `tituloNome`, `minimo`, `mostrar` |
 | `tetos.dinheiroPorPremio` / `chavesPorPremio` / `dinheiroPorTemporada` / `dinheiroPorGincana` | `100000` / `3` / `600000` / `150000` | Prize caps (excess is cut and noted in the log) |
 | `espelho.ligado` / `segundos` / `duelosHistorico` / `eventos` | `true` / `60` / `2000` / `true` | Database mirror (only acts with the database on) |
 
@@ -207,13 +207,33 @@ The password stays only in the server's `config.json`.
 
 ## Installation
 1. Stop the server.
-2. Put ImperiumCore (1.4.3+) and `ImperiumCompeticao-1.2.5.jar` in `mods/` (and ImperiumEssentials, VaultUnlocked and SimpleClaims if you
+2. Put ImperiumCore (1.4.3+) and `ImperiumCompeticao-1.2.7.jar` in `mods/` (and ImperiumEssentials, VaultUnlocked and SimpleClaims if you
    want money prizes, wagers and clans).
 3. Start the server; `config.json` is created in `mods/ImperiumHub_ImperiumCompeticao/`.
 4. Adjust `arena`, `temporada`, `gincanas` and the prize commands (Settings screen or `config.json`).
 5. Create the title groups in your permission system and give `imperiumcompeticao.admin` to administration.
 6. In game, run `/competicaoadm arena centro` at the chosen spot and then `/competicaoadm arena construir`.
 7. If you want wagers, turn on `apostasAtivas` and run `/competicaoadm recarregar`.
+
+The season ships turned off: set `temporada.ligada = true` with your own id, name and dates. No gymkhana ships ready: create yours in
+`gincanas` (example below, in `config.json`, then `/competicaoadm recarregar`):
+
+```json
+"gincanas": [
+  {
+    "id": "exemplo", "nome": "Sample Gymkhana",
+    "inicio": "2027-02-01T00:00", "fim": "2027-02-14T23:59",
+    "descricao": "Two weeks of missions: every goal reached is worth points.",
+    "missoes": [
+      { "id": "tempo5h", "nome": "Play for 5 hours", "fonte": "tempo", "meta": 300, "pontos": 10 },
+      { "id": "duelo1", "nome": "Win 1 duel in the Colosseum", "fonte": "arena_vitorias", "meta": 1, "pontos": 10 }
+    ],
+    "premios": [ { "dinheiro": 5000 }, { "dinheiro": 3000 }, { "dinheiro": 1000 } ],
+    "tituloGrupo": "titulo_campeao_gincana", "tituloNome": "Gymkhana Champion",
+    "minimo": 10, "mostrar": 10
+  }
+]
+```
 
 Uninstall: remove the jar. Data stays on disk and saved inventories come back when the plugin returns.
 
@@ -270,6 +290,7 @@ inventory are saved immediately; chests, blocks and items on the ground depend o
   stays stored and is never paid twice. Use `/competicaoadm pagar <nick>` with the player online.
 
 ## Version history
+- **1.2.7** (2026-12-24) — neutral factory defaults: the sample season ships turned off (`temporada.ligada = false`, "Temporada 1") and no gymkhana ships ready (example in the manual); existing configs stay the same.
 - **1.2.6** (2026-12-23) — amounts in the server currency (symbol from ImperiumCore 1.4.4+; with an older Core, "$"); `/competicaoadm status` and `recarregar` in the language of whoever asks (pt-BR and en-US); factory Colosseum in the `default` world centred on the world spawn (`centroX/Y/Z` = null).
 - **1.2.5** (2026-12-23) — optional database with `banco.ligado` (new installs without a database; requires ImperiumCore 1.4.3+).
 - **1.2.4** — wagers rewritten with no money lost or duplicated (charge recorded before withdrawal, double settlement blocked, turning off

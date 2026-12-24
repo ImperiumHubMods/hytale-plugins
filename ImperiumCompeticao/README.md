@@ -142,11 +142,11 @@ Arquivo: `mods/ImperiumHub_ImperiumCompeticao/config.json`. Recarregar: `/compet
 | `arena.pontosVitoria` / `pontosEmpate` / `pontosCla` | `3` / `1` / `1` | Pontos de temporada e de clã |
 | `arena.aposta.ligada` / `minimo` / `maximo` / `taxa` | `true` / `100` / `50000` / `0.05` | Aposta (taxa de 0 a 0,5) |
 | `arena.anunciar` / `protegerConstrucao` / `soDanoDoAdversario` | `true` / `true` / `true` | Anúncios, proteção do Coliseu e filtro de dano |
-| `temporada.ligada` / `alinharComPasse` | `true` / `true` | Liga e segue as datas do Passe (ImperiumMissoes) |
-| `temporada.id` / `nome` / `inicio` / `fim` | temporada de exemplo | Temporada sem o Passe (datas `AAAA-MM-DD`) |
+| `temporada.ligada` / `alinharComPasse` | `false` / `true` | Liga a temporada (de fábrica vem **desligada**: é um exemplo) e segue as datas do Passe (ImperiumMissoes) |
+| `temporada.id` / `nome` / `inicio` / `fim` | `t1` / `Temporada 1` / `2027-01-01` / `2027-03-31` (exemplo) | Temporada sem o Passe (datas `AAAA-MM-DD`) |
 | `temporada.mostrar` | `10` | Linhas do ranking (3–50) |
 | `temporada.categorias` | 6 categorias | `id`, `nome`, `fonte`, `modo` (`ganho`/`absoluto`), `formato` (`reais`/`minutos`/`numero`), `unidade`, `minimo`, `premios`, `tituloGrupo`, `tituloNome` |
-| `gincanas` | 1 gincana de exemplo | `id`, `nome`, `inicio`, `fim` (`AAAA-MM-DDTHH:MM`), `descricao`, `missoes` (`id`, `nome`, `fonte`, `meta`, `pontos`), `premios`, `tituloGrupo`, `tituloNome`, `minimo`, `mostrar` |
+| `gincanas` | nenhuma (lista vazia; exemplo na Instalação) | `id`, `nome`, `inicio`, `fim` (`AAAA-MM-DDTHH:MM`), `descricao`, `missoes` (`id`, `nome`, `fonte`, `meta`, `pontos`), `premios`, `tituloGrupo`, `tituloNome`, `minimo`, `mostrar` |
 | `tetos.dinheiroPorPremio` / `chavesPorPremio` / `dinheiroPorTemporada` / `dinheiroPorGincana` | `100000` / `3` / `600000` / `150000` | Tetos dos prêmios (o que passar é cortado e anotado no log) |
 | `espelho.ligado` / `segundos` / `duelosHistorico` / `eventos` | `true` / `60` / `2000` / `true` | Espelho no banco (só age com banco ligado) |
 
@@ -208,13 +208,33 @@ no `config.json` do servidor.
 
 ## Instalação
 1. Pare o servidor.
-2. Coloque o ImperiumCore (1.4.3+) e `ImperiumCompeticao-1.2.5.jar` em `mods/` (e ImperiumEssentials, VaultUnlocked e SimpleClaims, se
+2. Coloque o ImperiumCore (1.4.3+) e `ImperiumCompeticao-1.2.7.jar` em `mods/` (e ImperiumEssentials, VaultUnlocked e SimpleClaims, se
    quiser prêmios em dinheiro, apostas e clãs).
 3. Suba o servidor; o `config.json` é criado em `mods/ImperiumHub_ImperiumCompeticao/`.
-4. Ajuste `arena`, `temporada`, `gincanas` e os comandos de prêmio (tela de Configurações ou `config.json`).
+4. Ajuste `arena`, `temporada` e os comandos de prêmio (tela de Configurações ou `config.json`). A temporada vem desligada: ponha
+   `temporada.ligada = true` com o id, o nome e as datas da sua. Nenhuma gincana vem pronta: crie as suas em `gincanas` (exemplo abaixo).
 5. Crie os grupos de título no seu sistema de permissões e dê `imperiumcompeticao.admin` à administração.
 6. Em jogo, rode `/competicaoadm arena centro` no lugar escolhido e depois `/competicaoadm arena construir`.
 7. Se quiser apostas, ligue `apostasAtivas` e rode `/competicaoadm recarregar`.
+
+Exemplo de gincana (no `config.json`, depois `/competicaoadm recarregar`):
+
+```json
+"gincanas": [
+  {
+    "id": "exemplo", "nome": "Gincana de Exemplo",
+    "inicio": "2027-02-01T00:00", "fim": "2027-02-14T23:59",
+    "descricao": "Duas semanas de missões: cada meta batida vale pontos.",
+    "missoes": [
+      { "id": "tempo5h", "nome": "Jogar 5 horas", "fonte": "tempo", "meta": 300, "pontos": 10 },
+      { "id": "duelo1", "nome": "Vencer 1 duelo no Coliseu", "fonte": "arena_vitorias", "meta": 1, "pontos": 10 }
+    ],
+    "premios": [ { "dinheiro": 5000 }, { "dinheiro": 3000 }, { "dinheiro": 1000 } ],
+    "tituloGrupo": "titulo_campeao_gincana", "tituloNome": "Campeão da Gincana",
+    "minimo": 10, "mostrar": 10
+  }
+]
+```
 
 Desfazer: tirar o jar. Os dados ficam no disco e inventários guardados voltam quando o plugin voltar.
 
@@ -272,6 +292,7 @@ salvos na hora; baús, blocos e itens no chão dependem do salvamento do mundo (
   guardado e nunca é pago em dobro. Use `/competicaoadm pagar <nick>` com o jogador online.
 
 ## Histórico de versões
+- **1.2.7** (24/12/2026) — padrões de fábrica neutros: a temporada de exemplo vem desligada (`temporada.ligada = false`, "Temporada 1") e nenhuma gincana vem pronta (exemplo no manual); quem já tem config continua igual.
 - **1.2.6** (23/12/2026) — valores na moeda do servidor (símbolo do ImperiumCore 1.4.4+; com Core antigo, "$"); `/competicaoadm status` e `recarregar` no idioma de quem pede (pt-BR e en-US); Coliseu de fábrica no mundo `default` com centro no spawn do mundo (`centroX/Y/Z` = null).
 - **1.2.5** (23/12/2026) — banco opcional com `banco.ligado` (instalação nova sem banco; exige ImperiumCore 1.4.3+).
 - **1.2.4** — apostas reescritas sem dinheiro perdido nem duplicado (cobrança gravada antes do saque, acerto duplo bloqueado, desligar no

@@ -1,6 +1,6 @@
 # Changelog — ImperiumPortal
 
-## 1.2.3 — Português
+## 1.2.4 — Português
 - Primeira versão pública.
 - `/rtp` para um lugar seguro na zona do nível do jogador (RPGLeveling), fora de terrenos e áreas proibidas.
 - Aquecimento parado, proteção na chegada, sem fuga de combate e espera por rank/VIP com piso mínimo.
@@ -9,8 +9,9 @@
 - Auditoria central de todo teleporte (origem e destino) e das recusas; pt-BR e en-US.
 - Guia para adaptar centro, áreas proibidas, capital e portal ao seu mapa.
 - Aviso da capital protegida e respostas de `/portaladm testar`, `simular` e `zonas` no idioma de quem lê.
+- **1.2.4:** padrões neutros de fábrica: `rtp.centroX/centroZ` vazios (= spawn do mundo de destino), `areasProibidas` e `portais` vazios; o teste do templo volta ao spawn do mundo.
 
-## 1.2.3 — English
+## 1.2.4 — English
 - First public release.
 - `/rtp` to a safe spot in the player's level zone (RPGLeveling), outside claims and forbidden areas.
 - Still warm-up, arrival protection, no combat escape and rank/VIP cooldowns with a minimum floor.
@@ -19,6 +20,7 @@
 - Central audit of every teleport (origin and destination) and refusal; pt-BR and en-US.
 - Guide to adapt center, forbidden areas, capital and portal to your map.
 - Protected-capital message and replies from `/portaladm testar`, `simular` and `zonas` in the reader's language.
+- **1.2.4:** neutral factory defaults: `rtp.centroX/centroZ` empty (= spawn of the destination world), `areasProibidas` and `portais` empty; the temple test returns to the world spawn.
 
 ### Versões anteriores / Previous versions
 - 1.2.2 — idioma de quem lê nas respostas da equipe / reader's language in staff replies.

@@ -1,6 +1,6 @@
 # Changelog — ImperiumAventura
 
-## 1.2.4 — Português
+## 1.2.5 — Português
 - Primeira versão pública.
 - Masmorra do Reino 24 h em instância própria: andares sem fim, guardião a cada 5 andares, até 4 jogadores por corrida e ninguém perde
   itens (a morte é cancelada e o jogador sai com o que ganhou).
@@ -11,8 +11,9 @@
 - Sala do grupo, tela da Caçada e painel da equipe; entrada opcional no Menu do Reino do ImperiumEssentials.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; banco de dados opcional
   (`banco.ligado`, desligado de fábrica).
+- **1.2.5:** moeda do servidor pelo ImperiumCore 1.4.4 (sem "R$" fixo, também nas regras com `{{moeda}}`); `caca.spawnX/spawnZ` vazios de fábrica (spawn do mundo); `/aventuraadm status`, `recarregar`, `conferir` e `testar` no idioma de quem lê.
 
-## 1.2.4 — English
+## 1.2.5 — English
 - First public release.
 - 24 h Realm Dungeon in its own instance: endless floors, a guardian every 5 floors, up to 4 players per run and no item loss (death is
   cancelled and the player leaves with what they earned).
@@ -22,6 +23,7 @@
   rewards kept for offline players.
 - Group room, Hunt screen and staff panel; optional ImperiumEssentials Realm Menu entry.
 - Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; optional database (`banco.ligado`, off by default).
+- **1.2.5:** server currency through ImperiumCore 1.4.4 (no fixed "R$", also in the rules via `{{moeda}}`); `caca.spawnX/spawnZ` empty by default (world spawn); `/aventuraadm status`, `recarregar`, `conferir` and `testar` in the reader's language.
 
 ### Versões anteriores / Previous versions
 - 1.2.2 — painel de configurações do ImperiumCore 1.4+ / ImperiumCore 1.4+ settings panel.

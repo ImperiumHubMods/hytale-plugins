@@ -139,7 +139,7 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 - Os textos ficam em `mods/ImperiumHub_ImperiumLive/idiomas/<idioma>.lang` (copiados do jar na primeira subida; editáveis). As chaves `cmd.*` e `arg.*` também são as descrições dos comandos no jogo.
 - O idioma das mensagens é o do servidor, escolhido em `idioma` no config.
 - Para um idioma novo, crie `idiomas/<codigo>.lang` (ex.: `es-ES.lang`) na mesma pasta; chave que faltar cai no padrão. Com o ImperiumCore 1.3+, `/imperiumcore idioma exportar` gera o modelo com todas as chaves e `/imperiumcore idioma conferir` aponta chaves faltando ou sobrando.
-- **Atenção:** na versão 1.0.3 o arquivo `en-US.lang` que vem no jar ainda está com os textos em português. Para usar em inglês, traduza a cópia `idiomas/en-US.lang` e ponha `"idioma": "en-US"`.
+- O `en-US.lang` que vem no jar está completo em inglês (desde a 1.0.4); status, recarregar e pontos do passeio saem no idioma do jogo de quem vê, e o resto segue o `idioma` do config (ponha `"idioma": "en-US"` para tudo em inglês).
 - O subtítulo mostrado na tela da câmera (chave `hud.sub`) vem como "Transmissão ao vivo": para pôr o nome do seu servidor, troque o texto dessa chave no seu `idiomas/<idioma>.lang` e rode `/live recarregar`.
 
 ## Auditoria e logs

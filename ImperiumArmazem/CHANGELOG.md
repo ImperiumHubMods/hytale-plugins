@@ -1,6 +1,6 @@
 # Changelog — ImperiumArmazem
 
-## 1.2.3 — Português
+## 1.2.4 — Português
 - Primeira versão pública (com o aviso de licença `LICENSE.txt` dentro do jar).
 - Núcleo no terreno do clã (SimpleClaims) com estoque virtual de 540 a 10.000 espaços em 20 níveis configuráveis (com níveis VIP).
 - Tela com busca, retirar, guardar mochila, puxar os baús do terreno, melhorar e recolher; núcleo indestrutível.
@@ -8,8 +8,9 @@
 - Painel do jogador e de ADM; entrada opcional no Menu do Reino do ImperiumEssentials.
 - Nada em dobro: compras, níveis, vendas e retiradas como operação única; auditoria central, modo seguro e log técnico.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; banco de dados opcional.
+- **1.2.4:** moeda do servidor pelo ImperiumCore 1.4.4+ (antes "R$" fixo); classes de rank de fábrica de exemplo (`iniciante`…`lenda`, `prestigio`).
 
-## 1.2.3 — English
+## 1.2.4 — English
 - First public release (with the `LICENSE.txt` license notice inside the jar).
 - Core in the clan's claim (SimpleClaims) with virtual stock from 540 to 10,000 slots across 20 configurable levels (with VIP levels).
 - Screen with search, take, store backpack, pull claim chests, upgrade and pick up; indestructible core.
@@ -17,6 +18,7 @@
 - Player and admin panel; optional ImperiumEssentials Realm Menu entry.
 - Nothing twice: purchases, levels, sales and withdrawals as single-use operations; central audit, safe mode and technical log.
 - Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; optional database.
+- **1.2.4:** server currency through ImperiumCore 1.4.4+ (previously a fixed "R$"); example factory rank classes (`iniciante`…`lenda`, `prestigio`).
 
 ### Versões anteriores / Previous versions
 - 1.2.2 — motivo da recusa da carteira no idioma de quem compra / wallet refusal reason in the buyer's language.

@@ -1,6 +1,6 @@
 # Changelog — ImperiumEspaco
 
-## 1.2.2 — Português
+## 1.2.3 — Português
 - Primeira versão pública (com o aviso de licença `LICENSE.txt` dentro do jar).
 - Ilha privada para cada jogador autorizado, num mundo à parte, vazio e protegido (sem PvP, criaturas ou dano de queda).
 - Convites, espaço aberto a visitas e volta para onde o jogador estava.
@@ -8,8 +8,9 @@
 - Telas para jogador e equipe, no Menu do Reino com o ImperiumEssentials.
 - Ilha construída uma vez só (operação única), auditoria central e cópia opcional em banco MariaDB/MySQL.
 - Opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
+- **1.2.3:** moeda do ImperiumCore 1.4.4 (sem "R$" fixo no código).
 
-## 1.2.2 — English
+## 1.2.3 — English
 - First public release (with the `LICENSE.txt` license notice inside the jar).
 - A private island for each authorized player, in a separate, empty and protected world (no PvP, creatures or fall damage).
 - Invites, spaces open to visitors and return to where the player was.
@@ -17,6 +18,7 @@
 - Player and staff screens, in the Realm Menu with ImperiumEssentials.
 - Island built only once (single operation), central audit and optional copy into a MariaDB/MySQL database.
 - Options editable through the ImperiumCore 1.4+ settings panel.
+- **1.2.3:** ImperiumCore 1.4.4 currency (no hard-coded "R$").
 
 ### Versões anteriores / Previous versions
 - 1.2.1 — opções no painel de configurações do ImperiumCore 1.4+ / options in the ImperiumCore 1.4+ settings panel.
