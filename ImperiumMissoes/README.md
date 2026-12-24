@@ -4,7 +4,7 @@
 
 # ImperiumMissoes — recompensa diária, missões e Passe de temporada
 
-> Versão 1.2.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.5 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 
@@ -124,7 +124,7 @@ Sem o Core 1.4, edita-se o `config.json` e usa-se `/missoesadm recarregar`.
 
 - **Sem banco (padrão de fábrica — `banco` vazio):** tudo funciona só com os arquivos da pasta do plugin — dados, telas, operação única e auditoria (diário local do ImperiumCore). Nada é conectado.
 - **Com banco MariaDB/MySQL:** o progresso, as missões ativas, o histórico e a temporada vão também para tabelas próprias (`missao_*`), para um site ou painel mostrar, e os níveis de `espelho.niveisPublicos` viram eventos públicos. O arquivo continua sendo a fonte da verdade; banco fora do ar = o jogo segue e a pendência é reenviada.
-- **Como ligar:** preencha o bloco `banco` do `config.json` (`host`, `porta` 3306, `base`, `usuario`, `senha` e, se quiser, `parametros`, `tamanhoPool`, `segundosConectar`, `segundosConsulta`). Com o ImperiumCore 1.4.3+, `banco.ligado: false` desliga de vez, mesmo com os dados preenchidos. As tabelas **não são criadas pelo plugin**: o esquema SQL vem no pacote de download — aplique-o no seu banco. Sem as tabelas, o plugin avisa no log e só não espelha.
+- **Como ligar:** preencha o bloco `banco` do `config.json` (`host`, `porta` 3306, `base`, `usuario`, `senha` e, se quiser, `parametros`, `tamanhoPool`, `segundosConectar`, `segundosConsulta`). Com o ImperiumCore 1.4.3+, `banco.ligado: false` desliga de vez, mesmo com os dados preenchidos — e, desde a 1.2.5, também não usa conexão compartilhada de outro plugin ImperiumHub (`usarBancoDaPonte`). As tabelas **não são criadas pelo plugin**: o esquema SQL vem no pacote de download — aplique-o no seu banco. Sem as tabelas, o plugin avisa no log e só não espelha.
 - A conexão (que tem senha) fica só no arquivo: a tela de Configurações nunca a mostra.
 
 ## Compatibilidade e recomendações
@@ -193,6 +193,7 @@ As missões gravam na **auditoria central do ImperiumCore** (diário só de acr�
 **O prêmio em dinheiro não caiu.** Sem o ImperiumEssentials 1.4.2+ ele fica pendente para a equipe em `/auditoria` › Operações.
 
 ## Histórico de versões
+- **1.2.5** (23/12/2026) — `banco.ligado: false` vale também para a conexão compartilhada; `/missoesadm status` e `recarregar` nos dois idiomas; valores em dinheiro com o símbolo da moeda do servidor (ImperiumCore 1.4.4+; antes "R$" fixo).
 - **1.2.2** (23/12/2026) — config editável no painel do ADM do ImperiumCore 1.4+ (Menu do Reino › Equipe › Configurações), com conferência de faixas, `.bak` e recarga; tela do jogador no molde novo (páginas no Passe e nos Títulos, confirmação da troca) e en-US completo.
 - **1.2.1** (23/12/2026) — revisão de segurança: economia conferida (ImperiumEssentials 1.4.2+), resposta incerta pendente para a equipe, pedidos da equipe sem duplicação, nome atual nos comandos.
 - **1.2.0** (23/12/2026) — auditoria central, operação única em todo prêmio, prova no arquivo do jogador com retomada segura, modo seguro, idioma por jogador, log técnico.

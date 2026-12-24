@@ -100,7 +100,7 @@ Arquivo: `mods/ImperiumHub_ImperiumGuarda/config.json`. Recarregar: `/guarda rec
 | `voo.msChecagem` | `1000` | Intervalo da checagem (250–10000 ms) |
 | `voo.segundosQuedaSegura` | `10` | Segundos sem dano de queda após cortar o voo |
 | `voo.permissaoLiberar` | `imperiumguarda.voo.liberar` | Permissão para voar nas áreas |
-| `voo.areas` | `spawn`, `minijogos`, `invasao`, `masmorras` | Lista de áreas (ver abaixo) |
+| `voo.areas` | `masmorras` | Lista de áreas (ver abaixo) |
 | `combate.ligado` | `true` | Liga a marca de combate |
 | `combate.segundosMarca` | `15` | Duração da marca (3–120) |
 | `combate.avisarFuga` | `true` | Avisa a equipe de quem sai marcado |
@@ -212,6 +212,8 @@ dinheiro. Cada punição continua também no histórico e no diário mensal da G
   sobrepor essas áreas.
 
 ## Histórico de versões
+- **1.2.2** (23/12/2026) — moeda do ImperiumCore 1.4.4; status do ADM e descrição das áreas sem voo nos dois idiomas; de fábrica só a
+  área `masmorras` e motivo/rodapé de ban neutros.
 - **1.2.1** (23/12/2026) — opções editáveis no painel de configurações do ImperiumCore 1.4+; permissões no catálogo `/permissoes` e no
   LuckPerms.
 - **1.2.0** — auditoria central do ImperiumCore 1.3.1 em todas as punições, perdões, expirações de ban, cortes de voo, fugas de combate,

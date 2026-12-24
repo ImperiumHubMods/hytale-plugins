@@ -1,5 +1,3 @@
-![](banner.png)
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumFiltro — console limpo, sem esconder problema de verdade

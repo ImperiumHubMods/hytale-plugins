@@ -4,7 +4,7 @@
 
 # ImperiumCore — base dos plugins ImperiumHub, com painel do ADM e auditoria central
 
-> Versão 1.4.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.4.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 
@@ -126,6 +126,8 @@ Pasta: `mods/ImperiumHub_ImperiumCore/` (criada no primeiro boot). Quase tudo ta
 | `posBoot.comandos[].somenteSePlugin` | `GilloDaby:BetterShopAuction` | `Grupo:Nome` do plugin que precisa estar carregado (vazio = sempre) |
 | `posBoot.comandos[].nota` | (texto) | Anotação livre |
 | `luckPermsObrigatorio` | `false` | `true` = decisões de segurança dos plugins recusam quando o LuckPerms não está presente |
+| `moeda.simbolo` | vazio | Símbolo do dinheiro em todos os plugins Imperium. Vazio = automático: o `economia.simbolo` do ImperiumEssentials, senão o do provedor do VaultUnlocked, senão `$` |
+| `moeda.separadorMilhar` · `moeda.separadorDecimal` | vazio | Vazio = automático (`.` e `,` com `R$`; `,` e `.` com os outros) |
 
 O padrão do pós-boot resolve um problema conhecido: lojas que procuram a economia antes de ela ser registrada.
 
@@ -182,7 +184,7 @@ rankings e dados dos plugins funcionam normalmente. Nada a configurar.
 O arquivo continua sendo a fonte da verdade: o jogo nunca depende do banco.
 - Ligar: crie `mods/ImperiumHub_ImperiumCore/espelho.json` com `{"ligado": true, "segundos": 10, "banco": {…}}` (bloco de
   conexão acima). `"ligado": false` desliga o espelho de todos os plugins.
-- Em cada plugin, `banco.ligado` escolhe o modo daquele plugin. `false` = aquele plugin nunca conecta.
+- Em cada plugin, `banco.ligado` escolhe o modo daquele plugin. `false` = aquele plugin nunca conecta. Desde a 1.4.4 esse interruptor aparece na tela de Configurações (host, usuário e senha continuam só no arquivo).
 - Só vai o que mudou; banco fora = o jogo segue, a pendência fica guardada e é reenviada sozinha quando ele volta (um aviso
   no log ao cair e outro ao voltar). Reconexão com espera crescente (5 s, 10 s, 20 s… até 60 s).
 - As tabelas são criadas pelo administrador com o script SQL que vem no pacote de download de cada plugin.
@@ -243,6 +245,7 @@ fica à parte de propósito: ninguém com `config.editar` consegue se dar acesso
 **Funciona sem VaultUnlocked e LuckPerms?** Sim. Sem eles a economia aparece como ausente e os grupos usados são os do Hytale.
 
 ## Histórico de versões
+- **1.4.4** — moeda única (`moeda.*`, `Moeda.formatar`) para todos os plugins, sem "R$" fixo; interruptor `banco.ligado` de cada plugin na tela de Configurações; `/imperiumcore status`, `recarregar` e `grupos` nos dois idiomas.
 
 - **1.4.3** — banco opcional centralizado: `banco.ligado` (true/false) em cada plugin; desligado nunca conecta. Aviso de licença (`LICENSE.txt`) dentro do jar.
 - **1.4.2** — `imperiumconfig simular` aceita várias permissões separadas por `+`.

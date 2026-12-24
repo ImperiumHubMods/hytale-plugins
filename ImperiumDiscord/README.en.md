@@ -1,5 +1,3 @@
-![](banner.png)
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumDiscord — a complete bridge between your server and Discord

@@ -93,7 +93,7 @@ Arquivo: `mods/ImperiumHub_ImperiumVip/config.json`. Recarregar: `/vipadm recarr
 | `diasMaxAcumulado` | `1100` | Teto do prazo acumulado (no mínimo o teto por comando; até 36500) |
 | `avisarDiasAntes` | `[3, 1]` | Dias antes do fim em que avisa (1–60) |
 | `minutosVerificar` | `5` | Intervalo da verificação dos VIPs online (1–60; só muda reiniciando) |
-| `comandosAoReceber` | `lootbox givekey {nick} lendaria 1` | Comandos de console a cada Passe de compra (`{nick}`, `{uuid}`) |
+| `comandosAoReceber` | vazio (exemplo: `lootbox givekey {nick} lendaria 1`) | Comandos de console a cada Passe de compra (`{nick}`, `{uuid}`) |
 | `comandosAoTerminar` | vazio | Comandos de console quando o Passe acaba |
 | `vagas.ativo` | `true` | Liga as vagas reservadas |
 | `vagas.reservadas` | `5` | Vagas do máximo do servidor só para VIP/equipe (0–50) |
@@ -107,7 +107,7 @@ Arquivo: `mods/ImperiumHub_ImperiumVip/config.json`. Recarregar: `/vipadm recarr
 - `loja` — ponha o endereço da sua loja ou deixe vazio (aí o link não aparece).
 - `vantagens` — a lista de fábrica é só um exemplo (kit, casas, frascos, túmulo, cargo no Discord…). Reescreva com o que o seu grupo
   `vip` realmente dá.
-- `comandosAoReceber` — o padrão dá 1 chave `lendaria` do Better LootBox; troque pela sua caixa ou esvazie.
+- `comandosAoReceber` — vazio de fábrica (1.2.4); exemplo: `lootbox givekey {nick} lendaria 1` dá 1 chave do Better LootBox.
 
 Dados: `dados/vip.json` (com `.bak`; ilegível não é sobrescrito). A verdade do prazo é sempre o LuckPerms. Textos:
 `idiomas/pt-BR.lang` e `idiomas/en-US.lang`.

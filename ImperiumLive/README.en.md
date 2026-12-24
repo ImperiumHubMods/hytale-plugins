@@ -1,5 +1,3 @@
-![](banner.png)
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumLive — automatic camera for live streams
@@ -73,9 +71,9 @@ File: `mods/ImperiumHub_ImperiumLive/config.json`
 | `voltarAoDesligar` | `true` | When turned off, the account returns to where it was |
 | `passeio.ligado` | `true` | Enables the tour when there is nobody to film |
 | `passeio.mundo` | `default` | World of the circle tour |
-| `passeio.x` | `757.5` | Circle tour center, X — **set it to your map's spawn** |
-| `passeio.y` | `112` | Circle tour center, Y — **set it to your map's spawn** |
-| `passeio.z` | `478.5` | Circle tour center, Z — **set it to your map's spawn** |
+| `passeio.x` | `null` | Circle tour center, X — empty = spawn of the tour world; for another place, set X, Y and Z |
+| `passeio.y` | `null` | Circle tour center, Y — empty = spawn of the tour world |
+| `passeio.z` | `null` | Circle tour center, Z — empty = spawn of the tour world |
 | `passeio.raio` | `30` | Circle radius (4–200) |
 | `passeio.altura` | `18` | Camera height above the center (-20–120) |
 | `passeio.segundosVolta` | `48` | Duration of a full lap (12–600) |
@@ -159,6 +157,7 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 **I removed the plugin with the live mode on and the account stayed in spectator.** Turn the live mode off before removing the plugin; if you already removed it, leave spectator mode with the game's own `/spectate`.
 
 ## Version history
+- **1.0.4** (2026-12-23) — tour center empty by default (`passeio.x/y/z` = `null` → spawn of the tour world); status, reload and point texts in the viewer's language; `en-US.lang` truly translated.
 - **1.0.3** (2026-12-23) — neutral camera subtitle (`hud.sub`) by default: "Live broadcast" (your server's name goes in `idiomas/`).
 - **1.0.2** (2026-12-23) — options editable from the ImperiumCore 1.4+ settings panel.
 - **1.0.1** (2026-12-22) — optional data mirror to a MariaDB/MySQL database (ImperiumCore 1.2.1+).

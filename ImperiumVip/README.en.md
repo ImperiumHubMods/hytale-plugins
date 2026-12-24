@@ -95,7 +95,7 @@ File: `mods/ImperiumHub_ImperiumVip/config.json`. Reload: `/vipadm recarregar`.
 | `diasMaxAcumulado` | `1100` | Accumulated expiry cap (at least the per-command cap; up to 36500) |
 | `avisarDiasAntes` | `[3, 1]` | Days before the end when it reminds (1–60) |
 | `minutosVerificar` | `5` | Interval for checking online VIPs (1–60; only changes on restart) |
-| `comandosAoReceber` | `lootbox givekey {nick} lendaria 1` | Console commands for each purchased Pass (`{nick}`, `{uuid}`) |
+| `comandosAoReceber` | empty (example: `lootbox givekey {nick} lendaria 1`) | Console commands for each purchased Pass (`{nick}`, `{uuid}`) |
 | `comandosAoTerminar` | empty | Console commands when the Pass ends |
 | `vagas.ativo` | `true` | Turns reserved slots on |
 | `vagas.reservadas` | `5` | Slots of the server maximum kept for VIP/staff (0–50) |
@@ -109,7 +109,7 @@ File: `mods/ImperiumHub_ImperiumVip/config.json`. Reload: `/vipadm recarregar`.
 - `loja` — set your store address or leave it empty (then the link is not shown).
 - `vantagens` — the factory list is only a sample (kit, homes, flasks, grave, Discord role…). Rewrite it with what your `vip` group
   really gives.
-- `comandosAoReceber` — the default gives 1 `lendaria` Better LootBox key; change it to your own crate or empty it.
+- `comandosAoReceber` — empty by default (1.2.4); example: `lootbox givekey {nick} lendaria 1` gives 1 Better LootBox key.
 
 Data: `dados/vip.json` (with `.bak`; an unreadable file is never overwritten). The source of truth for the expiry is always LuckPerms.
 Texts: `idiomas/pt-BR.lang` and `idiomas/en-US.lang`.

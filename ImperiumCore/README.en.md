@@ -4,7 +4,7 @@
 
 # ImperiumCore — base of the ImperiumHub plugins, with admin panel and central audit log
 
-> Version 1.4.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.4.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 
@@ -126,6 +126,8 @@ Folder: `mods/ImperiumHub_ImperiumCore/` (created on first boot). Almost everyth
 | `posBoot.comandos[].somenteSePlugin` | `GilloDaby:BetterShopAuction` | `Group:Name` of a plugin that must be loaded (empty = always) |
 | `posBoot.comandos[].nota` | (text) | Free note |
 | `luckPermsObrigatorio` | `false` | `true` = plugins' security decisions refuse when LuckPerms is not present |
+| `moeda.simbolo` | empty | Money symbol in every Imperium plugin. Empty = automatic: ImperiumEssentials' `economia.simbolo`, else the VaultUnlocked provider's, else `$` |
+| `moeda.separadorMilhar` · `moeda.separadorDecimal` | empty | Empty = automatic (`.` and `,` with `R$`; `,` and `.` otherwise) |
 
 The default post-boot entry fixes a known problem: shops that look for the economy before it is registered.
 
@@ -182,7 +184,7 @@ operations, search, screens, rankings and plugin data all work normally. Nothing
 and dashboards. The file is still the source of truth: the game never depends on the database.
 - Turn it on: create `mods/ImperiumHub_ImperiumCore/espelho.json` with `{"ligado": true, "segundos": 10, "banco": {…}}`
   (connection block above). `"ligado": false` turns the mirror off for every plugin.
-- In each plugin, `banco.ligado` picks that plugin's mode. `false` = that plugin never connects.
+- In each plugin, `banco.ligado` picks that plugin's mode. `false` = that plugin never connects. Since 1.4.4 this switch shows on the Settings screen (host, user and password stay in the file only).
 - Only changes are sent; database down = the game goes on, pending changes are kept and resent automatically when it comes
   back (one log warning when it drops and one when it returns). Reconnection with growing waits (5 s, 10 s, 20 s… up to 60 s).
 - Tables are created by the administrator with the SQL script included in each plugin's download package.
@@ -243,6 +245,7 @@ on purpose: nobody with `config.editar` can grant themselves access by hiding a 
 **Does it work without VaultUnlocked and LuckPerms?** Yes. Without them the economy shows as missing and Hytale's own groups are used.
 
 ## Version history
+- **1.4.4** — single currency (`moeda.*`, `Moeda.formatar`) for every plugin, no fixed "R$"; each plugin's `banco.ligado` switch on the Settings screen; `/imperiumcore status`, `recarregar` and `grupos` in both languages.
 
 - **1.4.3** — centralized optional database: `banco.ligado` (true/false) in each plugin; turned off never connects. License notice (`LICENSE.txt`) inside the jar.
 - **1.4.2** — `imperiumconfig simular` accepts several permissions separated by `+`.

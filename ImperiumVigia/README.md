@@ -1,5 +1,3 @@
-![](banner.png)
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumVigia — agentes de IA da equipe ligados ao servidor, com segurança e aprovação humana

@@ -1,5 +1,3 @@
-![](banner.png)
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumVigia — staff AI agents connected to the server, safely and with human approval

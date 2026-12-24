@@ -1,5 +1,3 @@
-![](banner.png)
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumHistoria — NPC storyline, Adventurers' Guild and Crafts

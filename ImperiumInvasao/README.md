@@ -1,5 +1,3 @@
-![](banner.png)
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumInvasao — chefe cooperativo em hora marcada, com clima de guerra, hordas, placar justo e prêmios

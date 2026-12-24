@@ -2,7 +2,7 @@
 
 # ImperiumSorte — Lucky Blocks with prizes, pranks and anti-abuse caps
 
-> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Adds two blocks with their own art: the **Lucky Block** (emerald) and the **Royal Lucky Block** (velvet with a crown). When broken, the block rolls an event: money, crate keys, items, a shower of prizes around you, another lucky block, good effects — or pranks, such as creatures coming out of the block, poison, roots at your feet or a "diamond" that was just painted stone. No event ever breaks buildings.
@@ -185,9 +185,10 @@ ImperiumSorte writes to the **ImperiumCore central audit log** (append-only jour
 
 **Can I create a third type?** Yes, in `tipos`, as long as an item/block with that id exists; restart for Tab to show it.
 
-**Amounts show "R$".** The currency symbol is fixed in this version.
+**Which currency symbol is shown?** Since 1.2.4, the one from ImperiumCore 1.4.4+ (Core `moeda.simbolo` → ImperiumEssentials `economia.simbolo` → VaultUnlocked → "$").
 
 ## Version history
+- **1.2.4** (2026-12-23) — amounts in the server currency (symbol from ImperiumCore 1.4.4+; with an older Core, "$"); `/sorteadm status`, `recarregar` and `testar` in the language of whoever asks (pt-BR and en-US).
 - **1.2.3** (2026-12-23) — plugin description revised (no behaviour change).
 - **1.2.2** (2026-12-23) — options editable from the ImperiumCore 1.4+ settings panel.
 - **1.2.1** (2026-12-23) — security review: an item error never drops the same stack again, `/money` only from ImperiumEssentials 1.4.2+ with a unique reference, staff requests never duplicate, real actor for screen buttons.

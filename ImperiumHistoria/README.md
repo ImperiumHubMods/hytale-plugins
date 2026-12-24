@@ -1,5 +1,3 @@
-![](banner.png)
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumHistoria — história com NPCs, Guilda dos Aventureiros e Ofícios

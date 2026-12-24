@@ -1,5 +1,3 @@
-![](banner.png)
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumReliquias — relíquias VIP: machado que derruba a árvore, cristal de XP, amuleto do domador e lanterna
@@ -190,6 +188,7 @@ As relíquias gravam na **auditoria central do ImperiumCore** (diário só de ac
 **Se eu tirar o plugin?** Os itens viram "item desconhecido" no inventário de quem tem.
 
 ## Histórico de versões
+- **1.2.5** (23/12/2026) — moeda do ImperiumCore 1.4.4 (sem "R$" fixo no código).
 - **1.2.4** (23/12/2026) — versão de publicação (sem mudança de funcionamento).
 - **1.2.3** (23/12/2026) — respostas da equipe (`status`, `recarregar`, `teste` e aba Admin) no idioma de quem pede (pt-BR/en-US).
 - **1.2.2** (23/12/2026) — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.

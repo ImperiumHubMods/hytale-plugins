@@ -4,7 +4,7 @@
 
 # ImperiumMissoes — daily rewards, quests and a seasonal Pass
 
-> Version 1.2.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.5 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 
@@ -124,7 +124,7 @@ Without Core 1.4, edit `config.json` and run `/missoesadm recarregar`.
 
 - **No database (factory default — `banco` empty):** everything works with the plugin folder files only — data, screens, single-use operations and audit (ImperiumCore local journal). Nothing connects.
 - **With MariaDB/MySQL:** progress, active quests, history and season also go to the plugin's own tables (`missao_*`) for a website or dashboard, and the levels in `espelho.niveisPublicos` become public events. The file stays the source of truth; a database outage never stops the game and pending changes are resent.
-- **How to enable:** fill in the `banco` block in `config.json` (`host`, `porta` 3306, `base`, `usuario`, `senha` and, optionally, `parametros`, `tamanhoPool`, `segundosConectar`, `segundosConsulta`). With ImperiumCore 1.4.3+, `banco.ligado: false` turns it off for good, even with the details filled in. The tables **are not created by the plugin**: the SQL schema comes in the download package — apply it to your database. Without the tables, the plugin warns in the log and just doesn't mirror.
+- **How to enable:** fill in the `banco` block in `config.json` (`host`, `porta` 3306, `base`, `usuario`, `senha` and, optionally, `parametros`, `tamanhoPool`, `segundosConectar`, `segundosConsulta`). With ImperiumCore 1.4.3+, `banco.ligado: false` turns it off for good, even with the details filled in — and, since 1.2.5, it doesn't use a connection shared by another ImperiumHub plugin either (`usarBancoDaPonte`). The tables **are not created by the plugin**: the SQL schema comes in the download package — apply it to your database. Without the tables, the plugin warns in the log and just doesn't mirror.
 - The connection (which has a password) stays only in the file: the Settings screen never shows it.
 
 ## Compatibility and recommendations
@@ -193,6 +193,7 @@ Quests write to the **ImperiumCore central audit** (append-only journal with a h
 **The money prize did not arrive.** Without ImperiumEssentials 1.4.2+ it stays pending for staff in `/auditoria` › Operations.
 
 ## Version history
+- **1.2.5** (2026-12-23) — `banco.ligado: false` also applies to the shared connection; `/missoesadm status` and `recarregar` in both languages; money shown with the server's currency symbol (ImperiumCore 1.4.4+; was a fixed "R$").
 - **1.2.2** (2026-12-23) — config editable in the ImperiumCore 1.4+ admin panel (Realm Menu › Staff › Settings), with range checks, `.bak` and reload; player screen in the new layout (paged Pass and Titles, swap confirmation) and full en-US.
 - **1.2.1** (2026-12-23) — security review: economy check (ImperiumEssentials 1.4.2+), uncertain answers pending for staff, staff requests never duplicated, current name in commands.
 - **1.2.0** (2026-12-23) — central audit, single-use operation for every prize, proof in the player file with safe recovery, safe mode, per-player language, technical log.

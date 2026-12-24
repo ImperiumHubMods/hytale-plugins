@@ -1,10 +1,8 @@
-![](banner.png)
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumTesouros — tesouros extras nos baús naturais de estruturas e masmorras
 
-> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.5 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Coloca **tesouros extras** nos baús naturais do mundo — estruturas do jogo base, masmorras (YUNG's HyDungeons, MajorDungeons, Endgame) e portais. O **primeiro jogador que abre** um baú natural ganha a chance de um bônus: dinheiro, chaves de caixas, itens ou um "kit de tesouro" (uma peça de armadura, espada ou picareta de cobre, ferro, tório, cobalto ou adamantita — e o raríssimo conjunto lendário completo). O saque normal do jogo continua igual; o tesouro **soma**.
@@ -176,6 +174,7 @@ Os tesouros gravam na **auditoria central do ImperiumCore** (diário só de acr�
 - **Como confiro se os baús estão sendo detectados?** `/tesourosadm status` (linha Diagnóstico) e `/tesourosadm contar <mundo>`.
 
 ## Histórico de versões
+- **1.2.5** (23/12/2026) — valores na moeda do servidor (símbolo do ImperiumCore 1.4.4+; com Core antigo, "$"); `/tesourosadm status` e `recarregar` no idioma de quem pede (pt-BR e en-US).
 - **1.2.4** (23/12/2026) — banco opcional pela chave `banco.ligado` do ImperiumCore 1.4.3 (exige Core 1.4.3+): padrão de fábrica `false`; config antigo migra sozinho mantendo o que já usava.
 - **1.2.3** (23/12/2026) — `en-US` completo; respostas de `testar`, `contar` e `carregar` no idioma de quem pede; primeira versão do `banco.ligado`.
 - **1.2.2** (23/12/2026) — `config.json` editável pela tela de Configurações do ImperiumCore 1.4+; resposta da economia em três estados (só recusa explícita desfaz).

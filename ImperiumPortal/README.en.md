@@ -92,7 +92,7 @@ File: `mods/ImperiumHub_ImperiumPortal/config.json`. Reload: `/portaladm recarre
 | `mundoDestino` | `default` | Open world RTP takes players to |
 | `mundoCapital` | `reino` | Capital world — **set your capital's world name** |
 | `rtp.ligado` | `true` | Turns RTP on |
-| `rtp.centroX` / `centroZ` | `757.5` / `478.5` | Center (spawn) for the radii — **set your spawn** |
+| `rtp.centroX` / `centroZ` | `null` / `null` | Center for the radii — empty = spawn of `mundoDestino`; for another center, set both |
 | `rtp.raioMinimo` / `raioMaximo` | `350` / `7000` | Minimum and maximum distance from the center |
 | `rtp.sorteiosPorBusca` | `4000` | Cheap draws per search |
 | `rtp.tentativasCarregar` | `12` | Spots actually checked per search |
@@ -119,8 +119,8 @@ File: `mods/ImperiumHub_ImperiumPortal/config.json`. Reload: `/portaladm recarre
 | `rtp.chaoProibido` | leaves, lava, magma… | Id fragments that are not valid ground |
 | `rtp.quedaMaxima` | `3` | Maximum height difference around |
 | `zonas[]` | 1–15, 15–50, 50–75, 75–100 | Zones (`numero`, `nome`, `nivelMinimo`, `nivelMaximo`, `ligada`); with RPGLeveling its ranges apply |
-| `areasProibidas[]` | `spawn` (725,446 → 789,510) and `invasao` (757,438 → 837,518) | Boxes RTP never lands in (`id`, `mundo`, `x1`, `z1`, `x2`, `z2`, `nota`) — **replace with your map's** |
-| `portais[]` | `saida-capital` at (5099,169,4982 → 5101,169,4984) in world `reino` | Portal box — **mark yours with `/portaladm portal`** |
+| `areasProibidas[]` | `[]` (empty) | Boxes RTP never lands in (`id`, `mundo`, `x1`, `z1`, `x2`, `z2`, `nota`) — mark your map's |
+| `portais[]` | `[]` (empty) | Portal box — mark yours with `/portaladm portal` |
 | `capital.proteger` | `true` | Protects the capital |
 | `capital.permissaoConstruir` | `imperiumportal.construir` | Node to build |
 | `capital.mensagemNegado` | text | Message when blocked |
@@ -225,6 +225,7 @@ With ImperiumCore 1.3.3+, every effect of the plugin goes to the **central audit
 **I have no capital.** Set `capital.proteger = false` and `portais = []`; `/rtp` works the same.
 
 ## Version history
+- **1.2.4** (2026-12-23) — neutral factory defaults: `rtp.centroX/centroZ` empty (= spawn of the destination world), `areasProibidas` and `portais` empty; the temple test returns to the world spawn.
 
 - **1.2.3** (2026-12-23) — release build (no behaviour change).
 - **1.2.2** (2026-12-23) — protected-capital message and replies from `/portaladm testar`, `simular` and `zonas` in the reader's language (pt-BR/en-US).

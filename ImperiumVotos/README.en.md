@@ -1,5 +1,3 @@
-![](banner.png)
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumVotos — vote rewards, offline votes, vote party, streaks and monthly ranking

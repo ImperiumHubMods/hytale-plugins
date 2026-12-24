@@ -1,5 +1,3 @@
-![](banner.png)
-
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumLive — câmera automática para transmissões ao vivo
@@ -73,9 +71,9 @@ Arquivo: `mods/ImperiumHub_ImperiumLive/config.json`
 | `voltarAoDesligar` | `true` | Ao desligar, a conta volta para onde estava |
 | `passeio.ligado` | `true` | Liga o passeio quando não há ninguém para filmar |
 | `passeio.mundo` | `default` | Mundo do passeio em círculo |
-| `passeio.x` | `757.5` | Centro do passeio em círculo, X — **ajuste para o spawn do seu mapa** |
-| `passeio.y` | `112` | Centro do passeio em círculo, Y — **ajuste para o spawn do seu mapa** |
-| `passeio.z` | `478.5` | Centro do passeio em círculo, Z — **ajuste para o spawn do seu mapa** |
+| `passeio.x` | `null` | Centro do passeio em círculo, X — vazio = spawn do mundo do passeio; para outro lugar, grave X, Y e Z |
+| `passeio.y` | `null` | Centro do passeio em círculo, Y — vazio = spawn do mundo do passeio |
+| `passeio.z` | `null` | Centro do passeio em círculo, Z — vazio = spawn do mundo do passeio |
 | `passeio.raio` | `30` | Raio da volta (4–200) |
 | `passeio.altura` | `18` | Altura da câmera acima do centro (-20–120) |
 | `passeio.segundosVolta` | `48` | Duração de uma volta inteira (12–600) |
@@ -159,6 +157,7 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 **Tirei o plugin com a live ligada e a conta ficou em espectador.** Desligue a live antes de remover o plugin; se já removeu, saia do modo espectador com o `/spectate` do próprio jogo.
 
 ## Histórico de versões
+- **1.0.4** (23/12/2026) — centro do passeio vazio de fábrica (`passeio.x/y/z` = `null` → spawn do mundo do passeio); textos de status, recarregar e pontos no idioma de quem vê; `en-US.lang` traduzido de verdade.
 - **1.0.3** (23/12/2026) — subtítulo da câmera (`hud.sub`) neutro de fábrica: "Transmissão ao vivo" (o nome do seu servidor vai em `idiomas/`).
 - **1.0.2** (23/12/2026) — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.0.1** (22/12/2026) — espelho opcional dos dados em banco MariaDB/MySQL (ImperiumCore 1.2.1+).

@@ -1,5 +1,15 @@
 # Changelog — ImperiumCore
 
+## 1.4.4 — Português
+- Moeda única para todos os plugins Imperium: `moeda.simbolo` (vazio = automático pelo ImperiumEssentials/VaultUnlocked, senão `$`) e separadores; os plugins deixam de ter "R$" fixo.
+- Tela de Configurações mostra o interruptor `banco.ligado` de cada plugin (só ele: host, usuário e senha nunca aparecem).
+- `/imperiumcore status`, `recarregar` e `grupos` em pt-BR e en-US.
+
+## 1.4.4 — English
+- Single currency for every Imperium plugin: `moeda.simbolo` (empty = automatic from ImperiumEssentials/VaultUnlocked, else `$`) and separators; plugins no longer have a fixed "R$".
+- The Settings screen shows each plugin's `banco.ligado` switch (only that: host, user and password never show up).
+- `/imperiumcore status`, `recarregar` and `grupos` in pt-BR and en-US.
+
 ## 1.4.3 — Português
 - Primeira versão pública.
 - Painel do ADM: Configurações de todos os plugins Imperium pela tela (`/imperiumconfig`), com revisão, gravação segura e volta automática em caso de erro.

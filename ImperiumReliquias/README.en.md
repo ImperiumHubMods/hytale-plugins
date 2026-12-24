@@ -1,5 +1,3 @@
-![](banner.png)
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumReliquias — VIP relics: tree-felling axe, XP crystal, tamer's amulet and lantern
@@ -190,6 +188,7 @@ Relics write to the **ImperiumCore central audit log** (append-only journal with
 **What if I remove the plugin?** The items become "unknown item" in the inventories of whoever has them.
 
 ## Version history
+- **1.2.5** (2026-12-23) — ImperiumCore 1.4.4 currency (no hard-coded "R$").
 - **1.2.4** (2026-12-23) — release build (no behaviour change).
 - **1.2.3** (2026-12-23) — staff replies (`status`, `recarregar`, `teste` and Admin tab) in the language of whoever asks (pt-BR/en-US).
 - **1.2.2** (2026-12-23) — options editable from the ImperiumCore 1.4+ settings panel.

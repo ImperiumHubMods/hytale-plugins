@@ -1,10 +1,8 @@
-![](banner.png)
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumTesouros — extra treasures in the natural chests of structures and dungeons
 
-> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.5 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Adds **extra treasures** to the world's natural chests — base-game structures, dungeons (YUNG's HyDungeons, MajorDungeons, Endgame) and portals. The **first player to open** a natural chest gets a chance at a bonus: money, crate keys, items or a "treasure kit" (one armor piece, sword or pickaxe of copper, iron, thorium, cobalt or adamantite — and the ultra-rare full legendary set). The game's normal loot stays the same; the treasure **adds** to it.
@@ -177,6 +175,7 @@ Treasures are written to the **ImperiumCore central audit** (append-only journal
 - **How do I check chests are being detected?** `/tesourosadm status` (Diagnostic line) and `/tesourosadm contar <world>`.
 
 ## Version history
+- **1.2.5** (2026-12-23) — amounts in the server currency (symbol from ImperiumCore 1.4.4+; with an older Core, "$"); `/tesourosadm status` and `recarregar` in the language of whoever asks (pt-BR and en-US).
 - **1.2.4** (2026-12-23) — optional database through ImperiumCore 1.4.3's `banco.ligado` key (requires Core 1.4.3+): factory default `false`; an old config migrates by itself, keeping what it used.
 - **1.2.3** (2026-12-23) — complete `en-US`; replies from `testar`, `contar` and `carregar` in the language of whoever asks; first `banco.ligado` version.
 - **1.2.2** (2026-12-23) — `config.json` editable from the ImperiumCore 1.4+ Settings screen; three-state economy answer (only an explicit refusal undoes).

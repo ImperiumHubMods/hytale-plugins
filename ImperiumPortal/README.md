@@ -92,7 +92,7 @@ Arquivo: `mods/ImperiumHub_ImperiumPortal/config.json`. Recarregar: `/portaladm 
 | `mundoDestino` | `default` | Mundo aberto para onde o RTP leva |
 | `mundoCapital` | `reino` | Mundo da capital — **troque pelo nome do mundo da sua capital** |
 | `rtp.ligado` | `true` | Liga o RTP |
-| `rtp.centroX` / `centroZ` | `757.5` / `478.5` | Centro (spawn) para os raios — **troque pelo seu spawn** |
+| `rtp.centroX` / `centroZ` | `null` / `null` | Centro para os raios — vazio = spawn do `mundoDestino`; para outro centro, grave os dois |
 | `rtp.raioMinimo` / `raioMaximo` | `350` / `7000` | Distância mínima e máxima do centro |
 | `rtp.sorteiosPorBusca` | `4000` | Sorteios baratos por busca |
 | `rtp.tentativasCarregar` | `12` | Lugares conferidos de verdade por busca |
@@ -119,8 +119,8 @@ Arquivo: `mods/ImperiumHub_ImperiumPortal/config.json`. Recarregar: `/portaladm 
 | `rtp.chaoProibido` | leaves, lava, magma… | Pedaços de id que não servem de chão |
 | `rtp.quedaMaxima` | `3` | Desnível máximo em volta |
 | `zonas[]` | 1–15, 15–50, 50–75, 75–100 | Zonas (`numero`, `nome`, `nivelMinimo`, `nivelMaximo`, `ligada`); com RPGLeveling vale a faixa dele |
-| `areasProibidas[]` | `spawn` (725,446 → 789,510) e `invasao` (757,438 → 837,518) | Caixas onde o RTP nunca cai (`id`, `mundo`, `x1`, `z1`, `x2`, `z2`, `nota`) — **troque pelas do seu mapa** |
-| `portais[]` | `saida-capital` em (5099,169,4982 → 5101,169,4984) no mundo `reino` | Caixa do portal — **marque a sua com `/portaladm portal`** |
+| `areasProibidas[]` | `[]` (vazia) | Caixas onde o RTP nunca cai (`id`, `mundo`, `x1`, `z1`, `x2`, `z2`, `nota`) — marque as do seu mapa |
+| `portais[]` | `[]` (vazia) | Caixa do portal — marque a sua com `/portaladm portal` |
 | `capital.proteger` | `true` | Protege a capital |
 | `capital.permissaoConstruir` | `imperiumportal.construir` | Nó para construir |
 | `capital.mensagemNegado` | texto | Mensagem ao barrar |
@@ -225,6 +225,7 @@ Com o ImperiumCore 1.3.3+, todo efeito do plugin vai para a **auditoria central*
 **Não tenho capital.** Ponha `capital.proteger = false` e `portais = []`; o `/rtp` funciona igual.
 
 ## Histórico de versões
+- **1.2.4** (23/12/2026) — padrões neutros de fábrica: `rtp.centroX/centroZ` vazios (= spawn do mundo de destino), `areasProibidas` e `portais` vazios; o teste do templo volta ao spawn do mundo.
 
 - **1.2.3** (23/12/2026) — versão de publicação (sem mudança de funcionamento).
 - **1.2.2** (23/12/2026) — aviso da capital protegida e respostas de `/portaladm testar`, `simular` e `zonas` no idioma de quem lê (pt-BR/en-US).

@@ -2,7 +2,7 @@
 
 # ImperiumSorte — Blocos da Sorte com prêmios, pegadinhas e teto anti-abuso
 
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Adiciona dois blocos com arte própria: o **Bloco da Sorte** (esmeralda) e o **Bloco da Sorte Real** (veludo com coroa). Ao quebrar, o bloco sorteia um evento: dinheiro, chaves de caixas, itens, chuva de prêmios em volta, outro bloco da sorte, efeitos bons — ou pegadinhas, como criaturas que saem do bloco, veneno, raízes nos pés ou um "diamante" que era só pedra pintada. Nenhum evento quebra construções.
@@ -185,9 +185,10 @@ O Sorte grava na **auditoria central do ImperiumCore** (diário só de acréscim
 
 **Posso criar um terceiro tipo?** Sim, em `tipos`, desde que exista um item/bloco com o id informado; reinicie para o Tab mostrar.
 
-**Os valores aparecem com "R$".** O símbolo da moeda é fixo nesta versão.
+**Que símbolo de moeda aparece?** Desde a 1.2.4, o do ImperiumCore 1.4.4+ (`moeda.simbolo` do Core → `economia.simbolo` do ImperiumEssentials → VaultUnlocked → "$").
 
 ## Histórico de versões
+- **1.2.4** (23/12/2026) — valores na moeda do servidor (símbolo do ImperiumCore 1.4.4+; com Core antigo, "$"); `/sorteadm status`, `recarregar` e `testar` no idioma de quem pede (pt-BR e en-US).
 - **1.2.3** (23/12/2026) — descrição do plugin revisada (sem mudança de funcionamento).
 - **1.2.2** (23/12/2026) — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.2.1** (23/12/2026) — revisão de segurança: erro ao pôr itens nunca solta a mesma pilha no chão, `/money` só do ImperiumEssentials 1.4.2+ com referência única, pedidos da equipe sem duplicar, ator real do botão de tela.

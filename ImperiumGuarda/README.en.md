@@ -101,7 +101,7 @@ File: `mods/ImperiumHub_ImperiumGuarda/config.json`. Reload: `/guarda recarregar
 | `voo.msChecagem` | `1000` | Check interval (250–10000 ms) |
 | `voo.segundosQuedaSegura` | `10` | Seconds without fall damage after flight is cut |
 | `voo.permissaoLiberar` | `imperiumguarda.voo.liberar` | Permission to fly inside zones |
-| `voo.areas` | `spawn`, `minijogos`, `invasao`, `masmorras` | Zone list (see below) |
+| `voo.areas` | `masmorras` | Zone list (see below) |
 | `combate.ligado` | `true` | Turns the combat tag on |
 | `combate.segundosMarca` | `15` | Tag duration (3–120) |
 | `combate.avisarFuga` | `true` | Alerts staff when a tagged player logs out |
@@ -213,6 +213,8 @@ deliver items or money. Each punishment also stays in the Guard's history and mo
   Avoid overlapping them.
 
 ## Version history
+- **1.2.2** (2026-12-23) — ImperiumCore 1.4.4 currency; admin status and no-fly zone descriptions in both languages; factory default only
+  the `masmorras` zone and neutral ban reason/footer.
 - **1.2.1** (2026-12-23) — options editable in the ImperiumCore 1.4+ settings panel; permissions in the `/permissoes` catalogue and in
   LuckPerms.
 - **1.2.0** — ImperiumCore 1.3.1 central audit on every punishment, pardon, ban expiry, flight cut, combat logout, zone and reload (with

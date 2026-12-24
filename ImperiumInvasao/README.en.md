@@ -1,5 +1,3 @@
-![](banner.png)
-
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumInvasao — scheduled co-op boss event with a war mood, hordes, a fair scoreboard and rewards
