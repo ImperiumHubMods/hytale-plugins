@@ -1,7 +1,8 @@
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumGeradores — geradores de criaturas sem lag e com teto de produção
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+
+> Versão 1.2.5 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O Hytale não tem "spawner" para o jogador. O ImperiumGeradores cria **blocos geradores** com visual próprio: cada um produz os itens de uma criatura (galinha, zumbi, espíritos, golens…) sorteando a **tabela de drop oficial do jogo**, sem fazer nenhuma criatura nascer. Zero entidade, zero IA, zero lag de fazenda.
@@ -29,7 +30,7 @@ Todas as telas seguem o molde padrão das telas Imperium: caminho no topo, **Vol
 
 - **Meus geradores** (`/geradores`, ou Menu do Reino › Dinheiro › Geradores, com selo "p/ coletar" quando há algo guardado): lista com nível, pilha, lugar e o que está guardado; **Detalhes**, **Melhorar** (mostra o preço e pede confirmação antes de cobrar) e **Coletar os de perto** (os seus a até 32 blocos). Aba **Preços e níveis**.
 - **Painel da equipe** (`/geradoresadm`, ou Menu do Reino › Equipe › Geradores (equipe)): Situação (status, recarregar), Geradores (jogador → geradores → detalhes e **Remover**, com confirmação) e o assistente **Dar gerador** (tipo → jogador → quantidade e nível → confirmar).
-- Ficam no chat: `/geradores empilhar` (usa o item da mão) e `/geradoresadm teste …` (laboratório, depende de posição exata no mundo).
+- Ficam no chat: `/geradores empilhar` (usa o item da mão) e `/geradoresadm teste …` (ferramentas de teste, dependem de posição exata no mundo).
 - Listas longas em páginas; sugestões (Tab) nos argumentos dos comandos.
 
 ## Comandos
@@ -106,7 +107,7 @@ Arquivo: `mods/ImperiumHub_ImperiumGeradores/config.json`
 | `vitrine.altura` | `1.0` | Altura do modelo acima do bloco |
 | `vitrine.alturaNome` | `2.1` | Altura do nome flutuante |
 | `diasDeLog` | `14` | Dias de diário local guardados |
-| `permitirTestes` | `false` | Libera `/geradoresadm teste` (só para laboratório) |
+| `permitirTestes` | `false` | Libera `/geradoresadm teste` (só para testes; deixe `false` em servidor aberto) |
 
 O campo `loja` de cada tipo é só um rótulo mostrado em `/geradores precos` (onde o bloco é vendido). Os padrões (`plebeu`, `militar`, `baixanobreza`, `clero`, `medianobreza`, `altanobreza`, `soberano`) são nomes de exemplo: troque pelo nome das suas lojas ou deixe vazio.
 
@@ -116,7 +117,7 @@ Dados: `mods/ImperiumHub_ImperiumGeradores/dados/geradores.json` (registro; grav
 Recarregar: `/geradoresadm recarregar`.
 
 ## Painel de configurações (ImperiumCore 1.4+)
-O ImperiumGeradores registra a sua classe de config no painel do ImperiumCore. Com o **ImperiumCore 1.4+**, todas as opções do `config.json` são editáveis pela tela **Menu do Reino › Equipe › Configurações** (`/imperiumconfig`, permissão `imperiumcore.config.editar`): cada valor é conferido pela faixa da classe de config, o arquivo anterior vira `.bak`, o plugin recarrega na hora e a troca vai para a auditoria. Estruturas (`tipos`, `categorias`, `niveis`, `limites.reaisDiaPorPermissao`) aparecem só para leitura; a trava de laboratório `permitirTestes` não aparece na tela.
+O ImperiumGeradores registra a sua classe de config no painel do ImperiumCore. Com o **ImperiumCore 1.4+**, todas as opções do `config.json` são editáveis pela tela **Menu do Reino › Equipe › Configurações** (`/imperiumconfig`, permissão `imperiumcore.config.editar`): cada valor é conferido pela faixa da classe de config, o arquivo anterior vira `.bak`, o plugin recarrega na hora e a troca vai para a auditoria. Estruturas (`tipos`, `categorias`, `niveis`, `limites.reaisDiaPorPermissao`) aparecem só para leitura; a trava de testes `permitirTestes` não aparece na tela.
 
 As permissões do plugin aparecem no catálogo `/permissoes` e no LuckPerms (`/lp tree imperiumgeradores`, editor web), com autocompletar via `/permissoes dar <grupo|jogador> <nome> <Tab>`.
 
@@ -127,7 +128,15 @@ O ImperiumGeradores funciona em dois modos:
 - **Sem banco (padrão de fábrica):** tudo fica em arquivos JSON na pasta do plugin; a auditoria fica no diário local do ImperiumCore. Todas as funções funcionam.
 - **Com banco MariaDB/MySQL:** o plugin copia (espelha) os dados para a tabela `geradores_espelho` — útil para sites, painéis e backup. O que vai: `gerador` (cada gerador colocado: dono, nível, itens guardados) e `dono_dia` (valor vendido no dia por dono). O **arquivo continua sendo a fonte da verdade**: o jogo nunca depende do banco. Só o que mudou é gravado; o que sumiu do arquivo é apagado do banco. Banco fora: o jogo segue e a pendência é reenviada sozinha quando o banco volta.
 
-O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espelho.json` com os dados da conexão (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco; `"ligado": false` desliga. A tabela é criada com o `sql/espelho.sql` que acompanha o código (ajuste a base e o usuário ao seu servidor). O log da partida diz se o espelho ligou.
+O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espelho.json` com os dados da conexão (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco; `"ligado": false` desliga. O log da partida diz se o espelho ligou. O plugin não cria a tabela sozinho; crie no seu banco:
+
+```sql
+CREATE TABLE IF NOT EXISTS geradores_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
 
 ## Compatibilidade e recomendações
 
@@ -196,6 +205,9 @@ Os geradores gravam na **auditoria central do ImperiumCore** (diário só de acr
 **Não uso o BetterShopAuction.** Tudo funciona; defina os preços de venda em `precosExtras` para os tetos em valor valerem, ou aponte `arquivoLoja` para vazio.
 
 ## Histórico de versões
+- **1.2.5** (23/12/2026) — aviso de licença (`LICENSE.txt`, pt/en) dentro do jar; nada muda no jogo.
+- **1.2.4** (23/12/2026) — resumo, recarregar e info da equipe, motivo da recusa da carteira e o "Nível N guardado" do item no idioma
+  de quem lê (pt-BR ou en-US).
 - **1.2.3** (23/12/2026) — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.2.2** (23/12/2026) — economia em três estados: só a recusa com código (`RECUSADO:`) conta como "nada saiu"; o resto fica pendente para a equipe.
 - **1.2.1** (23/12/2026) — revisão de segurança: `geradores.json` ilegível = modo bloqueado; cobranças incertas pendentes; pedidos da equipe sem duplicar; ator real do botão de tela.
@@ -205,4 +217,4 @@ Os geradores gravam na **auditoria central do ImperiumCore** (diário só de acr
 - **1.0.0** (22/12/2026) — primeira versão: 18 tipos de gerador, empilhar, melhorar e tetos de produção.
 
 ## Licença
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

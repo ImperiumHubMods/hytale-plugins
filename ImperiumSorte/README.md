@@ -1,7 +1,8 @@
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumSorte — Blocos da Sorte com prêmios, pegadinhas e teto anti-abuso
-> Versão 1.2.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+
+> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Adiciona dois blocos com arte própria: o **Bloco da Sorte** (esmeralda) e o **Bloco da Sorte Real** (veludo com coroa). Ao quebrar, o bloco sorteia um evento: dinheiro, chaves de caixas, itens, chuva de prêmios em volta, outro bloco da sorte, efeitos bons — ou pegadinhas, como criaturas que saem do bloco, veneno, raízes nos pés ou um "diamante" que era só pedra pintada. Nenhum evento quebra construções.
@@ -82,7 +83,7 @@ Arquivo: `mods/ImperiumHub_ImperiumSorte/config.json`
 | `comandoChave` | `lootbox givekey {nick} {caixa} {qtd}` | Comando de console que dá a chave |
 | `segundosPorComando` | `10` | Espera máxima de cada comando |
 | `mundosBloqueados` | `["minijogos.*"]` | Regex de mundos onde não sorteia (o bloco volta) |
-| `permitirTestes` | `false` | Libera `/sorteadm simular` (só laboratório) |
+| `permitirTestes` | `false` | Libera `/sorteadm simular` (só para testar; deixe `false`) |
 
 Os eventos padrão citam itens do jogo e alguns de mods (fichas de XP, montarias); o que não existir no servidor sai do sorteio sozinho. As ações `dinheiro:` e `chave:` não saem do sorteio: dependem dos comandos acima (veja "Compatibilidade").
 
@@ -101,7 +102,17 @@ O ImperiumSorte funciona em dois modos:
 - **Sem banco (padrão de fábrica):** tudo fica em arquivos JSON e no `sorte.log`; a auditoria fica no diário local do ImperiumCore. Todas as funções funcionam.
 - **Com banco MariaDB/MySQL:** o plugin copia (espelha) os contadores para a tabela `sorte_espelho` — útil para sites, painéis e backup. O que vai: `jogador_dia` (blocos, dinheiro e chaves do dia por jogador) e `limites` (totais do servidor). O **arquivo continua sendo a fonte da verdade**: o jogo nunca depende do banco. Só o que mudou é gravado; o que sumiu do arquivo é apagado do banco. Banco fora: o jogo segue e a pendência é reenviada sozinha quando o banco volta.
 
-O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espelho.json` com os dados da conexão (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco; `"ligado": false` desliga. A tabela é criada com o `sql/espelho.sql` que acompanha o código (ajuste a base e o usuário ao seu servidor). O log da partida diz se o espelho ligou.
+O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espelho.json` com os dados da conexão (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco. O plugin não cria a tabela: crie-a no seu banco com este esquema:
+
+```sql
+CREATE TABLE IF NOT EXISTS sorte_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log da partida diz se o espelho ligou.
 
 ## Compatibilidade e recomendações
 
@@ -138,7 +149,7 @@ As descrições dos comandos no `/help` ficam só em pt-BR/en-US (estão no jar)
 
 ## Auditoria e logs
 O Sorte grava na **auditoria central do ImperiumCore** (diário só de acréscimo com corrente de hashes e, se houver banco, cópia nele; consulta em `/auditoria`, Menu do Reino › Equipe):
-- `bloco.sorte.abrir` — quem quebrou, **mundo e posição** do bloco, tipo, evento sorteado (bom/neutro/ruim), prêmio resumido e corte pelo teto; recusas com motivo (limite diário, mundo bloqueado, saiu antes, modo seguro — com a quebra **cancelada**). Simulações de laboratório saem marcadas como simuladas.
+- `bloco.sorte.abrir` — quem quebrou, **mundo e posição** do bloco, tipo, evento sorteado (bom/neutro/ruim), prêmio resumido e corte pelo teto; recusas com motivo (limite diário, mundo bloqueado, saiu antes, modo seguro — com a quebra **cancelada**). Simulações (`/sorteadm simular`) saem marcadas como simuladas.
 - `item.sorte.premio` (itens no inventário + chuva em volta, pilhas que caíram no chão), `dinheiro.sorte.premio` (valor), `item.sorte.chave` (caixa e quantidade), `comando.sorte.premio` (comando extra do evento), `item.sorte.devolver` (bloco devolvido por limite/mundo bloqueado), `item.sorte.achado` (achado ao minerar, com o minério e a posição), `criatura.sorte.surpresa` (criaturas e efeitos).
 - ADM: `item.sorte.admin-dar`, `admin.sorte.limpar` (contadores antes/depois), `admin.sorte.testar`, `admin.sorte.simular`, recarregar, abrir o painel e a retomada depois de uma queda.
 
@@ -177,7 +188,7 @@ O Sorte grava na **auditoria central do ImperiumCore** (diário só de acréscim
 **Os valores aparecem com "R$".** O símbolo da moeda é fixo nesta versão.
 
 ## Histórico de versões
-- **1.2.3** (23/12/2026) — descrição sem o nome do servidor de origem.
+- **1.2.3** (23/12/2026) — descrição do plugin revisada (sem mudança de funcionamento).
 - **1.2.2** (23/12/2026) — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.2.1** (23/12/2026) — revisão de segurança: erro ao pôr itens nunca solta a mesma pilha no chão, `/money` só do ImperiumEssentials 1.4.2+ com referência única, pedidos da equipe sem duplicar, ator real do botão de tela.
 - **1.2.0** (23/12/2026) — auditoria central do ImperiumCore 1.3, operação única em todo prêmio, modo seguro (o bloco não quebra sem registro), idioma de cada jogador (inclusive no anúncio), en-US completo e log técnico.
@@ -187,4 +198,4 @@ O Sorte grava na **auditoria central do ImperiumCore** (diário só de acréscim
 - **1.0.0** (22/12/2026) — primeira versão: Bloco da Sorte e Bloco da Sorte Real, eventos, tetos e achado ao minerar.
 
 ## Licença
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

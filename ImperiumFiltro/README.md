@@ -1,8 +1,10 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumFiltro — console limpo, sem esconder problema de verdade
 
-> Versão 1.0.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.0.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 
@@ -22,6 +24,7 @@ O comando `/filtro status` mostra quantas linhas cada regra escondeu, e `/filtro
 - Liga/desliga em tempo real (até o próximo reinício) e zera contagens.
 - Se o filtro falhar por qualquer motivo, a linha é escrita normalmente — nenhum aviso se perde por defeito do plugin.
 - 9 regras padrão para avisos comuns em servidores com mods (buffer nativo, SLF4J duplicado, versão alvo de plugins, chaves sem uso em assets, interação de enxada/adubo, checagem de atualização, TagSet, cavernas).
+- Responde no idioma de quem pede (pt-BR ou en-US); no console, no idioma padrão do servidor.
 
 ## Telas
 
@@ -95,16 +98,14 @@ Não usa banco de dados: só o `config.json`. O comportamento é o mesmo em qual
 ## Instalação
 
 1. Pare o servidor.
-2. Copie `ImperiumCore` e `ImperiumFiltro-1.0.1.jar` para a pasta `mods/`.
+2. Copie `ImperiumCore` e `ImperiumFiltro-1.0.3.jar` para a pasta `mods/`.
 3. Suba o servidor; o `config.json` é criado com as regras padrão.
 4. Depois de um tempo, use `/filtro status` para ver o que foi escondido.
 5. Para incluir um aviso novo: teste com `/filtro testar <linha>`, adicione a regra no `config.json` e use `/filtro recarregar`.
 
 ## Como traduzir
 
-Os textos ficam em `mods/ImperiumHub_ImperiumFiltro/idiomas/` (`pt-BR.lang`, `en-US.lang`). Para outro idioma, crie `idiomas/<código>.lang` (ex.: `es-ES.lang`) com as mesmas chaves — sem recompilar; chave que faltar cai no padrão. Com o ImperiumCore, `/imperiumcore idioma exportar` gera o arquivo modelo e `/imperiumcore idioma conferir` aponta chaves faltando ou sobrando. Depois, `/filtro recarregar`.
-
-Observação: nesta versão o arquivo `en-US` ainda traz os textos em português; a tradução para o inglês pode ser feita da mesma forma, editando `idiomas/en-US.lang`.
+Os textos ficam em `mods/ImperiumHub_ImperiumFiltro/idiomas/` (`pt-BR.lang` padrão, `en-US.lang` completo). As respostas do `/filtro` saem no idioma do jogo de quem pede (pt → pt-BR, en → en-US); no console, no padrão do servidor. Para outro idioma, crie `idiomas/<código>.lang` (ex.: `es-ES.lang`) com as mesmas chaves — sem recompilar; chave que faltar cai no padrão. Com o ImperiumCore, `/imperiumcore idioma exportar` gera o arquivo modelo e `/imperiumcore idioma conferir` aponta chaves faltando ou sobrando. Depois, `/filtro recarregar`.
 
 ## Auditoria e logs
 
@@ -124,10 +125,10 @@ O filtro não executa ações de jogo. Tudo o que ele faz vai para o log do serv
 
 ## Histórico de versões
 
-- **1.0.3** (23/12/2026) — notas das regras de fábrica sem referências internas.
+- **1.0.3** (23/12/2026) — notas das regras de fábrica revisadas.
+- **1.0.2** — o `/filtro` responde no idioma de quem pede; textos em inglês completos.
 - **1.0.1** — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.0.0** — primeira versão: filtro do console e do arquivo de log, 9 regras padrão, `/filtro status|testar|ligar|desligar|zerar|recarregar`.
 
 ## Licença
-
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

@@ -2,7 +2,7 @@
 
 # ImperiumTerreno — opções avançadas para o terreno do clã (SimpleClaims)
 
-> Versão 1.2.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Dá ao dono de um clã do **SimpleClaims** opções avançadas que valem no terreno inteiro do clã, todas numa tela (`/terreno`): voar
@@ -76,7 +76,7 @@ As permissões são as mesmas dos comandos de chat — a tela nunca libera mais.
 | status | `/terrenoadm status` | Resumo (economia, ImperiumVip, dados, contadores) | `imperiumterreno.admin` | Chat |
 | recarregar | `/terrenoadm recarregar` | Relê config e idiomas | `imperiumterreno.admin` | Chat |
 | ver | `/terrenoadm ver <nick\|clã>` | Opções e acessos vendidos do clã (pelo nick de um membro ou pelo nome do clã) | `imperiumterreno.admin` | Chat |
-| teste | `/terrenoadm teste <acao> <args>` | Testes sem cliente (só com `permitirTestes`, laboratório) | `imperiumterreno.admin` | Chat |
+| teste | `/terrenoadm teste <acao> <args>` | Testes sem cliente (só com `permitirTestes` ligado) | `imperiumterreno.admin` | Chat |
 
 ## Permissões
 | Nó | Quem deve ter | O que libera |
@@ -128,7 +128,7 @@ Arquivo: `mods/ImperiumHub_ImperiumTerreno/config.json`. Recarregar: `/terrenoad
 | `venda.diasMaximo` | `30` | Prazo máximo do acesso, em dias (1–365) |
 | `venda.maxAcessos` | `20` | Acessos vendidos ativos por clã (0–200) |
 | `venda.tetoDiaCla` | `200000` | Quanto um clã pode receber por dia com vendas |
-| `permitirTestes` | `false` | Libera `/terrenoadm teste` (só laboratório; deixe `false`) |
+| `permitirTestes` | `false` | Libera `/terrenoadm teste` (só para testar; deixe `false`) |
 
 Valores fora da faixa são ajustados para o limite mais próximo. Dados: `dados/terrenos.json` (gravação atômica + `.bak`).
 Textos: `idiomas/pt-BR.lang` e `idiomas/en-US.lang`.
@@ -186,7 +186,7 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 
 ## Instalação
 1. Pare o servidor.
-2. Coloque `ImperiumCore`, `SimpleClaims` e `ImperiumTerreno-1.2.1.jar` em `mods/`. Para vender acesso, instale também o VaultUnlocked
+2. Coloque `ImperiumCore`, `SimpleClaims` e `ImperiumTerreno-1.2.3.jar` em `mods/`. Para vender acesso, instale também o VaultUnlocked
    e uma economia (o ImperiumEssentials serve).
 3. Suba o servidor; o `config.json` é criado em `mods/ImperiumHub_ImperiumTerreno/`.
 4. Dê as permissões `imperiumterreno.opcao.*` aos ranks que devem ter cada opção e `imperiumterreno.admin` à administração.
@@ -195,7 +195,8 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 ## Como traduzir
 Os textos ficam em arquivos `.lang` (chave = texto): `pt-BR` é o padrão e `en-US` vem completo. Para mudar um texto, edite a cópia que o
 plugin cria em `mods/ImperiumHub_ImperiumTerreno/idiomas/` e use `/terrenoadm recarregar`. Cada jogador vê as telas e respostas no
-idioma do próprio jogo (pt → pt-BR, en → en-US; outro → o padrão do servidor). Chave que faltar cai no padrão. Para um idioma novo
+idioma do próprio jogo (pt → pt-BR, en → en-US; outro → o padrão do servidor); `status`, `recarregar` e `/terrenoadm ver` da equipe
+também. Chave que faltar cai no padrão. Para um idioma novo
 (ex.: `es-ES.lang`), copie o `en-US.lang`, traduza e coloque na mesma pasta.
 
 ## Auditoria e logs
@@ -231,6 +232,8 @@ vida/vigor de conforto, monstros barrados e danos cancelados ficam só nos conta
 - **Vou desinstalar.** Acessos vendidos continuam como aliados no SimpleClaims até vencerem ou serem revogados; revogue antes.
 
 ## Histórico de versões
+- **1.2.3** (23/12/2026) — versão de publicação (sem mudança de funcionamento).
+- **1.2.2** — `status`, `recarregar` e `/terrenoadm ver` da equipe no idioma de quem pede (pt-BR/en-US).
 - **1.2.1** — opções editáveis no painel de configurações do ImperiumCore 1.4+.
 - **1.2.0** — auditoria central do ImperiumCore, compra de acesso por operação única (sem cobrança/pagamento em dobro), modo seguro,
   idioma por jogador e log técnico.
@@ -239,5 +242,4 @@ vida/vigor de conforto, monstros barrados e danos cancelados ficam só nos conta
 - **1.0.0** — primeira versão: opções do terreno, subdivisões e venda/aluguel de acesso.
 
 ## Licença
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou
-redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

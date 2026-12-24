@@ -1,7 +1,10 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumReliquias — VIP relics: tree-felling axe, XP crystal, tamer's amulet and lantern
-> Version 1.2.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+
+> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Gives players with the permission (designed for VIPs) four **relics** with their own look, bound to their owner:
@@ -27,7 +30,7 @@ Players with the permission receive the relics when they join. Lost one? From th
 ## Screens
 - **Realm Relics** (`/reliquias`, or Kingdom Menu › Character › Realm Relics): **Relics** tab (your relics, numbers and **Recover**) and **How it works** tab.
 - **Relics (admin)** (`/reliquiasadm`, or Kingdom Menu › Staff › Relics (admin), with `imperiumreliquias.admin`): status, reload, view a player, give a relic and reset the Recover cooldown (with confirmation). The player is picked from a list of who is online.
-- Chat only: `/reliquiasadm teste` and `testeop` (lab tools).
+- Chat only: `/reliquiasadm teste` and `testeop` (test tools, only with `permitirTestes`).
 
 All screens follow the standard Imperium screen layout: path at the top (Menu › Mod › Tab), tabs, **Back**, **Home**, **Back to menu** (only with ImperiumEssentials) and **Close**. Actions affecting another player ask for **confirmation** on the screen itself, and the confirmation runs exactly what it showed. Permissions are the same as the commands — the screen never grants more. The console still gets text.
 
@@ -91,7 +94,7 @@ File: `mods/ImperiumHub_ImperiumReliquias/config.json`
 | `lanterna.ligado` | `true` | Enables the Kingdom Lantern |
 | `lanterna.item` | `ImperiumTale_Reliquia_Lanterna` | Lit lantern item id |
 | `lanterna.itemApagada` | `ImperiumTale_Reliquia_Lanterna_Apagada` | Unlit lantern item id |
-| `permitirTestes` | `false` | Enables `/reliquiasadm teste` and `testeop` (lab only) |
+| `permitirTestes` | `false` | Enables `/reliquiasadm teste` and `testeop` (testing only; keep `false`) |
 
 The `ImperiumTale_Reliquia_*` ids are the items shipped in the jar; do not change them, or relics already delivered will no longer be recognised.
 
@@ -99,7 +102,7 @@ Data: `mods/ImperiumHub_ImperiumReliquias/dados/reliquias.json` (relics per play
 Reload: `/reliquiasadm recarregar`.
 
 ## Settings panel (ImperiumCore 1.4+)
-ImperiumReliquias registers its config class in the ImperiumCore panel. With **ImperiumCore 1.4+**, every option in `config.json` can be edited from the **Kingdom Menu › Staff › Settings** screen (`/imperiumconfig`, permission `imperiumcore.config.editar`): each value is checked against the config class range and its `normalizar()`, the previous file becomes `.bak`, the plugin reloads immediately (if the reload fails, the previous file comes back) and the change goes to the audit log. The `permissao` option affects access and can only be changed by someone who also has `imperiumcore.config.comandos`; the `permitirTestes` lab switch does not appear on the screen.
+ImperiumReliquias registers its config class in the ImperiumCore panel. With **ImperiumCore 1.4+**, every option in `config.json` can be edited from the **Kingdom Menu › Staff › Settings** screen (`/imperiumconfig`, permission `imperiumcore.config.editar`): each value is checked against the config class range and its `normalizar()`, the previous file becomes `.bak`, the plugin reloads immediately (if the reload fails, the previous file comes back) and the change goes to the audit log. The `permissao` option affects access and can only be changed by someone who also has `imperiumcore.config.comandos`; the `permitirTestes` test switch does not appear on the screen.
 
 The plugin's permissions show up in the `/permissoes` catalog and in LuckPerms (`/lp tree imperiumreliquias`, web editor), with autocomplete via `/permissoes dar <grupo|jogador> <name> <Tab>`.
 
@@ -110,7 +113,17 @@ ImperiumReliquias works in two modes:
 - **Without a database (factory default):** everything is stored in local files (JSON and the placed-blocks binary); the audit trail stays in the ImperiumCore local journal. All features work.
 - **With a MariaDB/MySQL database:** the plugin copies (mirrors) each player's data (delivered serials, recoveries and counters, type `jogador`) to the `reliquias_espelho` table — useful for websites, dashboards and backups. The **file remains the source of truth**: the game never depends on the database. Only changes are written; whatever disappears from the file is deleted from the database. Database down: the game keeps running and pending changes are resent automatically when it comes back.
 
-The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.json` exists with the connection details (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only; `"ligado": false` turns it off. The table is created with the `sql/espelho.sql` shipped with the source (adjust the database and user to your server). The startup log says whether the mirror is on.
+The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.json` exists with the connection details (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only. The plugin does not create the table: create it in your database with this schema:
+
+```sql
+CREATE TABLE IF NOT EXISTS reliquias_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+To disable: `"ligado": false` in `espelho.json` (or delete the file). The startup log says whether the mirror is on.
 
 ## Compatibility and recommendations
 
@@ -144,7 +157,7 @@ Texts live in `.lang` files (key = text): `pt-BR` is the default and `en-US` is 
 2. copy it to `mods/ImperiumHub_ImperiumReliquias/idiomas/<code>.lang` (e.g. `es-ES.lang`) and translate after the `=`, keeping the `{{markers}}` and the `&` color codes;
 3. `/imperiumcore idioma conferir ImperiumReliquias <code>` (missing/extra keys, different markers) and restart.
 
-Command descriptions in `/help` come from inside the jar and only exist in pt-BR and en-US. In 1.2.2, the `/reliquiasadm status`/`recarregar` summary is shown in the server default language and the lab messages (`teste`) only in Portuguese. The "Relic of <nick>" name stored on the item follows the server default language (Hytale stores the text on the item).
+Command descriptions in `/help` come from inside the jar and only exist in pt-BR and en-US. Staff replies (`/reliquiasadm status`, `recarregar`, `teste` and the Admin tab) use the language of whoever asks; the technical log stays in Portuguese. The "Relic of <nick>" name stored on the item follows the server default language (Hytale stores the text on the item).
 
 ## Audit and logs
 Relics write to the **ImperiumCore central audit log** (append-only journal with a hash chain and, if there is a database, a copy there; browse with `/auditoria`, Kingdom Menu › Staff):
@@ -177,6 +190,8 @@ Relics write to the **ImperiumCore central audit log** (append-only journal with
 **What if I remove the plugin?** The items become "unknown item" in the inventories of whoever has them.
 
 ## Version history
+- **1.2.4** (2026-12-23) — release build (no behaviour change).
+- **1.2.3** (2026-12-23) — staff replies (`status`, `recarregar`, `teste` and Admin tab) in the language of whoever asks (pt-BR/en-US).
 - **1.2.2** (2026-12-23) — options editable from the ImperiumCore 1.4+ settings panel.
 - **1.2.1** (2026-12-23) — security review: staff requests never duplicate, real actor for screen buttons, undo only with proof.
 - **1.2.0** (2026-12-23) — ImperiumCore 1.3 central audit, single-use operations with an origin mark on every delivery, safe mode, per-player language and technical log.
@@ -185,4 +200,4 @@ Relics write to the **ImperiumCore central audit log** (append-only journal with
 - **1.0.0** (2026-12-22) — first version: King's Axe, Crystal of Knowledge, Tamer's Amulet and Kingdom Lantern.
 
 ## License
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

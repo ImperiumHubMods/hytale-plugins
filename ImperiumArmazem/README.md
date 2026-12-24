@@ -1,8 +1,10 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumArmazem — armazém virtual do clã, com tela, busca e venda
 
-> Versão 1.2.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O Armazém é um **núcleo** (um bloco especial) que o dono do clã coloca no terreno do clã (SimpleClaims). Ele guarda itens num
@@ -65,7 +67,7 @@ libera mais do que os comandos.
 | abrir | `/armazemadm abrir <alvo>` | Abre o armazém de outro clã | `imperiumarmazem.admin` | Tela |
 | nivel | `/armazemadm nivel <alvo> <nivel>` | Define o nível | `imperiumarmazem.admin` | Chat |
 | dar | `/armazemadm dar <nick>` | Entrega um núcleo ao dono de clã | `imperiumarmazem.admin` | Chat |
-| teste | `/armazemadm teste <acao> <args>` | Ferramentas de teste (só com `permitirTestes`, laboratório) | `imperiumarmazem.admin` | Chat |
+| teste | `/armazemadm teste <acao> <args>` | Ferramentas de teste (só com `permitirTestes`) | `imperiumarmazem.admin` | Chat |
 
 ## Permissões
 | Nó | Quem deve ter | O que libera |
@@ -105,7 +107,7 @@ Arquivo: `mods/ImperiumHub_ImperiumArmazem/config.json`. Recarregar: `/armazemad
 | `segundosGravar` | `10` | Intervalo de gravação dos armazéns (2–300; vale ao reiniciar) |
 | `diasDeLog` | `30` | Dias de diário guardados (1–180) |
 | `msEntreAcoes` | `150` | Espera mínima entre cliques na tela, em ms |
-| `permitirTestes` | `false` | Libera `/armazemadm teste` (só laboratório; deixe `false`) |
+| `permitirTestes` | `false` | Libera `/armazemadm teste` (só para testes; deixe `false` em servidor aberto) |
 
 `bausIgnorados` vem com o id de um baú de loja de outro plugin Imperium (ImperiumMercador), que vende sozinho; sem esse plugin, a linha
 não faz nada — troque ou acrescente os baús que não devem ser puxados no seu servidor.
@@ -158,14 +160,14 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 - **BetterShopAuction** — preços de venda (sem ele, só os `venda.precosExtras`).
 - **LuckPerms** — permissões de nível e VIP, com autocompletar dos nós.
 - **ImperiumVip** — saber se o dono tem VIP quando está fora do jogo.
-- **EssentialsPlus** — usado só pelas ferramentas de teste do laboratório.
+- **EssentialsPlus** — usado só pelas ferramentas de teste (`permitirTestes`).
 
 **Recomendados**
 - **ImperiumTerreno** (opções avançadas do mesmo terreno) · **ImperiumMercador**.
 
 ## Instalação
 1. Pare o servidor.
-2. Coloque `ImperiumCore`, `SimpleClaims` e `ImperiumArmazem-1.2.1.jar` em `mods/`.
+2. Coloque `ImperiumCore`, `SimpleClaims` e `ImperiumArmazem-1.2.3.jar` em `mods/`.
 3. (Recomendado) Instale VaultUnlocked e uma economia (o ImperiumEssentials serve), BetterShopAuction e LuckPerms.
 4. Suba o servidor; o `config.json` é criado em `mods/ImperiumHub_ImperiumArmazem/`.
 5. Ajuste os níveis às classes/ranks do seu servidor (veja "Classes de rank padrão"), dê `imperiumarmazem.vip` ao VIP e
@@ -185,7 +187,7 @@ do Reino › Equipe):
 - **Dinheiro:** `dinheiro.armazem.comprar`, `dinheiro.armazem.nivel` e `dinheiro.armazem.vender`, com valor, carteira antes e depois e o
   motivo de cada recusa.
 - **Itens:** `item.armazem.guardar`, `item.armazem.retirar`, `bau.armazem.puxar` (o que saiu de quais baús), `item.armazem.nucleo`.
-- **Equipe:** abrir o painel, abrir/ver o armazém de outro clã, recarregar, dar armazém, mudar nível, testes de laboratório e mudanças de
+- **Equipe:** abrir o painel, abrir/ver o armazém de outro clã, recarregar, dar armazém, mudar nível, testes e mudanças de
   configuração pelo painel do Core.
 
 **Nada em dobro:** comprar o núcleo, subir de nível, vender, retirar e as ações da equipe que criam valor são operações únicas do Core,
@@ -211,6 +213,9 @@ deixar diferença (a retirada grava o estoque antes de entregar, para o risco se
 - **Não consigo melhorar o nível.** Falta a permissão do nível (`niveis[].permissao`) ou dinheiro; veja o requisito na aba Níveis.
 
 ## Histórico de versões
+- **1.2.3** (23/12/2026) — aviso de licença (`LICENSE.txt`, pt/en) dentro do jar; nada muda no jogo.
+- **1.2.2** — o motivo da recusa da carteira (saldo insuficiente, economia indisponível, recusado) sai no idioma de quem compra ou
+  melhora.
 - **1.2.1** — opções editáveis no painel de configurações do ImperiumCore 1.4+.
 - **1.2.0** — auditoria central do ImperiumCore, operação única em cobranças, vendas, retiradas e ações da equipe, modo seguro, idioma por
   jogador e inglês revisado.
@@ -219,5 +224,4 @@ deixar diferença (a retirada grava o estoque antes de entregar, para o risco se
 - **1.0.0** — primeira versão: núcleo, estoque virtual, níveis, puxar baús e venda.
 
 ## Licença
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou
-redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

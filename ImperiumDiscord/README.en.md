@@ -1,215 +1,266 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumDiscord — a complete bridge between your server and Discord
 
-> Version 1.2.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
+ImperiumDiscord connects your server to a Discord server through **your own bot**, with no heavy library (Discord REST API and Gateway
+straight from Java).
 
-ImperiumDiscord connects your server to a Discord server through **your own bot**, with no heavy library (Discord REST API and Gateway straight from Java).
+**Chat** goes both ways: what is said in game shows up in a Discord channel and what is said in that channel shows up in game — only for
+linked accounts, and never for muted or banned players. Mass mentions, formatting and color codes are neutralized.
 
-**Chat** goes both ways: what is said in game shows up in a Discord channel and what is said in that channel shows up in game — only for linked accounts, and never for muted or banned players. Mass mentions and formatting are neutralized.
+The bot also posts **notices**: join, leave, first join, death, server started/stopped and achievements (rank, votes, bosses, dungeons).
+It keeps an **online player counter** in a channel name and a "Playing…" status.
 
-The bot also posts **notices**: join, leave, first join, death, server started/stopped, achievements (rank, votes, bosses, dungeons), keeps an **online player counter** in a channel name and a "Playing…" status.
+A **console channel** mirrors the server log (hiding lines with passwords, tokens and IP addresses) and lets authorized roles or users
+run server commands from Discord.
 
-A **console channel** mirrors the server log (hiding lines with passwords, tokens and IP addresses) and lets authorized roles or users run server commands from Discord.
+**Account linking** uses a code: the player runs `/discord vincular`, gets a single-use code, DMs it to the bot and confirms in game with
+`/discord confirmar`. Once linked, they get their rank role and a nickname equal to their in-game name.
 
-**Account linking** uses a code: the player runs `/discord vincular`, gets a single-use code, DMs it to the bot and confirms in game with `/discord confirmar`. Once linked, they get their rank role and a nickname equal to their in-game name.
-
-Without a token configured, the plugin stays off and quiet (one log line, nothing else).
+Without a token, the plugin stays off and quiet (one log line, nothing else).
 
 ## Features
-
-- Game ↔ Discord chat protected against mentions, markdown and color codes.
-- Only linked users speak from Discord to the game; muted/banned are blocked (when in doubt, blocked).
-- 14 notice types, each one on/off, with optional embeds.
-- Online counter in a channel name (respecting Discord's rename limit) and bot status.
-- Console channel with log mirror, sensitive-line filter, lines-per-minute limit and command execution by allowed role/user.
-- 8-character single-use link code, short validity, per-person and global brute-force limits, and mandatory in-game confirmation.
+- Game ↔ Discord chat protected against mentions, markdown and color codes; the bot's messages never ping anyone.
+- Only linked accounts talk from Discord to the game; muted or banned players are blocked (if the check fails, the message is dropped).
+- 14 notice types, each one on/off, as a colored embed or plain text.
+- Online counter in a channel name (within Discord's rename limit) and bot status.
+- Console channel with log mirror, sensitive lines hidden, IPs replaced by `[ip]`, lines-per-minute limit and commands only for allowed
+  roles/users.
+- Code linking with 8 to 12 characters, single use, short validity, per-person and global limits against guessing, and mandatory in-game
+  confirmation.
 - Synced roles: one role per rank, permission groups → roles, a "linked" role and nickname = in-game name.
 - Optional link gift, once per game account **and** per Discord account, never twice.
-- Everything editable in the `.lang` files, including texts sent to Discord.
-- Every option editable from the in-game admin panel (with ImperiumCore 1.4+).
+- Every text editable in the language files, including the ones sent to Discord.
+- Every `config.json` option editable in game with ImperiumCore 1.4+.
 
 ## Screens
+- `/discord` — **My account**: link status, **Generate code**, **Confirm link**, **Unlink from Discord** (with confirmation) and
+  **Invite in chat**. Each button only shows for players with that subcommand's permission.
+- `/discordadm` — **Admin** (with `imperiumdiscord.admin`): status, reload, test notices, who is / check roles / link / unlink a player
+  (picked from a list of online players) and announce in a channel (with confirmation).
 
-- **My account** — `/discord` or **Realm Menu › Mail and messages › Discord**: link status, **Generate code**, **Confirm link**, **Unlink from Discord** (with confirmation) and **Invite in chat** — each button only shows with the same permission as the subcommand.
-- **Admin** — `/discordadm` or **Realm Menu › Staff › Discord (admin)** (with `imperiumdiscord.admin`): status, reload, test notices, who is / check roles / link / unlink a player (picked from an online list) and announce to a channel (with confirmation).
+Path in the **Realm Menu** (with ImperiumEssentials): **Mail and messages › Discord** and **Staff › Discord (admin)**.
 
-All screens follow the standard Imperium screen template: path at the top (Menu › Mod › Tab), tabs, **Back**, **Home**, **Back to menu** (ImperiumEssentials only) and **Close**. Dangerous actions ask for **confirmation** on the screen. The screen uses the viewer's game language (pt-BR or en-US; anything else = server default). Permissions are the same as the commands — a screen never allows more.
+Screens follow the standard Imperium layout: path at the top, tabs, **Back**, **Home**, **Back to menu** (only with ImperiumEssentials)
+and **Close**; dangerous actions ask **Confirm/Cancel**. A screen uses the same permissions as the commands — it never allows more — and
+the game language of whoever is looking.
 
 ## Commands
-
 ### Players
+| Command | Syntax | What it does | Permission | Screen or chat |
+|---|---|---|---|---|
+| /discord | `/discord` | Opens the My account screen | free | Screen |
+| vincular | `/discord vincular` | Generates the code to send to the bot | `imperiumdiscord.vincular` | Chat |
+| confirmar | `/discord confirmar` | Confirms the link requested from Discord | `imperiumdiscord.confirmar` | Chat |
+| desvincular | `/discord desvincular` | Removes the link (if `vinculo.permitirDesvincular`) | `imperiumdiscord.desvincular` | Chat |
+| convite | `/discord convite` | Shows the Discord invite | `imperiumdiscord.convite` | Chat |
 
-| Command | Syntax | What it does | Permission |
-|---|---|---|---|
-| `/discord` | `/discord` | Opens the My account screen | free |
-| `/discord vincular` | `/discord vincular` | Generates the code to send to the bot | `imperiumdiscord.vincular` |
-| `/discord confirmar` | `/discord confirmar` | Confirms the link requested from Discord | `imperiumdiscord.confirmar` |
-| `/discord desvincular` | `/discord desvincular` | Removes the link (if `vinculo.permitirDesvincular`) | `imperiumdiscord.desvincular` |
-| `/discord convite` | `/discord convite` | Shows the Discord invite | `imperiumdiscord.convite` |
+### Administration (`imperiumdiscord.admin`)
+| Command | Syntax | What it does | Permission | Screen or chat |
+|---|---|---|---|---|
+| /discordadm | `/discordadm` | Opens the admin panel | `imperiumdiscord.admin` | Screen |
+| status | `/discordadm status` | Connection, missing channels and code-linking state | `imperiumdiscord.admin` | Chat |
+| recarregar | `/discordadm recarregar` | Reloads config, token, languages and data | `imperiumdiscord.admin` | Chat |
+| testar | `/discordadm testar <tudo\|entrada\|saida\|primeira\|morte\|pvp\|chat\|rankup\|voto\|chefe\|conquista\|masmorra\|vinculo\|ligou\|desligou>` | Sends a test notice | `imperiumdiscord.admin` | Chat |
+| anunciar | `/discordadm anunciar <conquistas\|chat\|status\|registro\|console> <text>` | Sends a text to a channel (other plugins use it from the console) | `imperiumdiscord.admin` | Chat |
+| vincular | `/discordadm vincular <player> <discordId>` | Links manually | `imperiumdiscord.admin` | Chat |
+| desvincular | `/discordadm desvincular <player>` | Removes a link | `imperiumdiscord.admin` | Chat |
+| quem | `/discordadm quem <player\|discordId>` | Shows the link of a player or of a Discord account | `imperiumdiscord.admin` | Chat |
+| sincronizar | `/discordadm sincronizar <player\|*>` | Syncs roles now | `imperiumdiscord.admin` | Chat |
+| testepresente | `/discordadm testepresente <player> <discordId>` | Tests the link gift without the bot (only with `permitirTestes`) | `imperiumdiscord.admin` | Chat |
 
-### Administration
-
-| Command | Syntax | What it does | Permission |
-|---|---|---|---|
-| `/discordadm` | `/discordadm` | Opens the admin panel | `imperiumdiscord.admin` |
-| `/discordadm status` | `/discordadm status` | Connection, channels and link state | `imperiumdiscord.admin` |
-| `/discordadm recarregar` | `/discordadm recarregar` | Reloads config, token and languages | `imperiumdiscord.admin` |
-| `/discordadm testar` | `/discordadm testar <tudo\|entrada\|saida\|primeira\|morte\|pvp\|chat\|rankup\|voto\|chefe\|conquista\|masmorra\|vinculo\|ligou\|desligou>` | Sends a test notice | `imperiumdiscord.admin` |
-| `/discordadm anunciar` | `/discordadm anunciar <conquistas\|chat\|status\|registro\|console> <text>` | Sends a text to a channel (used by other plugins through the console) | `imperiumdiscord.admin` |
-| `/discordadm vincular` | `/discordadm vincular <player> <discordId>` | Links manually | `imperiumdiscord.admin` |
-| `/discordadm desvincular` | `/discordadm desvincular <player>` | Removes a link | `imperiumdiscord.admin` |
-| `/discordadm quem` | `/discordadm quem <player>` | Shows a player's link (nick or id) | `imperiumdiscord.admin` |
-| `/discordadm sincronizar` | `/discordadm sincronizar <player\|*>` | Syncs roles now | `imperiumdiscord.admin` |
-| `/discordadm testepresente` | `/discordadm testepresente <nick> <discordId>` | Tests the link gift without a bot (only with `permitirTestes = true`) | `imperiumdiscord.admin` |
-
-The console can use every administration command.
+The console can use every administration command. Tab completes each part (test types, channels and online names).
 
 ## Permissions
-
-| Node | Who should have it | What it grants |
+| Node | Who should have it | What it allows |
 |---|---|---|
 | `imperiumdiscord.vincular` | All players | `/discord vincular` |
 | `imperiumdiscord.confirmar` | All players | `/discord confirmar` |
 | `imperiumdiscord.desvincular` | All players | `/discord desvincular` |
 | `imperiumdiscord.convite` | All players | `/discord convite` |
-| `imperiumdiscord.admin` | Administration | `/discordadm` and the admin panel; unlinking even when `permitirDesvincular` is off |
-| `imperium.ver-invisiveis` | Staff | See invisible players (EssentialsPlus /vanish) in lists and nick suggestions (node shared by all Imperium plugins) |
+| `imperiumdiscord.admin` | Administrators | `/discordadm` and the admin panel; unlinking even with `permitirDesvincular` off |
+| `imperium.ver-invisiveis` | Staff | See invisible players (EssentialsPlus /vanish) in lists and name suggestions (node shared by the Imperium plugins) |
 
 ## Configuration
-
-File: `mods/ImperiumHub_ImperiumDiscord/config.json`. The **bot token** lives in a separate file in the same folder (`arquivoToken`, default `token.txt`) — never inside `config.json`; protect it and never publish it. Reload: `/discordadm recarregar`.
+File: `mods/ImperiumHub_ImperiumDiscord/config.json`. The **bot token** lives in a separate file in the same folder (`arquivoToken`,
+default `token.txt`), never in `config.json`: protect it and never publish it. Reload: `/discordadm recarregar`.
 
 | Key | Default | What it does |
 |---|---|---|
-| `idioma` | `pt-BR` | Default language (messages on Discord) |
-| `prefixo` | `&8[&9Discord&8] &r` | In-game prefix |
-| `arquivoToken` | `token.txt` | File holding the bot token |
+| `idioma` | `pt-BR` | Server default language (and of the Discord messages) |
+| `prefixo` | `&8[&9Discord&8] &r` | Prefix of in-game chat messages |
+| `arquivoToken` | `token.txt` | File with the bot token (one line, no "Bot ") |
 | `apiBase` | official Discord API v10 | API address (only changes in tests) |
 | `servidor` | empty | Discord server (guild) ID |
 | `convite` | empty | Invite link shown by `/discord convite` |
-| `permitirTestes` | `false` | Enables `/discordadm testepresente` (lab) |
+| `permitirTestes` | `false` | Enables `/discordadm testepresente` (keep `false` in production) |
 | `canais.chat` / `conquistas` / `status` / `console` / `online` / `registro` | empty | Channel IDs (empty = feature off) |
 | `cargos.vinculado` | empty | Role for linked players |
 | `cargos.ranks` / `cargos.grupos` | `{}` | Rank → role and permission group → role |
-| `cargos.apelidoIgualAoNick` / `minutosSincronia` | `true` / `5` | Nickname and sync interval |
-| `chat.jogoParaDiscord` / `discordParaJogo` / `soVinculadoFala` | `true` / `true` / `true` | Chat directions (keep `soVinculadoFala` on) |
-| `chat.maxCaracteres` | `256` | Maximum message length |
-| `chat.aceitarCanceladoPeloEssentials` | `true` | Accepts messages reformatted by EssentialsPlus (except muted players) |
-| `avisos.entrada` / `saida` / `primeiraVez` / `morte` / `ligou` / `desligou` / `statusNoChat` | `true` | Presence and server notices |
-| `avisos.rankup` | `false` | Own rank-up notice (off to avoid duplicates) |
-| `avisos.votos` / `chefes` / `masmorras` / `conquistasEndgame` / `vinculos` | `true` | Achievement notices |
-| `avisos.embeds` | `true` | Colored embeds |
-| `vinculo.caracteresCodigo` / `minutosValidade` | `8` / `5` | Code length (8–12) and validity (1–10 min) |
-| `vinculo.tentativasPor10Min` / `falhasGlobaisPor10Min` / `minutosPausaGlobal` | `5` / `20` / `10` | Code brute-force limits |
-| `vinculo.minutosConfirmacao` | `2` | Time limit for `/discord confirmar` |
-| `vinculo.comandosPresente` | `[]` | Link gift commands (e.g. `money add {uuid} 500`) |
+| `cargos.apelidoIgualAoNick` | `true` | Sets the Discord nickname to the in-game name |
+| `cargos.minutosSincronia` | `5` | Interval of the role check for online players (minimum 1) |
+| `chat.jogoParaDiscord` / `discordParaJogo` | `true` / `true` | Chat directions |
+| `chat.soVinculadoFala` | `true` | Only linked accounts talk from Discord to the game (keep it on) |
+| `chat.maxCaracteres` | `256` | Maximum length of a Discord message in game (16–1000) |
+| `chat.aceitarCanceladoPeloEssentials` | `true` | Sends to Discord messages reformatted by EssentialsPlus (except muted players) |
+| `avisos.entrada` / `saida` / `primeiraVez` / `morte` | `true` | Presence notices |
+| `avisos.ligou` / `desligou` / `statusNoChat` | `true` | Server started/stopped (also in the chat channel) |
+| `avisos.rankup` | `false` | Own rank announcement (off so it doesn't double up with the Rankup commands) |
+| `avisos.votos` / `chefes` / `masmorras` / `conquistasEndgame` / `vinculos` | `true` | Achievement and link notices |
+| `avisos.embeds` | `true` | Notices as colored embeds (`false` = plain text) |
+| `vinculo.caracteresCodigo` | `8` | Code length (8–12) |
+| `vinculo.minutosValidade` | `5` | Code validity (1–10 min) |
+| `vinculo.tentativasPor10Min` | `5` | Wrong codes per Discord account every 10 min (1–20) |
+| `vinculo.falhasGlobaisPor10Min` | `20` | Wrong codes across all accounts before the global pause (5–200) |
+| `vinculo.minutosPausaGlobal` | `10` | Global pause length (1–60 min) |
+| `vinculo.minutosConfirmacao` | `2` | Time limit for `/discord confirmar` (1–10 min) |
+| `vinculo.comandosPresente` | empty | Console commands of the link gift (e.g. `money add {uuid} 500`; placeholders `{uuid}`, `{discord}`, `{jogador}`) |
 | `vinculo.permitirDesvincular` | `true` | Players may unlink themselves |
-| `online.ativo` / `minutos` | `true` / `10` | Online counter in the channel name |
-| `online.formato` / `formatoDesligado` | `👥┃Online: {n}` / `🔴┃Servidor desligado` | Channel name when on/off (Portuguese by default) |
-| `online.statusRobo` | `ImperiumTale · {n} súditos no Reino 👑` | Bot "Playing…" status — **replace with your server name** |
+| `online.ativo` / `online.minutos` | `true` / `10` | Online counter in the channel name and interval (minimum 5) |
+| `online.formato` / `formatoDesligado` | `👥┃Online: {n}` / `🔴┃Servidor desligado` | Channel name when on/off |
+| `online.statusRobo` | `{n} jogadores online 👑` | Bot "Playing…" status (empty = no status) |
 | `console.espelharLog` | `true` | Mirrors the log to the console channel |
-| `console.ignorar` | list of patterns | Log lines not sent to the channel |
-| `console.ocultar` | password/token/secret pattern | Lines hidden as `[linha oculta]` |
-| `console.cargosPermitidos` / `usuariosPermitidos` | `[]` | Who may run commands from the channel |
-| `console.segundosComando` / `maxLinhasPorMinuto` | `10` / `120` | Reply time and line limit |
+| `console.ignorar` | list of patterns | Log lines that don't go to the channel (regular expressions) |
+| `console.ocultar` | senha/password/token/secret/segredo/jdbc | Lines shown as `[linha oculta]` |
+| `console.cargosPermitidos` / `usuariosPermitidos` | empty | Role and user IDs allowed to run commands from the channel |
+| `console.segundosComando` | `10` | Wait for a command's reply (1–60 s) |
+| `console.maxLinhasPorMinuto` | `120` | Log lines per minute (the excess becomes "N lines omitted") |
 | `gateway.conteudoMensagens` | `true` | Requests the "Message Content Intent" |
-| `gateway.endereco` | empty | Gateway address (only changes in tests) |
+| `gateway.endereco` | empty | Gateway address (empty = whatever Discord says; only changes in tests) |
 
-**Server name in default texts:** in this version, the bot status (`online.statusRobo`) and some default `.lang` texts (`cmd.discord`, `cmd.discord.convite`, `jogo.convite`, `jogo.sem-convite`, `discord.ligou`, `discord.voto`, `discord.dm-ok`) mention the name of the server the plugin was created for. Replace them: `online.statusRobo` through the settings panel or `config.json`, and the texts in the copy `mods/ImperiumHub_ImperiumDiscord/idiomas/<language>.lang` (then `/discordadm recarregar`). Until the bot connects, the name shown in the panel falls back to a default name.
+Discord IDs accept digits only; invalid values become empty. For the gift, prefer `{uuid}` (ImperiumEssentials accepts a UUID in
+`money`); use `{jogador}` only for commands that require a name — then the gift waits for the player to be online. Old configs with
+`money … {jogador}` are read as `{uuid}` (with a log warning).
 
-Data: `mods/ImperiumHub_ImperiumDiscord/dados/vinculos.json` (links, gifts, known players; atomic write with `.bak`).
+The default texts of `online.formato`, `formatoDesligado` and `statusRobo` are in Portuguese: change them to your language.
+
+Data: `dados/vinculos.json` (links, gifts already given and who has joined; atomic write with `.bak`). Texts: `idiomas/pt-BR.lang` and
+`idiomas/en-US.lang`.
 
 ## Settings panel (ImperiumCore 1.4+)
+With **ImperiumCore 1.4+**, every `config.json` option above can be edited in game from **Realm Menu › Staff › Settings**
+(`/imperiumconfig`, permission `imperiumcore.config.editar`): current value, default, range and description; the value is checked by the
+config class itself, the previous file becomes `.bak`, the plugin reloads right away and every change goes to the audit. The token file
+never shows on screen; options that run commands or grant access (gift commands, console roles/users, groups → roles) can only be changed
+with `imperiumcore.config.comandos`.
 
-With **ImperiumCore 1.4+**, every option in `config.json` can be edited in game on the **Realm Menu › Staff › Settings** screen (`/imperiumconfig`, permission `imperiumcore.config.editar`): each value is checked against the plugin's ranges, the previous file becomes `.bak`, the plugin reloads immediately and the change is audited. The token, API addresses and token file never appear on screen; options that grant access (roles/users allowed to run commands, gift commands) only change with `imperiumcore.config.comandos`.
+This plugin's permissions show up in the `/permissoes` catalogue (Realm Menu › Staff › Permissions) and in **LuckPerms** (`/lp tree
+imperiumdiscord`, web editor), with autocomplete via `/permissoes dar <grupo|jogador> <name> <Tab>`.
 
-The plugin's permissions appear in the **`/permissoes`** catalog (Realm Menu › Staff › Permissions) and in **LuckPerms** (`/lp tree`, web editor), with autocomplete through `/permissoes dar <group|player> <name> <Tab>`.
-
-Without Core 1.4, edit `config.json` and run `/discordadm recarregar`.
+Without Core 1.4, edit `config.json` and use `/discordadm recarregar` — everything works the same.
 
 ## Database (optional)
+The plugin works in two modes:
+- **No database (factory default):** everything stays in files (`dados/vinculos.json`). Chat, notices, console, linking, roles, gift,
+  screens and audit work normally. Nothing is connected.
+- **With a MariaDB/MySQL database:** ImperiumCore copies (mirrors) the data to the `discord_espelho` table, for a website, panel or
+  backup: `vinculo` (each player's Discord account), `presentes` and `conhecidos` (who has joined). The **file remains the source of
+  truth**: the game never depends on the database. Only changes are written; if the database goes down, the backlog is resent on its own
+  when it comes back.
 
-- **No database (factory default):** everything works with files only (`dados/vinculos.json`). Nothing connects.
-- **With a MariaDB/MySQL database:** ImperiumCore keeps a **copy** (mirror) of links, gifts and known players in the `discord_espelho` table — handy for a website or dashboard. The file stays the source of truth; a database outage never affects the game (pending changes are resent when it comes back).
-- How to enable: create `mods/ImperiumHub_ImperiumCore/espelho.json` with `ligado`, `segundos` and `banco` (`host`, `porta`, `base`, `usuario`, `senha`), and the table with `sql/espelho.sql` from the source (adjust database and user). Without that file, Core uses ImperiumPonte's database if installed; with neither, data stays on disk only.
-- To turn it off even with ImperiumPonte installed: `"ligado": false` in Core's `espelho.json`. The startup log says whether the mirror is on.
+To turn it on: create `mods/ImperiumHub_ImperiumCore/espelho.json` with `"ligado": true`, `"segundos"` and the `"banco"` block (`host`,
+`porta`, `base`, `usuario`, `senha`) and create the table in your database (the plugin does not create it by itself):
+
+```sql
+CREATE TABLE IF NOT EXISTS discord_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+The database user needs `SELECT, INSERT, UPDATE, DELETE` on that table. To turn it off: `"ligado": false` in `espelho.json` (or delete
+the file). The startup log says whether the mirror is on.
 
 ## Compatibility and recommendations
 
 **Requirements (mandatory)**
-- Hytale `>=0.8.0 <0.9.0` (tested on 0.8.3) · Java 25.
-- **ImperiumCore 1.3.3+** (1.4+ for the settings panel).
-- Your own Discord bot with the **Message Content Intent** enabled in the developer portal (without it, Discord → game chat and the console are off; everything else works).
+- Hytale `>=0.8.0 <0.9.0` (tested on server 0.8.3) · Java 25.
+- **ImperiumCore** `>=1.3.3` (1.4+ for the settings panel).
+- Your own Discord bot, with the **Message Content Intent** enabled in the developer portal. Without it, Discord → game chat and console
+  commands are off; everything else (notices, counter, roles, DM linking) works.
 
-**Integrates with (optional — works without them)**
-- **ImperiumEssentials 1.4.2+** — appears in the **Realm Menu** (Mail and messages › Discord; admin under Staff) and screens get **Back to menu**; `money add … op=` pays the link gift never twice (without it, a gift with `money` is postponed).
-- **ImperiumRankup** — player rank → Discord role and rank-up notice.
-- **EssentialsPlus** — muted/banned blocked, invisible players hidden, formatted chat.
+**Integrates with (optional — works without)**
+- **ImperiumEssentials** (1.4.2+) — shows up in the **Realm Menu** (Mail and messages › Discord; admin under Staff) and screens get
+  **Back to menu**; `money … op=` pays the link gift without ever paying twice.
+- **ImperiumRankup** — player rank → Discord role and rank announcement.
+- **EssentialsPlus** — muted/banned players blocked in Discord chat, invisible players hidden, formatted chat.
 - **Votifier** (vote notices), **Endgame & QoL** (bosses and achievements), **MajorDungeons** (dungeons).
-- **LuckPerms** — permission groups → roles.
+- **LuckPerms** — permission groups → roles and node autocomplete.
 
 **Recommended**
-- ImperiumVotos · ImperiumRankup · ImperiumClas (announces wars in the achievements channel).
+- **ImperiumVotos** · **ImperiumRankup** · **ImperiumClas** (announces wars in the achievements channel).
 
 ## Installation
+1. Create an application and a bot in the Discord developer portal, enable the **Message Content Intent** (Bot › Privileged Gateway
+   Intents) and invite the bot to your Discord server.
+2. Stop the game server.
+3. Put `ImperiumCore` and `ImperiumDiscord-1.2.2.jar` in `mods/`.
+4. Start the server; `config.json` is created in `mods/ImperiumHub_ImperiumDiscord/`.
+5. Save the bot token in `mods/ImperiumHub_ImperiumDiscord/token.txt` (restricted access) and fill in `servidor`, `convite`, the channel
+   IDs and the role IDs, from the Settings screen (Core 1.4+) or in `config.json`.
+6. Give `imperiumdiscord.vincular`, `.confirmar`, `.desvincular` and `.convite` to everyone and `imperiumdiscord.admin` to staff.
+7. Run `/discordadm recarregar`, then `/discordadm status` (should say connected) and `/discordadm testar tudo`.
 
-1. Create an application and a bot in the Discord developer portal, enable the Message Content Intent and invite the bot to your server.
-2. Stop the game server and put `ImperiumCore` (1.3.3+) and `ImperiumDiscord-1.2.1.jar` in `mods/`.
-3. Start once to create `mods/ImperiumHub_ImperiumDiscord/config.json`.
-4. Save the bot token in `token.txt` in the plugin folder (restricted permissions) and fill in the server, channel and role IDs in `config.json`.
-5. Replace `online.statusRobo` and the texts that carry a server name (see Configuration).
-6. Give `imperiumdiscord.vincular`, `.confirmar`, `.desvincular` and `.convite` to everyone and `imperiumdiscord.admin` to administrators.
-7. Run `/discordadm recarregar`, then `/discordadm status` and `/discordadm testar tudo`.
+Undo: remove the jar. Links stay in `dados/`. If other plugins call `discordadm anunciar` from the console, those commands start failing
+with no effect in game.
 
 ## How to translate
-
-- Texts live in `Server/Languages/pt-BR/imperiumdiscord.lang` (default) and `en-US/imperiumdiscord.lang` (full English), as `key = text` with `{{name}}` markers — keep the markers.
-- On first start the plugin copies them to `mods/ImperiumHub_ImperiumDiscord/idiomas/`; edit the copy and run `/discordadm recarregar`. Missing keys fall back to the default.
-- Screens and replies follow the viewer's game language (pt → pt-BR, en → en-US); Discord messages use the server `idioma`.
-- New languages (e.g. `es-ES.lang`) without recompiling, through ImperiumCore: `/imperiumcore idioma exportar ImperiumDiscord`.
+Texts live in `.lang` files (`key = text`, `&` color codes and `{{name}}` placeholders — keep the placeholders): `pt-BR` is the default
+and `en-US` ships complete. On first start the plugin copies both to `mods/ImperiumHub_ImperiumDiscord/idiomas/`; edit the copy and use
+`/discordadm recarregar`. A missing key falls back to the original file. Screens and replies follow the game language of whoever sees
+them (pt → pt-BR, en → en-US); Discord messages use the server `idioma`. Other languages without recompiling (ImperiumCore 1.3.1+):
+`/imperiumcore idioma exportar ImperiumDiscord` → copy `idiomas/_modelo.lang` to `idiomas/<code>.lang` → translate after the `=` →
+`/imperiumcore idioma conferir ImperiumDiscord <code>` → restart.
 
 ## Audit and logs
+The bridge writes to the **ImperiumCore central audit** (append-only journal with a hash chain; browse with `/auditoria`, Realm Menu ›
+Staff):
+- `vinculo.codigo.gerar` (the code is **never** stored), `vinculo.codigo.usar` (rejected attempts, with the Discord ID that tried),
+  `vinculo.codigo.pausa`, `vinculo.codigo.aceito`, `vinculo.codigo.expirou`, `vinculo.confirmacao.expirou`, `vinculo.confirmar`.
+- `vinculo.vincular` / `vinculo.desvincular` (player ↔ Discord ID, how and who did it).
+- `cargo.dar` / `cargo.tirar` / `discord.apelido` (with the reason and Discord's response).
+- `discord.mensagem` — only the **type**, channel and result, **never the text**. Chat and the console mirror are not recorded.
+- `presente.vinculo` / `presente.vinculo.retomada`.
+- Staff: `admin.*` (panel, reload, test, announce, link, unlink, who, sync, commands from the console channel), from the screen, chat or
+  Discord.
 
-The bridge writes to the **ImperiumCore central audit** (append-only journal with a hash chain; browse with `/auditoria`, Realm Menu › Staff):
-- **Link codes:** generated (the code is **never** stored), refused attempts (unknown, expired, limit, global pause, with the Discord ID that tried), accepted, expired.
-- **Link/unlink:** player ↔ Discord ID, how (code + confirmation, admin, screen) and who did it.
-- **Roles:** given/removed with the reason (linked, rank, group, unlink) and Discord's response; nickname.
-- **System messages to Discord:** only the **type**, channel and result — **never the text**. Chat and the console mirror are not events (privacy and volume).
-- **Admin:** panel opened, reload, test, announce, who, sync, console-channel commands (who, command name only).
-- **Link gift:** ImperiumCore single-use operation (per game account and per Discord account); delivered, postponed, partial or uncertain — uncertain stays **pending for staff** in `/auditoria` › Operations, never retried by itself.
+**Nothing delivered twice:** the link gift is a single-use Core operation, reserved per game account **and** per Discord account before
+anything is delivered. After a crash, whatever the file cannot prove stays **pending for staff** in `/auditoria` › Operações — never
+repeated or undone on its own.
 
-**Safe mode:** with the audit journal down, the gift is postponed; linking, roles and notices keep working.
-**Unreadable data:** a `vinculos.json` that cannot be read → **BLOCKED** mode (link/unlink/gifts refused, file never overwritten) until you fix it and reload.
-**Technical log:** `mods/ImperiumHub_ImperiumCore/logs/ImperiumDiscord/YYYY-MM-DD.jsonl`.
-**Values on Discord:** nicks validated and free values stripped of `&`, `§`, mentions and line breaks; messages sent with empty `allowed_mentions` (nobody is pinged).
+**Safe mode:** if the audit journal stops writing, the gift is postponed (retried later); linking, roles and notices keep working.
+
+**Unreadable data:** if `vinculos.json` can't be read at startup, linking, unlinking and gifts are refused and the file is never
+overwritten, until you fix it and run `/discordadm recarregar`.
+
+**Technical log:** warnings and errors in `mods/ImperiumHub_ImperiumCore/logs/ImperiumDiscord/YYYY-MM-DD.jsonl`.
 
 ## FAQ
-
-**Does it error without a token?** No. It writes one log line and opens no connection.
-
-**Can someone link my account by guessing codes?** The code has 8 characters, is single-use, lasts a few minutes, has per-person and global limits, and even with the right code the link only happens after **you** confirm in game.
-
-**Can a muted player talk through Discord?** No. Muted or banned players are blocked; if the check fails, the message is dropped.
-
-**Does the console channel show passwords or IPs?** Lines with passwords, tokens or secrets are hidden, and IP addresses become `[ip]`.
-
-**The online counter does not update right away.** Discord only allows renaming a channel twice every 10 minutes; the plugin respects that.
-
-**Can the link gift be earned twice?** No: it is unique per game account and per Discord account.
+- **Does it error without a token?** No. It writes one log line and opens no connection.
+- **Can someone link my account by guessing codes?** The code has at least 8 characters, is single use, lasts a few minutes, there are
+  per-person and global limits, and even with the right code the link only happens after **you** confirm in game.
+- **Can a muted player talk through Discord?** No. Muted or banned players are blocked; if the check fails, the message is dropped.
+- **Does the console channel show passwords or IPs?** Lines with passwords, tokens or secrets are hidden, and IP addresses become `[ip]`.
+- **Discord chat doesn't reach the game.** Enable the Message Content Intent in the bot portal and check that the person has linked.
+- **The online counter doesn't update right away.** Discord only allows renaming a channel twice every 10 minutes; the plugin respects that.
+- **Can someone get the link gift twice?** No: it's unique per game account and per Discord account.
 
 ## Version history
-
-- **1.2.2** (23/12/2026) — neutral texts and defaults (no name, website or store of the original server — yours goes in the config and in `idiomas/`).
-- **1.2.1** (2026-12-23) — config editable in the ImperiumCore 1.4+ admin panel (Realm Menu › Staff › Settings), with range checks, `.bak` and reload.
-- **1.2.0** (2026-12-23) — central audit; link gift as a single-use operation (per game and Discord account); safe mode and BLOCKED mode; technical log; neutralized values on Discord; per-player language; full en-US.
-- **1.1.0** (2026-12-23) — screens (My account and Admin), Realm Menu, nick suggestions, pt-BR and en-US.
-- **1.0.2–1.0.6** (2026-12-20/22) — independent security review, muted/banned blocking and optional database mirror (1.0.6).
-- **1.0.1** (2026-12-20) — secure linking (8-character code, global limit, in-game confirmation).
+- **1.2.2** (23/12/2026) — neutral default texts and values, without the original server's name (yours goes in the config and `idiomas/`).
+- **1.2.1** — options editable in the ImperiumCore 1.4+ settings panel.
+- **1.2.0** — ImperiumCore central audit; link gift as a single-use operation (per game and Discord account); safe mode; technical log;
+  neutralized values on Discord; per-player language; complete en-US.
+- **1.1.0** — My account and Admin screens, Realm Menu entry, name suggestions, pt-BR and en-US texts.
+- **1.0.2–1.0.6** — independent security review (global pause no longer blocks everyone's linking, IPs hidden in the console) and
+  optional database mirror (MariaDB/MySQL).
+- **1.0.1** — secure linking (8-character code, global limit, in-game confirmation) and muted/banned blocking.
 - **1.0.0** — first version.
 
 ## License
-
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

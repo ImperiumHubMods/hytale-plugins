@@ -1,8 +1,10 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumVotos — vote rewards, offline votes, vote party, streaks and monthly ranking
 
-> Version 1.3.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.3.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Rewards players who vote for the server on server lists. The voting protocol (Votifier V1/V2, HTTP, validation and duplicates) is
@@ -37,7 +39,7 @@ characters never reach commands, and every vote is paid only once.
 - **Vote** — lists, whether you voted today on each, your votes (month, total, streak) and the party bar; each list's button sends the
   clickable link to chat.
 - **Monthly ranking** — `/topvotos` opens straight on it.
-- **Admin** — with `imperiumvotos.admin` (`/votosadmin` without a subcommand): status, reload, force party and test vote (lab).
+- **Admin** — with `imperiumvotos.admin` (`/votosadmin` without a subcommand): status, reload, force party and test vote (only with `permitirTestes`).
 
 Path in the **Realm Menu** (with ImperiumEssentials): **Kits and rewards › Vote for the server** (with a "vote today" badge until you
 vote) and **Kits and rewards › Vote ranking**; administration under **Staff › Votes (admin)**.
@@ -60,7 +62,7 @@ grants more than the commands.
 | /votosadmin | `/votosadmin` | Opens the Admin tab | `imperiumvotos.admin` | Screen |
 | status | `/votosadmin status` | Plugin and receiver summary | `imperiumvotos.admin` | Chat |
 | recarregar | `/votosadmin recarregar` | Reloads config, languages and data | `imperiumvotos.admin` | Chat |
-| testar | `/votosadmin testar <nick> [--site=<list>] [--momento=<ms>]` | Simulates a real vote (counts and rewards; default `Teste`); the same nick + list + moment never pays twice. Only with `permitirTestes` (lab) | `imperiumvotos.admin` | Chat |
+| testar | `/votosadmin testar <nick> [--site=<list>] [--momento=<ms>]` | Simulates a real vote (counts and rewards; default `Teste`); the same nick + list + moment never pays twice. Only with `permitirTestes` (test server) | `imperiumvotos.admin` | Chat |
 | festa | `/votosadmin festa` | Forces a party now (doesn't touch the counter) | `imperiumvotos.admin` | Chat |
 
 JHS-Votifier's `/testvote` also goes through this plugin.
@@ -101,15 +103,15 @@ Reload: `/votosadmin recarregar`.
 | `topTamanho` | `10` | Ranking size (1–50) |
 | `segundosPorComando` | `10` | Maximum wait for each console command |
 | `segundosSalvar` | `30` | Disk save interval (minimum 5) |
-| `permitirTestes` | `false` | Enables the test vote (lab only; keep `false`) |
+| `permitirTestes` | `false` | Enables the test vote (test server only; keep `false`) |
 
 Variables: `{nick}`, `{uuid}`, `{site}`, `{sequencia}`, and for the party `{votos}` and `{festa}`. Commands without the leading slash.
 Money prizes (`money add {nick} 100`) with ImperiumEssentials 1.4.2+ automatically get a unique reference and never credit twice.
 Data: `dados/votos.json` (atomic swap + `.bak`; an unreadable file is never overwritten). Texts: `idiomas/pt-BR.lang` and
 `idiomas/en-US.lang`.
 
-**Server name in the texts:** in this version the `/votar` and screen header carries an example server name. Replace it with your
-server's name in the `votar.cabecalho` and `tela.cab-votar` keys of the files in `idiomas/` and run `/votosadmin recarregar`.
+**`/votar` header:** it ships neutral ("Vote for the server"). To show your server's name, edit the `votar.cabecalho` and
+`tela.cab-votar` keys of the files in `idiomas/` and run `/votosadmin recarregar`.
 
 ## Settings panel (ImperiumCore 1.4+)
 With **ImperiumCore 1.4+**, every `config.json` option above can be edited in game from **Realm Menu › Staff › Settings**
@@ -133,7 +135,7 @@ The plugin works in two modes:
   down, pending changes are re-sent automatically when it comes back.
 
 To enable: create `mods/ImperiumHub_ImperiumCore/espelho.json` with `"ligado": true`, `"segundos"` and a `"banco"` block (`host`,
-`porta`, `base`, `usuario`, `senha`) and create the table in your database:
+`porta`, `base`, `usuario`, `senha`). The plugin does not create the table: create it once in your database with:
 
 ```sql
 CREATE TABLE IF NOT EXISTS votos_espelho (
@@ -163,18 +165,20 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 
 ## Installation
 1. Stop the server.
-2. Put `ImperiumCore`, `JHS-Votifier` and `ImperiumVotos-1.3.2.jar` in `mods/`.
+2. Put `ImperiumCore`, `JHS-Votifier` and `ImperiumVotos-1.3.3.jar` in `mods/`.
 3. In JHS-Votifier, turn off its rewards, announcements, party, streak and offline votes.
-4. Start the server; fill in `sites[].link`, `recompensas.comandos` and the party and milestone commands; replace the server name in
-   `votar.cabecalho` and `tela.cab-votar` (`idiomas/` folder).
+4. Start the server; fill in `sites[].link`, `recompensas.comandos` and the party and milestone commands; optionally put your server's
+   name in `votar.cabecalho` and `tela.cab-votar` (`idiomas/` folder).
 5. `/votosadmin recarregar`. On the first real vote from each list, check the service name in the log and adjust `sites[].servico` if
    needed.
 
 ## How to translate
-Texts live in `.lang` files (key = text, `&` colour codes, `{{name}}` placeholders — keep the placeholders): `pt-BR` is the default and
-`en-US` is complete. Edit the copy the plugin creates in `mods/ImperiumHub_ImperiumVotos/idiomas/` and run `/votosadmin recarregar`.
-Each player sees screens and replies in their own game language (pt → pt-BR, en → en-US; anything else → the server default). For a new
-language (e.g. `es-ES.lang`), copy `en-US.lang`, translate it and put it in the same folder.
+Texts live in `.lang` files (`key = text`, `&` colour codes and `{{name}}` placeholders — keep the placeholders): `pt-BR` is the default
+and `en-US` is complete. On first start the plugin copies both to `mods/ImperiumHub_ImperiumVotos/idiomas/`; edit the copy and run
+`/votosadmin recarregar`. Missing keys fall back to the original file. Each player sees screens and replies in their own game language
+(pt → pt-BR, en → en-US; anything else → the server default). Other languages without recompiling (ImperiumCore 1.3.1+):
+`/imperiumcore idioma exportar ImperiumVotos` → copy `idiomas/_modelo.lang` to `idiomas/<code>.lang` → translate after the `=` →
+`/imperiumcore idioma conferir ImperiumVotos <code>` → restart.
 
 ## Audit and logs
 The plugin writes to the **ImperiumCore central audit log** (append-only journal with a hash chain; browse it with `/auditoria`, Realm
@@ -197,18 +201,18 @@ streak and party too. A stored reward only leaves the list when its proof is sav
 - **I voted and nothing happened.** Check that JHS-Votifier received the vote and that the list name matches `sites[].servico`.
 - **A new list sent a vote.** With `aceitarListaDesconhecida: true`, it counts as `OutraLista`; register it later using the name in the log.
 - **When does the party happen?** Every `festa.votosNecessarios` server votes; chat warns when it's close.
-- **`/votosadmin testar` says "lab only".** The test gives a real reward; turn on `permitirTestes` only on a test server.
+- **`/votosadmin testar` is refused.** The test gives a real reward, so it ships turned off; turn on `permitirTestes` only on a test
+  server.
 
 ## Version history
 - **1.3.3** (23/12/2026) — neutral texts and defaults (no name, website or store of the original server — yours goes in the config and in `idiomas/`).
 - **1.3.2** — options editable in the ImperiumCore 1.4+ settings panel.
-- **1.3.1** — security review: a stored reward only leaves the list once its proof is saved; economy checked; test only in the lab
-  (`permitirTestes`).
+- **1.3.1** — security review: a stored reward only leaves the list once its proof is saved; economy checked; test only with
+  `permitirTestes`.
 - **1.3.0** — ImperiumCore central audit, single-use operations for vote/streak/party, safe mode, per-player language and technical log.
 - **1.2.0** — screens (Vote, Monthly ranking, Admin) and Realm Menu entry.
 - **1.1.x** — optional database mirror (MariaDB/MySQL) and fixes.
 - **1.0.0** — first version: rewards, offline votes, party, streak and ranking.
 
 ## License
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin,
-modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

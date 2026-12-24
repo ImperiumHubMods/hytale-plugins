@@ -1,8 +1,10 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumFiltro — clean console, without hiding real problems
 
-> Version 1.0.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.0.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 
@@ -22,6 +24,7 @@ The `/filtro status` command shows how many lines each rule hid, and `/filtro te
 - Turn on/off at runtime (until the next restart) and reset counters.
 - If the filter fails for any reason, the line is written normally — no warning is lost because of a plugin bug.
 - 9 default rules for warnings common on modded servers (native buffer, duplicate SLF4J, plugin target version, unused asset keys, hoe/fertilizer interaction, update check, TagSet, caves).
+- Replies in the language of whoever asks (pt-BR or en-US); on the console, in the server default language.
 
 ## Screens
 
@@ -95,16 +98,14 @@ It uses no database: only `config.json`. The behavior is the same on any server.
 ## Installation
 
 1. Stop the server.
-2. Copy `ImperiumCore` and `ImperiumFiltro-1.0.1.jar` into the `mods/` folder.
+2. Copy `ImperiumCore` and `ImperiumFiltro-1.0.3.jar` into the `mods/` folder.
 3. Start the server; `config.json` is created with the default rules.
 4. After a while, use `/filtro status` to see what was hidden.
 5. To add a new warning: test it with `/filtro testar <line>`, add the rule to `config.json` and use `/filtro recarregar`.
 
 ## How to translate
 
-Texts live in `mods/ImperiumHub_ImperiumFiltro/idiomas/` (`pt-BR.lang`, `en-US.lang`). For another language, create `idiomas/<code>.lang` (e.g. `es-ES.lang`) with the same keys — no recompiling; missing keys fall back to the default. With ImperiumCore, `/imperiumcore idioma exportar` generates the template file and `/imperiumcore idioma conferir` lists missing or extra keys. Then run `/filtro recarregar`.
-
-Note: in this version the `en-US` file still holds the Portuguese texts; the English translation can be done the same way, by editing `idiomas/en-US.lang`.
+Texts live in `mods/ImperiumHub_ImperiumFiltro/idiomas/` (`pt-BR.lang` default, `en-US.lang` complete). `/filtro` replies follow the game language of whoever asks (pt → pt-BR, en → en-US); on the console, the server default. For another language, create `idiomas/<code>.lang` (e.g. `es-ES.lang`) with the same keys — no recompiling; missing keys fall back to the default. With ImperiumCore, `/imperiumcore idioma exportar` generates the template file and `/imperiumcore idioma conferir` lists missing or extra keys. Then run `/filtro recarregar`.
 
 ## Audit and logs
 
@@ -124,10 +125,10 @@ The filter performs no gameplay actions. Everything it does goes to the server l
 
 ## Version history
 
-- **1.0.3** (23/12/2026) — factory rule notes without internal references.
+- **1.0.3** (12/23/2026) — factory rule notes revised.
+- **1.0.2** — `/filtro` replies in the language of whoever asks; complete English texts.
 - **1.0.1** — options editable through the ImperiumCore 1.4+ settings panel.
 - **1.0.0** — first version: console and log file filter, 9 default rules, `/filtro status|testar|ligar|desligar|zerar|recarregar`.
 
 ## License
-
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

@@ -2,7 +2,7 @@
 
 # ImperiumPortal — viagem aleatória segura por nível e capital protegida
 
-> Versão 1.2.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 
@@ -87,7 +87,7 @@ Arquivo: `mods/ImperiumHub_ImperiumPortal/config.json`. Recarregar: `/portaladm 
 | Chave | Padrão | O que faz |
 |---|---|---|
 | `idioma` | `pt-BR` | Idioma padrão |
-| `permitirTestes` | `false` | Libera `provas` e `templo` (só laboratório) |
+| `permitirTestes` | `false` | Libera `provas` e `templo` (só para testar; deixe `false`) |
 | `prefixo` | `&#7FD4FF[Portal do Reino] &r` | Prefixo do chat |
 | `mundoDestino` | `default` | Mundo aberto para onde o RTP leva |
 | `mundoCapital` | `reino` | Mundo da capital — **troque pelo nome do mundo da sua capital** |
@@ -155,8 +155,17 @@ Sem o Core 1.4, edita-se o `config.json` e usa-se `/portaladm recarregar`.
 
 - **Sem banco (padrão de fábrica):** tudo funciona só com arquivos (`esperas.json`). Nada é conectado.
 - **Com banco MariaDB/MySQL:** o ImperiumCore mantém uma **cópia** (espelho) do fim da espera do `/rtp` de cada jogador na tabela `portal_espelho`, para um site ou painel. O arquivo continua sendo a verdade; banco fora não atrapalha o jogo.
-- Como ligar: crie `mods/ImperiumHub_ImperiumCore/espelho.json` com `ligado`, `segundos` e `banco` (`host`, `porta`, `base`, `usuario`, `senha`), e a tabela com o `sql/espelho.sql` do código-fonte (ajuste base e usuário). Sem esse arquivo, o Core usa o banco do ImperiumPonte se ele estiver instalado; sem nenhum dos dois, fica só no disco.
-- Para desligar mesmo com o ImperiumPonte instalado: `"ligado": false` no `espelho.json` do Core.
+- Como ligar: crie `mods/ImperiumHub_ImperiumCore/espelho.json` com `"ligado": true`, `"segundos"` e o bloco `"banco"` (`host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco. O plugin não cria a tabela: crie-a no seu banco com este esquema:
+
+```sql
+CREATE TABLE IF NOT EXISTS portal_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+- Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log da partida diz se o espelho ligou.
 
 ## Compatibilidade e recomendações
 
@@ -179,7 +188,7 @@ Sem o Core 1.4, edita-se o `config.json` e usa-se `/portaladm recarregar`.
 ## Instalação
 
 1. Pare o servidor.
-2. Coloque o `ImperiumCore` e o `ImperiumPortal-1.2.1.jar` em `mods/`; instale o SimpleClaims (e o RPGLeveling, se quiser zonas por nível).
+2. Coloque o `ImperiumCore` e o `ImperiumPortal-1.2.3.jar` em `mods/`; instale o SimpleClaims (e o RPGLeveling, se quiser zonas por nível).
 3. Desligue o `/rtp` do EssentialsPlus, se ele estiver instalado.
 4. Suba o servidor e siga **Como adaptar ao seu mapa** (centro, áreas proibidas, capital e portal).
 5. `/portaladm recarregar` e `/portaladm testar 1 5`.
@@ -188,14 +197,14 @@ Sem o Core 1.4, edita-se o `config.json` e usa-se `/portaladm recarregar`.
 
 - Os textos ficam em `Server/Languages/pt-BR/imperiumportal.lang` (padrão) e `en-US/imperiumportal.lang` (inglês completo), no formato `chave = texto` com marcadores `{{nome}}` — mantenha os marcadores.
 - Na primeira partida o plugin copia os arquivos para `mods/ImperiumHub_ImperiumPortal/idiomas/`; edite a cópia e use `/portaladm recarregar`. Chave que faltar vem do original.
-- Telas e mensagens seguem o idioma do jogo de quem vê (pt → pt-BR, en → en-US). A mensagem da capital protegida (`capital.mensagemNegado`) é texto da config: traduza lá.
+- Telas e mensagens seguem o idioma do jogo de quem vê (pt → pt-BR, en → en-US). A mensagem da capital protegida também sai no idioma de quem lê enquanto `capital.mensagemNegado` tiver o texto de fábrica; se você trocar o texto na config, vale o seu texto para todos. As respostas de `/portaladm testar`, `simular` e `zonas` também seguem o idioma de quem pede.
 - Novos idiomas (es-ES, fr-FR…) sem recompilar, pelo ImperiumCore: `/imperiumcore idioma exportar ImperiumPortal` → copie para `idiomas/<codigo>.lang`, traduza e confira com `/imperiumcore idioma conferir ImperiumPortal <codigo>`.
 
 ## Auditoria e logs
 
 Com o ImperiumCore 1.3.3+, todo efeito do plugin vai para a **auditoria central** (só acréscimo, com corrente de hashes; consulta em `/auditoria`, Menu do Reino › Equipe):
 - **Teleportes:** `/rtp` e portal da capital, com **origem** e **destino** (mundo x,y,z), zona, nível, espera e proteção; toda recusa com o motivo (espera, combate, zona acima do nível, mundo bloqueado, sem lugar seguro, cancelado…).
-- **Equipe:** recarregar, abrir painel, mudar a caixa do portal (antiga → nova), mudar o lugar de um NPC da capital, testes de laboratório.
+- **Equipe:** recarregar, abrir painel, mudar a caixa do portal (antiga → nova), mudar o lugar de um NPC da capital, testes (`provas`, `templo`).
 - **Sistema:** NPC tirado do templo, NPCs da capital criados/recolocados, vigia recarregando a capital, bloco negado na capital (no máximo 1 registro por jogador a cada 2 s).
 - **Sem dinheiro e sem itens:** o plugin não cobra nem entrega nada; o modo seguro do Core não bloqueia viagens (o status avisa).
 - **Log técnico:** `mods/ImperiumHub_ImperiumCore/logs/ImperiumPortal/AAAA-MM-DD.jsonl`; `viagens.log` e `testes-rtp.log` continuam para leitura humana.
@@ -217,6 +226,8 @@ Com o ImperiumCore 1.3.3+, todo efeito do plugin vai para a **auditoria central*
 
 ## Histórico de versões
 
+- **1.2.3** (23/12/2026) — versão de publicação (sem mudança de funcionamento).
+- **1.2.2** (23/12/2026) — aviso da capital protegida e respostas de `/portaladm testar`, `simular` e `zonas` no idioma de quem lê (pt-BR/en-US).
 - **1.2.1** (23/12/2026) — config editável no painel do ADM do ImperiumCore 1.4+ (Menu do Reino › Equipe › Configurações), com conferência de faixas, `.bak` e recarga.
 - **1.2.0** (23/12/2026) — auditoria central (teleportes com origem e destino, recusas, ações da equipe e do sistema), log técnico, idioma por jogador, gravação atômica das esperas.
 - **1.1.0** (22–23/12/2026) — telas para jogador e equipe, Menu do Reino, sugestões de argumentos, pt-BR e en-US.
@@ -225,5 +236,4 @@ Com o ImperiumCore 1.3.3+, todo efeito do plugin vai para a **auditoria central*
 - **1.0.0** — primeira versão.
 
 ## Licença
-
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

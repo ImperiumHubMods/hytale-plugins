@@ -1,3 +1,5 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumMissoes — recompensa diária, missões e Passe de temporada
@@ -27,7 +29,7 @@ O **Passe de temporada** (`/passe`) soma pontos da recompensa diária e das miss
 
 ## Telas
 
-- **Tela do jogador** com 4 abas — Recompensa diária, Missões, Passe do Reino e Títulos. Abre por `/recompensas`, `/missoes`, `/passe` ou `/titulos` (cada um na sua aba) ou pelo **Menu do Reino**: Recompensa diária em **Kits e recompensas**, Missões e Passe do Reino em **Aventura e eventos**, Títulos em **Meu perfil**. Os botões fazem o mesmo que os subcomandos.
+- **Tela do jogador** com 4 abas — Recompensa diária, Missões, Passe do Reino e Títulos. Abre por `/recompensas`, `/missoes`, `/passe` ou `/titulos` (cada um na sua aba) ou pelo **Menu do Reino**: Recompensa diária em **Kits e recompensas**, Missões e Passe do Reino em **Aventura e eventos**, Títulos em **Meu perfil**. No molde padrão das telas Imperium (caminho, abas, Voltar, Início, Voltar ao menu, Fechar): Passe e Títulos em páginas e trocar uma missão diária pede confirmação. Os botões fazem o mesmo que os subcomandos.
 - **Painel de admin** — `/missoesadm` ou **Menu do Reino › Equipe › Missões (admin)**, no molde padrão das telas Imperium (caminho, abas, Voltar, Início, Voltar ao menu, Fechar): estado, recarregar, ver um jogador (escolhido numa lista dos online), somar pontos do Passe, dar/tirar título, resetar (diárias, semanais, passe, sequência, tudo) e resgatar no lugar do jogador — tudo com confirmação. `simular` segue no chat.
 
 A tela usa o idioma do jogo de quem vê (pt-BR ou en-US). Permissões são as mesmas dos comandos — a tela nunca libera mais.
@@ -36,33 +38,33 @@ A tela usa o idioma do jogo de quem vê (pt-BR ou en-US). Permissões são as me
 
 ### Jogadores (livres)
 
-| Comando | Sintaxe | O que faz | Permissão |
-|---|---|---|---|
-| `/recompensas` | `/recompensas` | Abre a tela na aba da recompensa diária | livre |
-| `/recompensas resgatar` | `/recompensas resgatar` | Resgata o prêmio do dia | livre |
-| `/missoes` | `/missoes` | Abre a tela na aba das missões | livre |
-| `/missoes lista` | `/missoes lista` | Lista as missões diárias e semanais com progresso | livre |
-| `/missoes trocar` | `/missoes trocar <numero>` | Troca a missão diária nº 1, 2 ou 3 (limite por dia) | livre |
-| `/passe` | `/passe` | Abre a tela na aba do Passe | livre |
-| `/passe resgatar` | `/passe resgatar` | Resgata os níveis do Passe já alcançados (grátis e, se tiver, VIP) | livre |
-| `/titulos` | `/titulos` | Abre a tela na aba dos títulos | livre |
-| `/titulos usar` | `/titulos usar <titulo>` | Passa a usar um título já desbloqueado | livre |
-| `/titulos tirar` | `/titulos tirar` | Tira o título em uso | livre |
+| Comando | Sintaxe | O que faz | Permissão | Tela ou chat |
+|---|---|---|---|---|
+| `/recompensas` | `/recompensas` | Abre a tela na aba da recompensa diária | livre | Tela |
+| `/recompensas resgatar` | `/recompensas resgatar` | Resgata o prêmio do dia | livre | Chat |
+| `/missoes` | `/missoes` | Abre a tela na aba das missões | livre | Tela |
+| `/missoes lista` | `/missoes lista` | Lista as missões diárias e semanais com progresso | livre | Chat |
+| `/missoes trocar` | `/missoes trocar <numero>` | Troca a missão diária nº 1, 2 ou 3 (limite por dia) | livre | Chat |
+| `/passe` | `/passe` | Abre a tela na aba do Passe | livre | Tela |
+| `/passe resgatar` | `/passe resgatar` | Resgata os níveis do Passe já alcançados (grátis e, se tiver, VIP) | livre | Chat |
+| `/titulos` | `/titulos` | Abre a tela na aba dos títulos | livre | Tela |
+| `/titulos usar` | `/titulos usar <titulo>` | Passa a usar um título já desbloqueado | livre | Chat |
+| `/titulos tirar` | `/titulos tirar` | Tira o título em uso | livre | Chat |
 
 ### Administração (o console pode tudo)
 
-| Comando | Sintaxe | O que faz | Permissão |
-|---|---|---|---|
-| `/missoesadm` | `/missoesadm` | Abre o painel de admin | `imperiummissoes.admin` |
-| `/missoesadm status` | `/missoesadm status` | Resumo: gatilhos ativos, catálogo, Passe, banco | `imperiummissoes.admin` |
-| `/missoesadm recarregar` | `/missoesadm recarregar` | Relê config, idiomas e catálogo; reabre o banco | `imperiummissoes.admin` |
-| `/missoesadm ver` | `/missoesadm ver <nick>` | Mostra tudo do jogador (sequência, Passe, missões, títulos, tetos) | `imperiummissoes.admin` |
-| `/missoesadm pontos` | `/missoesadm pontos <nick> <pontos>` | Soma (ou tira, com negativo) pontos do Passe | `imperiummissoes.admin` |
-| `/missoesadm dartitulo` | `/missoesadm dartitulo <nick> <titulo>` | Desbloqueia um título | `imperiummissoes.admin` |
-| `/missoesadm tirartitulo` | `/missoesadm tirartitulo <nick> <titulo>` | Remove um título | `imperiummissoes.admin` |
-| `/missoesadm resetar` | `/missoesadm resetar <diarias\|semanais\|passe\|sequencia\|tudo> <nick>` | Zera a parte escolhida (prêmio já pago nunca é reaberto) | `imperiummissoes.admin` |
-| `/missoesadm resgatar` | `/missoesadm resgatar <diaria\|passe> <nick> [--vip=sim]` | Entrega como se o jogador tivesse resgatado (suporte) | `imperiummissoes.admin` |
-| `/missoesadm simular` | `/missoesadm simular <tipo> <nick> <valor> [--qtd=N]` | Simula um gatilho (matar, chefe, masmorra, quebrar, colher, pescar, craftar, votar, online, mundo, conquista) | `imperiummissoes.admin` |
+| Comando | Sintaxe | O que faz | Permissão | Tela ou chat |
+|---|---|---|---|---|
+| `/missoesadm` | `/missoesadm` | Abre o painel de admin | `imperiummissoes.admin` | Tela |
+| `/missoesadm status` | `/missoesadm status` | Resumo: gatilhos ativos, catálogo, Passe, banco | `imperiummissoes.admin` | Chat |
+| `/missoesadm recarregar` | `/missoesadm recarregar` | Relê config, idiomas e catálogo; reabre o banco | `imperiummissoes.admin` | Chat |
+| `/missoesadm ver` | `/missoesadm ver <nick>` | Mostra tudo do jogador (sequência, Passe, missões, títulos, tetos) | `imperiummissoes.admin` | Chat |
+| `/missoesadm pontos` | `/missoesadm pontos <nick> <pontos>` | Soma (ou tira, com negativo) pontos do Passe | `imperiummissoes.admin` | Chat |
+| `/missoesadm dartitulo` | `/missoesadm dartitulo <nick> <titulo>` | Desbloqueia um título | `imperiummissoes.admin` | Chat |
+| `/missoesadm tirartitulo` | `/missoesadm tirartitulo <nick> <titulo>` | Remove um título | `imperiummissoes.admin` | Chat |
+| `/missoesadm resetar` | `/missoesadm resetar <diarias\|semanais\|passe\|sequencia\|tudo> <nick>` | Zera a parte escolhida (prêmio já pago nunca é reaberto) | `imperiummissoes.admin` | Chat |
+| `/missoesadm resgatar` | `/missoesadm resgatar <diaria\|passe> <nick> [--vip=sim]` | Entrega como se o jogador tivesse resgatado (suporte) | `imperiummissoes.admin` | Chat |
+| `/missoesadm simular` | `/missoesadm simular <tipo> <nick> <valor> [--qtd=N]` | Simula um gatilho (matar, chefe, masmorra, quebrar, colher, pescar, craftar, votar, online, mundo, conquista) | `imperiummissoes.admin` | Chat |
 
 ## Permissões
 
@@ -82,8 +84,7 @@ Pasta: `mods/ImperiumHub_ImperiumMissoes/` — `config.json` (abaixo) e `catalog
 | `idioma` | `pt-BR` | Idioma padrão dos textos |
 | `prefixo` | `&8[&6Reino&8] &r` | Prefixo das mensagens no chat |
 | `fusoHorario` | `America/Sao_Paulo` | Fuso da virada do dia/semana (ajuste para o seu) |
-| `banco` | vazio | Conexão MariaDB/MySQL própria (`host`, `porta`, `base`, `usuario`, `senha`, `parametros`, `tamanhoPool`, `segundosConectar`, `segundosConsulta`) |
-| `usarBancoDaPonte` | `true` | Com `banco` vazio, usa a conexão do ImperiumPonte se ele estiver instalado |
+| `banco.*` | vazio | Ver "Banco de dados (opcional)" |
 | `servidor` | `principal` | Nome do servidor gravado no banco (para quem tem vários servidores) |
 | `tetos.dinheiroDia` / `dinheiroSemana` / `chavesDia` | `6000` / `60000` / `6` | Tetos anti-abuso |
 | `missoes.diarias` / `semanais` | `3` / `3` | Quantas missões (0–5) |
@@ -103,7 +104,7 @@ Pasta: `mods/ImperiumHub_ImperiumMissoes/` — `config.json` (abaixo) e `catalog
 | `nomesChaves` | comum, rara, epica, lendaria | Nome mostrado de cada caixa |
 | `comandoDinheiro` | `money add {nick} {valor}` | Comando de console que paga (o `op=` é acrescentado sozinho) |
 | `comandoChave` | `lootbox givekey {nick} {caixa} {qtd}` | Comando de console que dá chave |
-| `permitirJogadorTeste` | `false` | Só laboratório: jogador de teste no `/missoesadm` |
+| `permitirJogadorTeste` | `false` | Só para testes de desenvolvimento (jogador de teste no `/missoesadm`). Deixe `false` |
 | `segundosSalvar` | `30` | Intervalo de gravação dos dados |
 | `segundosPorComando` | `10` | Espera máxima de cada comando de prêmio |
 
@@ -121,17 +122,10 @@ Sem o Core 1.4, edita-se o `config.json` e usa-se `/missoesadm recarregar`.
 
 ## Banco de dados (opcional)
 
-- **Sem banco (padrão de fábrica):** tudo funciona só com os arquivos da pasta do plugin — dados, telas, operação única e auditoria (diário local do ImperiumCore). O `banco` vem vazio; nada é conectado.
-- **Com banco MariaDB/MySQL:** o progresso, as missões ativas, o histórico e a temporada vão também para um banco (tabelas `missao_*`), para um site ou painel mostrar. O arquivo continua sendo a verdade; banco fora do ar = o jogo segue e a pendência é reenviada.
-- Como ligar: preencha `banco` no `config.json` (ou instale o ImperiumPonte com banco e deixe `usarBancoDaPonte = true`). As tabelas estão em `sql/` do código-fonte.
-- **Atenção:** com o ImperiumPonte instalado e `usarBancoDaPonte = true` (padrão), a cópia liga sozinha com o banco dele. Para não usar banco nesse caso, ponha `usarBancoDaPonte = false` e deixe `banco` vazio.
-
-## Sem banco / com banco (`banco.ligado`)
-> (1.2.3 — versão em preparação; esta seção vale a partir dela.)
-- **Sem banco — `"banco": { "ligado": false }` (padrão de fábrica):** tudo funciona só com os arquivos da pasta do plugin: dados, telas, rankings, operação única e auditoria (diário local do ImperiumCore). Nada tenta conectar.
-- **Com banco — `"ligado": true`:** o progresso, as missões ativas e o histórico vai também para um banco MariaDB/MySQL (para um site ou painel). Use a conexão do próprio `banco` ou deixe-a vazia com `usarBancoDaPonte = true` para usar a do ImperiumPonte (se lá estiver `ligado: false`, não usa). O arquivo continua sendo a fonte da verdade; banco fora do ar = o jogo segue e a pendência é reenviada.
-- **Atualizando de uma versão anterior:** sem a chave no `config.json`, o plugin decide uma vez na partida — liga se já havia conexão (aqui ou na Ponte), senão desliga — e grava o valor no arquivo. Nada muda para quem já usava banco.
-- A chave fica só no arquivo (a tela Configurações do painel esconde a conexão inteira, que tem senha).
+- **Sem banco (padrão de fábrica — `banco` vazio):** tudo funciona só com os arquivos da pasta do plugin — dados, telas, operação única e auditoria (diário local do ImperiumCore). Nada é conectado.
+- **Com banco MariaDB/MySQL:** o progresso, as missões ativas, o histórico e a temporada vão também para tabelas próprias (`missao_*`), para um site ou painel mostrar, e os níveis de `espelho.niveisPublicos` viram eventos públicos. O arquivo continua sendo a fonte da verdade; banco fora do ar = o jogo segue e a pendência é reenviada.
+- **Como ligar:** preencha o bloco `banco` do `config.json` (`host`, `porta` 3306, `base`, `usuario`, `senha` e, se quiser, `parametros`, `tamanhoPool`, `segundosConectar`, `segundosConsulta`). Com o ImperiumCore 1.4.3+, `banco.ligado: false` desliga de vez, mesmo com os dados preenchidos. As tabelas **não são criadas pelo plugin**: o esquema SQL vem no pacote de download — aplique-o no seu banco. Sem as tabelas, o plugin avisa no log e só não espelha.
+- A conexão (que tem senha) fica só no arquivo: a tela de Configurações nunca a mostra.
 
 ## Compatibilidade e recomendações
 
@@ -146,7 +140,6 @@ Sem o Core 1.4, edita-se o `config.json` e usa-se `/missoesadm recarregar`.
 - **ImperiumVotos** — missões VOTAR.
 - **Endgame & QoL** (CHEFE e CONQUISTA) · **MajorDungeons** (CHEFE e MASMORRA) · **GoneFishing** (PESCAR).
 - **EssentialsPlus** — formato de chat que mostra o título.
-- **ImperiumPonte** — conexão do banco compartilhada.
 - **VaultUnlocked** — declarado só para a ordem de carga e a leitura da resposta da economia; o pagamento é pelo comando de console.
 
 **Recomendados**
@@ -200,8 +193,7 @@ As missões gravam na **auditoria central do ImperiumCore** (diário só de acr�
 **O prêmio em dinheiro não caiu.** Sem o ImperiumEssentials 1.4.2+ ele fica pendente para a equipe em `/auditoria` › Operações.
 
 ## Histórico de versões
-- **1.2.3** (23/12/2026) — banco OPCIONAL de verdade: chave `banco.ligado` (padrão de fábrica `false`; config antigo migra sozinho mantendo o que já usava) e nada do servidor de origem nos textos/padrões.
-- **1.2.2** (23/12/2026) — config editável no painel do ADM do ImperiumCore 1.4+ (Menu do Reino › Equipe › Configurações), com conferência de faixas, `.bak` e recarga.
+- **1.2.2** (23/12/2026) — config editável no painel do ADM do ImperiumCore 1.4+ (Menu do Reino › Equipe › Configurações), com conferência de faixas, `.bak` e recarga; tela do jogador no molde novo (páginas no Passe e nos Títulos, confirmação da troca) e en-US completo.
 - **1.2.1** (23/12/2026) — revisão de segurança: economia conferida (ImperiumEssentials 1.4.2+), resposta incerta pendente para a equipe, pedidos da equipe sem duplicação, nome atual nos comandos.
 - **1.2.0** (23/12/2026) — auditoria central, operação única em todo prêmio, prova no arquivo do jogador com retomada segura, modo seguro, idioma por jogador, log técnico.
 - **1.1.0** (23/12/2026) — painel de admin em tela, Menu do Reino, sugestão de nicks, pt-BR e en-US.
@@ -209,4 +201,4 @@ As missões gravam na **auditoria central do ImperiumCore** (diário só de acr�
 
 ## Licença
 
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

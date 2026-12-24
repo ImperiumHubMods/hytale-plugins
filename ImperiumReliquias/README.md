@@ -1,7 +1,10 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumReliquias — relíquias VIP: machado que derruba a árvore, cristal de XP, amuleto do domador e lanterna
-> Versão 1.2.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+
+> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Dá aos jogadores com a permissão (pensado para o VIP) quatro **relíquias** com visual próprio, presas ao dono:
@@ -27,7 +30,7 @@ Quem tem a permissão recebe as relíquias ao entrar. Perdeu? Pela tela `/reliqu
 ## Telas
 - **Relíquias do Reino** (`/reliquias`, ou Menu do Reino › Personagem › Relíquias do Reino): abas **Relíquias** (as suas relíquias, números e **Recuperar**) e **Como funciona**.
 - **Relíquias (admin)** (`/reliquiasadm`, ou Menu do Reino › Equipe › Relíquias (admin), com `imperiumreliquias.admin`): estado, recarregar, ver um jogador, dar uma relíquia e zerar a espera de Recuperar (com confirmação). O jogador é escolhido numa lista dos que estão online.
-- Ficam no chat: `/reliquiasadm teste` e `testeop` (laboratório).
+- Ficam no chat: `/reliquiasadm teste` e `testeop` (ferramentas de teste, só com `permitirTestes`).
 
 Todas as telas seguem o molde padrão das telas Imperium: caminho no topo (Menu › Mod › Aba), abas, **Voltar**, **Início**, **Voltar ao menu** (só com o ImperiumEssentials) e **Fechar**. Ação que mexe em outro jogador pede **confirmação** na própria tela, e a confirmação executa exatamente o que mostrou. As permissões são as mesmas dos comandos — a tela nunca libera mais. O console continua recebendo texto.
 
@@ -91,7 +94,7 @@ Arquivo: `mods/ImperiumHub_ImperiumReliquias/config.json`
 | `lanterna.ligado` | `true` | Liga a Lanterna do Reino |
 | `lanterna.item` | `ImperiumTale_Reliquia_Lanterna` | Id do item da lanterna acesa |
 | `lanterna.itemApagada` | `ImperiumTale_Reliquia_Lanterna_Apagada` | Id do item da lanterna apagada |
-| `permitirTestes` | `false` | Libera `/reliquiasadm teste` e `testeop` (só laboratório) |
+| `permitirTestes` | `false` | Libera `/reliquiasadm teste` e `testeop` (só para testar; deixe `false`) |
 
 Os ids `ImperiumTale_Reliquia_*` são os itens que vêm no jar; não troque, senão as relíquias já entregues deixam de ser reconhecidas.
 
@@ -99,7 +102,7 @@ Dados: `mods/ImperiumHub_ImperiumReliquias/dados/reliquias.json` (relíquias por
 Recarregar: `/reliquiasadm recarregar`.
 
 ## Painel de configurações (ImperiumCore 1.4+)
-O ImperiumReliquias registra a sua classe de config no painel do ImperiumCore. Com o **ImperiumCore 1.4+**, todas as opções do `config.json` são editáveis pela tela **Menu do Reino › Equipe › Configurações** (`/imperiumconfig`, permissão `imperiumcore.config.editar`): cada valor é conferido pela faixa da classe de config e pelo `normalizar()`, o arquivo anterior vira `.bak`, o plugin recarrega na hora (se a recarga falhar, o arquivo anterior volta) e a troca vai para a auditoria. A opção `permissao` mexe com acesso e só pode ser trocada por quem também tem `imperiumcore.config.comandos`; a trava de laboratório `permitirTestes` não aparece na tela.
+O ImperiumReliquias registra a sua classe de config no painel do ImperiumCore. Com o **ImperiumCore 1.4+**, todas as opções do `config.json` são editáveis pela tela **Menu do Reino › Equipe › Configurações** (`/imperiumconfig`, permissão `imperiumcore.config.editar`): cada valor é conferido pela faixa da classe de config e pelo `normalizar()`, o arquivo anterior vira `.bak`, o plugin recarrega na hora (se a recarga falhar, o arquivo anterior volta) e a troca vai para a auditoria. A opção `permissao` mexe com acesso e só pode ser trocada por quem também tem `imperiumcore.config.comandos`; a trava de testes `permitirTestes` não aparece na tela.
 
 As permissões do plugin aparecem no catálogo `/permissoes` e no LuckPerms (`/lp tree imperiumreliquias`, editor web), com autocompletar via `/permissoes dar <grupo|jogador> <nome> <Tab>`.
 
@@ -110,7 +113,17 @@ O ImperiumReliquias funciona em dois modos:
 - **Sem banco (padrão de fábrica):** tudo fica em arquivos locais (JSON e o binário dos blocos colocados); a auditoria fica no diário local do ImperiumCore. Todas as funções funcionam.
 - **Com banco MariaDB/MySQL:** o plugin copia (espelha) os dados de cada jogador (séries entregues, recuperações e contadores, tipo `jogador`) para a tabela `reliquias_espelho` — útil para sites, painéis e backup. O **arquivo continua sendo a fonte da verdade**: o jogo nunca depende do banco. Só o que mudou é gravado; o que sumiu do arquivo é apagado do banco. Banco fora: o jogo segue e a pendência é reenviada sozinha quando o banco volta.
 
-O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espelho.json` com os dados da conexão (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco; `"ligado": false` desliga. A tabela é criada com o `sql/espelho.sql` que acompanha o código (ajuste a base e o usuário ao seu servidor). O log da partida diz se o espelho ligou.
+O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espelho.json` com os dados da conexão (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco. O plugin não cria a tabela: crie-a no seu banco com este esquema:
+
+```sql
+CREATE TABLE IF NOT EXISTS reliquias_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log da partida diz se o espelho ligou.
 
 ## Compatibilidade e recomendações
 
@@ -144,7 +157,7 @@ Os textos ficam em arquivos `.lang` (chave = texto): `pt-BR` é o padrão e `en-
 2. copie para `mods/ImperiumHub_ImperiumReliquias/idiomas/<codigo>.lang` (ex.: `es-ES.lang`) e traduza depois do `=`, mantendo os `{{marcadores}}` e os códigos de cor `&`;
 3. `/imperiumcore idioma conferir ImperiumReliquias <codigo>` (chaves faltando/sobrando, marcadores diferentes) e reinicie.
 
-As descrições dos comandos no `/help` vêm de dentro do jar e só existem em pt-BR e en-US. Na 1.2.2, o resumo de `/reliquiasadm status`/`recarregar` sai no idioma padrão do servidor e as mensagens de laboratório (`teste`) só em português. O nome "Relíquia de <nick>" gravado no item segue o idioma padrão do servidor (o Hytale guarda o texto no item).
+As descrições dos comandos no `/help` vêm de dentro do jar e só existem em pt-BR e en-US. As respostas da equipe (`/reliquiasadm status`, `recarregar`, `teste` e a aba Admin) saem no idioma de quem pede; o log técnico fica em português. O nome "Relíquia de <nick>" gravado no item segue o idioma padrão do servidor (o Hytale guarda o texto no item).
 
 ## Auditoria e logs
 As relíquias gravam na **auditoria central do ImperiumCore** (diário só de acréscimo com corrente de hashes e, se houver banco, cópia nele; consulta em `/auditoria`, Menu do Reino › Equipe):
@@ -177,6 +190,8 @@ As relíquias gravam na **auditoria central do ImperiumCore** (diário só de ac
 **Se eu tirar o plugin?** Os itens viram "item desconhecido" no inventário de quem tem.
 
 ## Histórico de versões
+- **1.2.4** (23/12/2026) — versão de publicação (sem mudança de funcionamento).
+- **1.2.3** (23/12/2026) — respostas da equipe (`status`, `recarregar`, `teste` e aba Admin) no idioma de quem pede (pt-BR/en-US).
 - **1.2.2** (23/12/2026) — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.2.1** (23/12/2026) — revisão de segurança: pedidos da equipe sem duplicar, ator real do botão de tela, desfeita só com prova.
 - **1.2.0** (23/12/2026) — auditoria central do ImperiumCore 1.3, operação única com marca de origem em toda entrega, modo seguro, idioma de cada jogador e log técnico.
@@ -185,4 +200,4 @@ As relíquias gravam na **auditoria central do ImperiumCore** (diário só de ac
 - **1.0.0** (22/12/2026) — primeira versão: Machado do Rei, Cristal do Saber, Amuleto do Domador e Lanterna do Reino.
 
 ## Licença
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

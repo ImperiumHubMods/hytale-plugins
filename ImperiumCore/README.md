@@ -1,29 +1,71 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
-# ImperiumCore — biblioteca base dos plugins ImperiumHub
+# ImperiumCore — base dos plugins ImperiumHub, com painel do ADM e auditoria central
 
-> Versão 1.2.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Autor: ImperiumHub
+> Versão 1.4.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 
-O ImperiumCore é a base comum de todos os plugins ImperiumHub. Sozinho ele não muda nada no jogo dos jogadores: ele oferece, para os outros plugins, as peças que todos usam — textos em vários idiomas, arquivo de configuração em JSON, conexão com banco MariaDB/MySQL, **espelho dos dados no banco**, cores no chat e tarefas agendadas.
+O ImperiumCore é a base comum de todos os plugins ImperiumHub — **instale-o antes ou junto de qualquer outro plugin Imperium**.
+Sozinho ele não muda o jogo dos jogadores, mas traz ferramentas úteis para o administrador:
 
-Também detecta, sem exigir, a economia (VaultUnlocked) e os grupos (LuckPerms). Se esses mods não estiverem instalados, os plugins Imperium continuam funcionando com os recursos nativos do Hytale.
+- **Configurações pela tela** (`/imperiumconfig`): todas as opções de todos os plugins Imperium, com valor atual, padrão e
+  explicação — muda, revisa e confirma sem abrir pasta nenhuma.
+- **Permissões pela tela** (`/permissoes`): o catálogo de todas as permissões de todos os plugins, com busca, explicação de
+  cada uma e "dar/tirar" a grupo ou jogador pelo LuckPerms.
+- **Auditoria central** (`/auditoria`): quem fez o quê, onde e quando, em todos os plugins, num diário à prova de edição.
+- **Nada entregue em dobro**: entregas de itens e dinheiro dos plugins viram "operação única" (clique duplo, dois admins ao
+  mesmo tempo ou reinício no meio não duplicam nada).
+- **Comandos pós-boot**: comandos de console que rodam sozinhos uma vez, logo depois que o servidor sobe.
+- **Idiomas da comunidade**: qualquer plugin Imperium pode ser traduzido para outro idioma sem mexer no jar.
 
-Para o administrador, o Core traz uma função útil por conta própria: uma lista de **comandos de console que rodam uma vez, sozinhos, logo depois que o servidor termina de subir** (pós-boot). O padrão já resolve um problema conhecido: lojas que procuram a economia antes de ela ser registrada.
+Para os outros plugins ele oferece as peças que todos usam: textos em vários idiomas, config em JSON, banco MariaDB/MySQL
+**opcional**, cópia dos dados no banco, cores no chat, agendador e acesso opcional ao LuckPerms e ao VaultUnlocked.
 
 ## Recursos
 
-- **1.2.2:** `Integracoes.gruposEstrito(uuid)` — grupos para decisões de segurança: com o LuckPerms instalado, só ele vale; inclui os grupos herdados; falha, jogador não carregado ou LuckPerms instalado mas desligado devolve null (só usa os grupos do Hytale quando o LuckPerms não existe). Se o LuckPerms já foi visto e some, também devolve null; `luckPermsObrigatorio` no config.json (padrão false; no ImperiumTale, true) faz devolver null sempre que o LuckPerms não estiver presente. Diagnóstico: `/imperiumcore grupos <uuid>`.
-- Banco MariaDB/MySQL com pool simples de conexões, consultas fora da thread do mundo, reconexão automática com espera crescente (5 s, 10 s, 20 s… até 60 s) e um único aviso no log ao cair e ao voltar.
-- Driver MariaDB Connector/J 3.5.2 (LGPL-2.1) já embutido no jar — nada a instalar à parte.
-- Configuração JSON com padrões: arquivo novo nasce com os valores padrão; chave nova entra sozinha (guarda cópia `.bak`); JSON quebrado não é sobrescrito.
-- Idiomas: arquivos `.lang` (pt-BR e en-US) copiados para a pasta do plugin, editáveis.
-- Cores no estilo `&a`, `&l`, `&#RRGGBB` convertidas para o formato do Hytale.
-- Agendador de tarefas com proteção contra erros (cada erro vira uma linha no log).
-- Integração opcional: saldo via VaultUnlocked; grupos via LuckPerms (ou grupos nativos do Hytale).
-- Lista de comandos pós-boot configurável, com condição "só se o plugin X estiver carregado".
-- **Espelho no banco** (1.2.0+): cópia opcional dos dados de cada plugin em MariaDB/MySQL, só do que mudou, sem nunca travar o jogo.
+- Painel do ADM: Configurações e Permissões de todos os plugins, pela tela e pelo console.
+- Gravação segura das configurações: só a opção mudada muda, cópia `.bak`, recarga automática e volta sozinha se der erro.
+- Segredos nunca aparecem na tela (senha, token, conexão do banco, webhook, chaves, endereços).
+- Opções perigosas (que rodam comando de console ou dão acesso) exigem uma permissão à parte, só do dono.
+- Catálogo de permissões registrado no Hytale e no LuckPerms (aparecem no `/lp tree` e no `/lp editor`), sem dar a ninguém.
+- Auditoria central com diário local encadeado por hash, pesquisa, exportação, saúde dos plugins e conferência.
+- Registro automático de entrada/saída, troca de mundo, morte, reaparecimento e todo comando (argumentos sensíveis escondidos).
+- Log técnico por plugin (`logs/<plugin>/`), sem segredos.
+- Banco de dados **opcional** (MariaDB/MySQL), com reconexão automática; driver MariaDB Connector/J 3.5.2 (LGPL-2.1) já embutido.
+- Idiomas pt-BR e en-US completos; traduções da comunidade em `idiomas/<codigo>.lang`.
+- Cores `&a`, `&l`, `&#RRGGBB` no chat.
+
+## Telas
+
+| Tela | Como abrir | Quem vê |
+|---|---|---|
+| Configurações | Menu do Reino › Equipe › Configurações, ou `/imperiumconfig` | `imperiumcore.config` |
+| Permissões | Menu do Reino › Equipe › Permissões, ou `/permissoes` | `imperiumcore.permissoes` |
+| Auditoria | Menu do Reino › Equipe › Auditoria, ou `/auditoria` | `imperiumcore.auditoria` |
+
+O Menu do Reino é do ImperiumEssentials (opcional). Sem ele, as telas abrem pelo comando.
+
+### Configurações
+Plugin → arquivo → opções (valor atual, padrão, descrição, tipo) → editar → **revisar** → confirmar. Sim/não vira botão
+Ligar/Desligar; escolhas viram botões; número, texto e lista (separada por vírgula) por campo de texto.
+- Valor fora da faixa é recusado, mostrando o valor que o plugin aceitaria.
+- Marca **[R]**: a opção só vale depois de reiniciar o servidor (aviso na tela e na revisão).
+- Marca **[C]**: a opção roda comando de console ou dá acesso — só muda quem tem `imperiumcore.config.comandos`.
+- Listas de objetos (ranks, kits, lojas…) aparecem só para leitura: edite pela tela do próprio plugin.
+- Cada mudança e cada recusa vai para a auditoria (quem, plugin, opção, antes e depois).
+
+### Permissões
+Todas as permissões de todos os plugins, por plugin e com busca; cada uma com quem deve ter, o que libera e o comando do
+LuckPerms. "Dar/tirar ao grupo/jogador" roda o `lp` **como você** (o LuckPerms confere se você pode).
+
+### Auditoria
+- **Pesquisar** por jogador, plugin, tipo, mundo, período e raio, com detalhe e exportação (.jsonl + .csv).
+- **Saúde**: eventos, fila, falhas, banco, pendências e os últimos avisos/erros de cada plugin.
+- **Operações**: entregas que ficaram pendentes numa queda — concluir ou desfazer, com confirmação e motivo.
+- **Conferir**: corrente de hashes por dia (qualquer edição no diário aparece) e diário × banco.
 
 ## Comandos
 
@@ -32,168 +74,185 @@ Nenhum.
 
 ### Administração
 
-| Comando | Sintaxe | O que faz | Permissão | Tela ou chat |
-|---|---|---|---|---|
-| `/imperiumcore status` | `/imperiumcore status` | Mostra versão, economia e grupos detectados e a lista de comandos pós-boot | `imperiumcore.admin` | Chat |
-| `/imperiumcore recarregar` | `/imperiumcore recarregar` | Relê o `config.json` (a lista nova vale no próximo boot) | `imperiumcore.admin` | Chat |
-| `/imperiumcore posboot` | `/imperiumcore posboot` | Roda agora a lista de comandos pós-boot | `imperiumcore.admin` | Chat |
-| `/imperiumconfig` | `/imperiumconfig` · `lista` · `ver <Plugin[/arquivo.json]>` · `definir <Plugin> <opção> <valor>` | Configurações de todos os plugins (tela; no console: lista/ver/definir) | `imperiumcore.config` (ver) · `imperiumcore.config.editar` (mudar) | Tela |
-| `/permissoes` | `/permissoes` · `buscar <texto>` · `exportar` · `luckperms` · `dar\|tirar <grupo\|jogador> <nome> <permissão>` | Catálogo de permissões de todos os plugins; `dar/tirar` com Tab das permissões, roda o LuckPerms como você | `imperiumcore.permissoes` · `exportar`: `imperiumcore.admin` | Tela |
+| Comando | O que faz | Permissão |
+|---|---|---|
+| `/imperiumcore status` | Versão, economia e grupos detectados e a lista pós-boot | `imperiumcore.admin` |
+| `/imperiumcore recarregar` | Relê o `config.json` | `imperiumcore.admin` |
+| `/imperiumcore posboot` | Roda agora a lista de comandos pós-boot | `imperiumcore.admin` |
+| `/imperiumcore grupos <uuid>` | Diagnóstico dos grupos de um jogador (LuckPerms ou Hytale) | `imperiumcore.admin` |
+| `/imperiumcore idioma lista` | Plugins e idiomas disponíveis | `imperiumcore.admin` |
+| `/imperiumcore idioma exportar <plugin>` | Gera o modelo para traduzir aquele plugin | `imperiumcore.admin` |
+| `/imperiumcore idioma conferir <plugin> <codigo>` | Confere uma tradução (faltando, sobrando, marcadores errados) | `imperiumcore.admin` |
+| `/imperiumconfig` | Abre a tela de Configurações | `imperiumcore.config` |
+| `/imperiumconfig lista` · `ver <Plugin[/arquivo.json]>` | Lista plugins / mostra as opções | `imperiumcore.config` |
+| `/imperiumconfig definir <Plugin> <opção> <valor>` | Muda uma opção | `imperiumcore.config.editar` (ou `.editar.<plugin>`) |
+| `/imperiumconfig simular <plugin> <opção> <perm1+perm2\|-> <valor>` | (console) Testa as travas como alguém com essas permissões, sem gravar | console |
+| `/permissoes` · `buscar <texto>` | Abre a tela / busca permissões | `imperiumcore.permissoes` |
+| `/permissoes dar\|tirar <grupo\|jogador> <nome> <permissão>` | Dá/tira pelo LuckPerms, com Tab das permissões | `imperiumcore.permissoes` + a do LuckPerms |
+| `/permissoes luckperms` | Diagnóstico: como o LuckPerms e o Tab do Hytale enxergam o catálogo | `imperiumcore.permissoes` |
+| `/permissoes exportar` | Grava o catálogo em `catalogo/` (pt-BR, en-US e JSON) | `imperiumcore.admin` |
+| `/auditoria` | Abre a tela de Auditoria | `imperiumcore.auditoria` |
+| `/auditoria saude` · `buscar <filtro>` · `exportar <filtro>` · `detalhe <nº>` · `conferir [dia\|tudo]` | Saúde, pesquisa, exportação, detalhe e conferência | `imperiumcore.auditoria` |
+| `/auditoria operacoes` · `concluir <id> <motivo>` · `desfazer <id> <motivo>` · `liberar <motivo>` | Operações pendentes | `imperiumcore.auditoria.operacoes` |
 
+Filtros da busca: `jogador:`, `plugin:`, `tipo:`, `mundo:`, `texto:`, `x:`, `z:`, `raio:`, `periodo:`, `limite:`.
 O console pode usar todos os comandos.
 
 ## Permissões
 
 | Nó | Quem deve ter | O que libera |
 |---|---|---|
-| `imperiumcore.admin` | Administradores | Todos os subcomandos de `/imperiumcore` |
-| `imperiumcore.config` | Equipe | Ver a tela de Configurações (Menu do Reino › Equipe › Configurações, ou `/imperiumconfig`) |
-| `imperiumcore.config.editar` | Administradores | Mudar opções de TODOS os plugins pela tela ou por `/imperiumconfig definir` |
+| `imperiumcore.admin` | Administradores | Todos os subcomandos de `/imperiumcore` e `/permissoes exportar` |
+| `imperiumcore.config` | Equipe | Ver a tela de Configurações |
+| `imperiumcore.config.editar` | Administradores | Mudar opções de TODOS os plugins |
 | `imperiumcore.config.editar.<plugin>` | Administradores | Mudar opções só daquele plugin (ex.: `imperiumcore.config.editar.imperiumvip`), junto com `imperiumcore.config` |
-| `imperiumcore.permissoes` | Equipe | Tela/comando de Permissões (dar/tirar exige também a permissão do LuckPerms) |
-| `imperiumcore.config.comandos` | Dono do servidor | (1.4.1) Mudar pela tela/comando as opções que RODAM COMANDO de console ou CONCEDEM ACESSO (modelos de prêmio, grupos, permissões, listas de permitidos). É à parte: `imperiumcore.config.editar` e `editar.<plugin>` não bastam |
-| `imperiumcore.auditoria` | Administradores | Tela e comando `/auditoria` (pesquisar, saúde, conferir, exportar) e detalhes da saúde nas telas dos outros plugins |
-| `imperiumcore.auditoria.operacoes` | Administradores | Aba Operações da `/auditoria`: concluir ou desfazer operações pendentes (com confirmação) |
+| `imperiumcore.config.comandos` | Dono do servidor | Mudar opções que rodam comando de console ou dão acesso (prêmios, grupos, permissões, listas de permitidos). É à parte: `config.editar` não basta |
+| `imperiumcore.permissoes` | Equipe | Tela e comando de Permissões (dar/tirar exige também a permissão do LuckPerms) |
+| `imperiumcore.auditoria` | Administradores | Tela e comando `/auditoria` e detalhes da saúde nas telas dos outros plugins |
+| `imperiumcore.auditoria.operacoes` | Administradores | Concluir, desfazer e liberar operações pendentes |
 
 ## Configuração
 
-Arquivo: `mods/ImperiumHub_ImperiumCore/config.json` (criado no primeiro boot).
+Pasta: `mods/ImperiumHub_ImperiumCore/` (criada no primeiro boot). Quase tudo também muda pela tela de Configurações.
+
+**`config.json`**
 
 | Chave | Padrão | O que faz |
 |---|---|---|
-| `posBoot.ativo` | `true` | Liga/desliga a lista inteira de comandos pós-boot |
-| `posBoot.atrasoSegundos` | `10` | Espera depois que o servidor sobe antes de rodar a lista (0 a 600) |
+| `posBoot.ativo` | `true` | Liga/desliga a lista de comandos pós-boot |
+| `posBoot.atrasoSegundos` | `10` | Espera depois que o servidor sobe (0 a 600) |
 | `posBoot.limiteSegundosPorComando` | `30` | Tempo máximo de cada comando (1 a 300) |
 | `posBoot.comandos[].comando` | `economyprovider reload` | Comando de console, sem a barra |
-| `posBoot.comandos[].somenteSePlugin` | `GilloDaby:BetterShopAuction` | `Grupo:Nome` do plugin que precisa estar carregado (vazio = roda sempre) |
-| `posBoot.comandos[].nota` | (texto explicativo) | Anotação livre, não é usada pelo código |
+| `posBoot.comandos[].somenteSePlugin` | `GilloDaby:BetterShopAuction` | `Grupo:Nome` do plugin que precisa estar carregado (vazio = sempre) |
+| `posBoot.comandos[].nota` | (texto) | Anotação livre |
+| `luckPermsObrigatorio` | `false` | `true` = decisões de segurança dos plugins recusam quando o LuckPerms não está presente |
 
-Cada execução vira uma linha `Pós-boot: …` no log, com a resposta do comando.
+O padrão do pós-boot resolve um problema conhecido: lojas que procuram a economia antes de ela ser registrada.
 
-**Espelho no banco:** `mods/ImperiumHub_ImperiumCore/espelho.json` (opcional, criado à mão) — `{"ligado": true, "segundos": 10, "banco": {…}}` com o mesmo bloco de conexão da tabela abaixo. `segundos` = intervalo do envio (2 a 300, padrão 10); `"ligado": false` desliga o espelho de todos os plugins. Sem esse arquivo, o espelho usa o banco da ImperiumPonte (se existir); sem nenhum dos dois, tudo fica só no disco (uma linha no log).
-
-**Conexão com banco (usada por outros plugins):** os plugins Imperium que usam banco têm, no próprio `config.json`, um bloco com as chaves abaixo (formato definido pelo Core). Ele nasce vazio: sem `host`, `base` e `usuario` o plugin não tenta conectar.
+**`auditoria.json`** (principais)
 
 | Chave | Padrão | O que faz |
 |---|---|---|
-| `host` | `""` | Endereço do servidor MariaDB/MySQL |
-| `porta` | `3306` | Porta |
-| `base` | `""` | Nome do banco |
-| `usuario` | `""` | Usuário |
-| `senha` | `""` | Senha (fica só no config do servidor) |
+| `servidor` | `principal` | Nome deste servidor nos registros |
+| `fuso` | `America/Sao_Paulo` | Fuso dos horários |
+| `retencaoDias` | `365` | Dias que o diário é guardado |
+| `compactarAposDias` | `7` | Dias até compactar os arquivos antigos |
+| `sessao.entradaSaida` · `trocaDeMundo` · `morte` · `reaparecer` | `true` | O que é registrado sozinho |
+| `comandos.registrar` | `true` | Registra os comandos usados |
+| `comandos.sempreOcultos` | `login`, `senha`, `password`… | Comandos cujos argumentos nunca são gravados |
+| `comandos.ignorar` | `[]` | Comandos que não são registrados |
+| `logs.retencaoDias` · `logs.tamanhoMaxMb` | `30` · `10` | Log técnico |
+| `banco.ligado` | `true` | Cópia da auditoria no banco, quando houver banco |
+| `banco.conexao` | vazio | Conexão própria (vazia = usa a do `espelho.json`) |
+| `operacaoExigeBanco` | `false` | `true` = entregas só acontecem com o banco no ar |
+
+O `auditoria.json` e a trava `luckPermsObrigatorio` ficam fora da tela de Configurações de propósito.
+
+**Bloco de conexão** (usado pelos plugins que têm banco, no `banco` do config de cada um, e no `espelho.json`):
+
+| Chave | Padrão | O que faz |
+|---|---|---|
+| `ligado` | `false` em instalação nova | `true` = usa o banco; `false` = nada conecta |
+| `host` · `porta` · `base` | `""` · `3306` · `""` | Servidor MariaDB/MySQL |
+| `usuario` · `senha` | `""` | Login (fica só no config do servidor; nunca aparece na tela) |
 | `parametros` | `""` | Parâmetros extras da URL JDBC (ex.: `sslMode=disable`) |
 | `tamanhoPool` | `3` | Conexões simultâneas no máximo |
-| `segundosConectar` | `5` | Tempo para desistir de abrir a conexão |
-| `segundosConsulta` | `15` | Tempo para desistir de uma consulta parada |
+| `segundosConectar` · `segundosConsulta` | `5` · `15` | Tempo para desistir de conectar / de uma consulta parada |
 
-Textos: `Server/Languages/<idioma>/imperiumcore.lang` dentro do jar (pt-BR e en-US). Recarregar: `/imperiumcore recarregar`.
+## Painel de configurações (ImperiumCore 1.4+)
 
-## Painel do ADM: Configurações e Permissões (desde a 1.4.0)
-**Configurações** (Menu do Reino › Equipe › Configurações, ou `/imperiumconfig`): todos os plugins → arquivo → opções (valor atual,
-padrão, descrição, tipo) → editar → **revisar** → confirmar. Sim/não vira botão Ligar/Desligar; escolhas viram botões; número, texto e
-lista (separada por vírgula) por campo de texto. Ninguém precisa abrir pasta.
-- **Segredos nunca aparecem:** senha, token, conexão do banco, webhook, chaves, URLs, portas e travas de laboratório (`permitirTestes`)
-  são escondidos pelo nome — nem na tela, nem no `/imperiumconfig ver`/`definir` (conferido de novo na gravação).
-- **Nada quebra sem aviso:** o valor é convertido pelo tipo; no modo **completo** (plugin que registrou a classe de config) o arquivo novo
-  é lido pela própria classe e passa pelo `normalizar()` dela — se o plugin fosse ajustar o valor (fora da faixa), a mudança é recusada
-  mostrando para quanto. No modo **básico** (plugin que ainda não registrou): tipo mantido, sem trocar sinal, sem zerar tempos/limites.
-- **Gravação segura:** só a chave mudada muda (o resto do arquivo fica igual), cópia `.bak` do anterior, troca atômica, sem seguir link
-  simbólico; depois recarrega o plugin (pelo método dele ou pelo comando de recarregar) — se a recarga acusar erro, o arquivo anterior
-  volta sozinho. Cada mudança (e cada recusa) vai para a auditoria com quem, plugin, opção, antes e depois.
-- Estruturas (listas de objetos, mapas: ranks, kits, lojas…) aparecem só para leitura — editam-se pela tela do próprio plugin.
-- O `auditoria.json` e a trava `luckPermsObrigatorio` ficam fora da tela de propósito.
-- **(1.4.1) Comando e acesso à parte:** opção que RODA COMANDO de console ou CONCEDE ACESSO — nome com comando/command/cmd,
-  permissão, grupo, admin, permitidos, op, dono, console, modelo…, valor que começa com `/` ou `http(s)://`, tem `lp `/`op `/`give `,
-  `{nick}`/`{uuid}` ou `comando:` — só muda quem tem **`imperiumcore.config.comandos`** (além de poder editar o plugin). Quem tem só
-  `imperiumcore.config.editar.<plugin>` não consegue pôr `lp user X permission set *` num prêmio. A conferência é feita na gravação
-  (tela e console) e a recusa vai para a auditoria. Marca **[C]** na lista. Endereço de API, IPs e `laboratorio` nem aparecem.
-- **(1.4.1) Só reiniciando:** opções lidas só na partida (intervalos de tarefas, fila do diário…) levam a marca **[R]**, aviso na tela,
-  na revisão e na resposta do console.
-- **(1.4.1) Recusas auditadas também antes da gravação** (sem permissão, opção protegida, valor inválido), com limite de 6 por minuto
-  por pessoa — o excesso vira um resumo com a contagem.
-- **(1.4.1) Prova pelo console:** `imperiumconfig simular <plugin> <opção> <perm1+perm2|-> <valor>` roda todas as travas como alguém com
-  exatamente essas permissões, sem gravar nada.
+O próprio Core traz a tela de Configurações usada por todos os plugins Imperium. Plugins que registram a classe de config
+(modo **completo**) têm cada mudança conferida pela própria regra do plugin; os demais aparecem no modo **básico** (tipo
+mantido, sem trocar sinal nem zerar tempos e limites). A gravação é atômica, guarda `.bak`, recarrega o plugin e volta o
+arquivo anterior se a recarga der erro.
 
-**Permissões** (Menu do Reino › Equipe › Permissões, ou `/permissoes`): todas as permissões de todos os plugins, por plugin e com busca;
-cada uma com quem deve ter, o que libera e o comando do LuckPerms. "Dar/tirar ao grupo/jogador" roda o `lp` **como você** (o LuckPerms
-confere se você pode). `/permissoes exportar` grava `catalogo/PERMISSOES.pt-BR.md`, `PERMISSOES.en-US.md` e `permissoes.json`.
+**Para quem faz plugin:** `Catalogo.plugin("MeuPlugin").config("config.json", caminho, MinhaConfig.class, this::recarregar)`;
+anotação opcional `@Opcao(min, max, reiniciar, privilegiado, sensivel, oculto, escolhas)` nos campos; descrições nas chaves
+`cfg.<caminho>` e `perm.<nó>` do arquivo de idioma do plugin, ou um `imperium-catalogo.json` dentro do jar.
 
-**LuckPerms:** o LuckPerms do Hytale (5.5.x) conhece as permissões pelos comandos e pelas registradas no Hytale
-(`PermissionsModule.registerPermission`) no boot. O Core registra todas as do catálogo (sem dar a ninguém) e empurra as que chegam depois
-do boot; elas aparecem no `/lp tree <prefixo>` e no editor web (`/lp editor`). O Tab do próprio `/lp … permission set` **não** sugere
-nada no Hytale (o comando do LuckPerms não declara argumentos ao Hytale) — para isso use `/permissoes dar <grupo|jogador> <nome> <Tab>`.
+## Banco de dados (opcional)
 
-**Para quem faz plugin (API):** `Catalogo.plugin("MeuPlugin").config("config.json", caminho, MinhaConfig.class, this::recarregar)`;
-anotação opcional `@Opcao(min, max, reiniciar, privilegiado, sensivel, oculto, escolhas)` nos campos; `.reiniciar(...)` e `.privilegiadas(...)` no registro (ou `reiniciar[]`/`privilegiadas[]` no catálogo, por prefixo); descrições nas chaves `cfg.<caminho>` e
-`perm.<nó>` do arquivo de idioma do plugin, ou um `imperium-catalogo.json` dentro do jar (`recarregar`, `permissoes[]`, `opcoes{}`).
+O Core funciona nos dois modos, e todos os plugins Imperium também.
 
-## Auditoria central (desde a 1.3.0)
+**Sem banco (padrão de fábrica):** tudo fica nos arquivos locais. Auditoria (diário local), operação única, pesquisa, telas,
+rankings e dados dos plugins funcionam normalmente. Nada a configurar.
 
-> 1.3.2: nada reaberto sem prova — só `desfazerComProva` (ou a equipe, com aviso na tela) libera refazer o mesmo pedido; linha ilegível no meio de `operacoes.jsonl` bloqueia as operações até `/auditoria liberar <motivo>`; linha recusada de vez pelo banco é isolada depois de 5 tentativas (fica no diário, aparece na Saúde) sem travar a cópia; nada se perde no desligamento.
+**Com banco (MariaDB/MySQL):** além dos arquivos, o Core mantém uma cópia — da auditoria (tabelas `auditoria` e
+`auditoria_operacao`) e, pelo espelho, dos dados de cada plugin (tabela `<plugin>_espelho`), útil para sites e painéis.
+O arquivo continua sendo a fonte da verdade: o jogo nunca depende do banco.
+- Ligar: crie `mods/ImperiumHub_ImperiumCore/espelho.json` com `{"ligado": true, "segundos": 10, "banco": {…}}` (bloco de
+  conexão acima). `"ligado": false` desliga o espelho de todos os plugins.
+- Em cada plugin, `banco.ligado` escolhe o modo daquele plugin. `false` = aquele plugin nunca conecta.
+- Só vai o que mudou; banco fora = o jogo segue, a pendência fica guardada e é reenviada sozinha quando ele volta (um aviso
+  no log ao cair e outro ao voltar). Reconexão com espera crescente (5 s, 10 s, 20 s… até 60 s).
+- As tabelas são criadas pelo administrador com o script SQL que vem no pacote de download de cada plugin.
 
-> 1.3.1: cópia no banco sem `INSERT IGNORE` (duplicata = já gravado e conferido pelo hash; dado fora do formato = erro no log, nunca corte silencioso) e motivo obrigatório para concluir/desfazer operação pendente, registrado na auditoria.
-- **/auditoria** (tela; Menu do Reino › Equipe quando o ImperiumEssentials existe): **Pesquisar** por jogador, plugin, tipo,
-  período e raio, com detalhe e exportação (.jsonl + .csv); **Saúde** (eventos, fila, falhas, banco, pendências e os últimos
-  avisos/erros de cada plugin); **Operações** (entregas que ficaram pendentes numa queda: concluir ou desfazer com confirmação);
-  **Conferir** (corrente de hashes por dia e diário × banco). Permissões `imperiumcore.auditoria` e
-  `imperiumcore.auditoria.operacoes`. Console: `/auditoria saude | buscar <filtro> | exportar <filtro> | detalhe <nº> |
-  conferir [dia|tudo] | operacoes | concluir <id> | desfazer <id> <motivo>`.
-- Diário local só de acréscimo, numerado e encadeado por hash (qualquer edição aparece na conferência), gravado em lotes de até
-  200 ms com fsync; cópia opcional no banco (só INSERT) com reenvio automático; **modo seguro** quando o registro falha.
-- **Operação única**: entregas de itens/dinheiro dos plugins nunca acontecem em dobro (clique duplo, dois admins, reinício no meio).
-- Registra sozinho: entrada/saída, troca de mundo, morte, reaparecimento e todo comando (argumentos sensíveis escondidos).
-- **Idiomas da comunidade** para todos os plugins que usam o Core: `idiomas/<codigo>.lang`, `/imperiumcore idioma exportar|conferir`.
-- **Log técnico** estruturado por plugin (`logs/<plugin>/`), sem segredos, com id de correlação.
-- API para outros mods: veja AUDITORIA-API.md.
+## Compatibilidade e recomendações
 
-### Como traduzir
-`/imperiumcore idioma exportar <plugin>` → copie `idiomas/_modelo.lang` para `idiomas/<codigo>.lang` (ex.: `es-ES.lang`) →
-traduza depois do `=` mantendo `{{marcadores}}` → `/imperiumcore idioma conferir <plugin> <codigo>` → reinicie. Chave que faltar
-cai no idioma padrão.
-
-## Espelho no banco (desde a 1.2.0)
-Peça `EspelhoBanco` para os outros plugins guardarem uma **cópia** dos seus dados num banco MariaDB/MySQL (sites, painéis, backup). O **arquivo de cada plugin continua sendo a fonte da verdade**: o jogo nunca depende do banco.
-- Cada plugin tem a sua tabela `<prefixo>_espelho` (`tipo`, `chave`, `uuid`, `nick`, `dados` JSON, `hash`, `atualizado_em`), criada pelo `sql/espelho.sql` do próprio plugin.
-- Numa thread própria por plugin, o texto do arquivo é separado em linhas e comparado por SHA-1: só vai o que mudou; o que sumiu do arquivo é apagado. Na 1ª vez de cada tipo na sessão, o banco é acertado com o arquivo (importação inicial e conserto depois de queda).
-- Banco fora ou tabela faltando: o jogo segue, a pendência fica guardada (uma por chave, a mais nova vence) e é reenviada sozinha quando o banco volta; aviso uma vez no log. Reiniciou com pendência: o arquivo é relido no boot.
-- Só `PreparedStatement`; nome de tabela validado (`[a-z][a-z0-9_]*`).
-- A 1.2.1 acrescenta `arquivoEmDisco` (o espelho lê o arquivo depois da gravação, para plugins que gravam pelo `ConfigJson`).
-- Usam o espelho hoje: ImperiumTerreno, ImperiumTumulo, ImperiumReliquias, ImperiumArmazem, ImperiumEspaco, ImperiumGeradores e ImperiumRankup (1.2.0+); ImperiumFrascos, ImperiumVip, ImperiumVotos, ImperiumDiscord, ImperiumGuarda, ImperiumForja, ImperiumSorte, ImperiumTesouros, ImperiumPortal e ImperiumLive (1.2.1+).
-
-## Dependências
-
-- **Obrigatórias:** nenhuma.
-- **Opcionais:** `TheNewEconomy:VaultUnlocked` (leitura de saldo para os outros plugins) · `LuckPerms:LuckPerms` (grupos; sem ele usa os grupos nativos do Hytale).
-- **Banco de dados:** o Core não grava dados próprios além do `config.json`. Oferece a conexão MariaDB/MySQL e o espelho no banco para os plugins que precisam.
-- **Outros plugins Imperium:** é dependência de quase todos (ImperiumEssentials, ImperiumBanco, ImperiumClas, ImperiumAventura, ImperiumArmazem, ImperiumEspaco, ImperiumFiltro, ImperiumForja e outros). Opcional no ImperiumRankup. Os plugins com espelho pedem o Core **1.2.0+** ou **1.2.1+** (veja "Espelho no banco").
-
-## Compatibilidade
-
-Hytale 0.8.x (`ServerVersion` >=0.8.0 <0.9.0), testado na 0.8.3. Compilado para Java 25 (`--release 25`).
+- **Exigências:** nenhuma. Hytale 0.8.x, Java 25.
+- **Integra com (opcional):** LuckPerms (grupos e catálogo de permissões; sem ele usa os grupos do Hytale) · VaultUnlocked
+  (saldo para os outros plugins) · ImperiumEssentials (Menu do Reino com as telas da Equipe).
+- **Recomendados:** LuckPerms, para usar a tela de Permissões com "dar/tirar".
+- É dependência de quase todos os plugins Imperium; cada um diz no próprio manual a versão mínima do Core.
 
 ## Instalação
 
 1. Pare o servidor.
-2. Copie `ImperiumCore-1.3.1.jar` para a pasta `mods/`.
-3. (Opcional) Instale VaultUnlocked e LuckPerms.
-4. Instale os plugins Imperium que dependem do Core.
-5. Suba o servidor; o `config.json` é criado em `mods/ImperiumHub_ImperiumCore/`.
-6. Ajuste a lista pós-boot se quiser e use `/imperiumcore recarregar`.
+2. Copie `ImperiumCore-1.4.3.jar` para a pasta `mods/`.
+3. (Opcional) Instale LuckPerms e VaultUnlocked.
+4. Instale os plugins Imperium que quiser.
+5. Suba o servidor; a pasta `mods/ImperiumHub_ImperiumCore/` é criada.
+6. Dê `imperiumcore.config`, `imperiumcore.permissoes` e `imperiumcore.auditoria` à sua equipe e use `/imperiumconfig`.
+
+## Como traduzir
+
+1. `/imperiumcore idioma exportar <plugin>` gera `idiomas/_modelo.lang` na pasta do plugin.
+2. Copie para `idiomas/<codigo>.lang` (ex.: `es-ES.lang`) e traduza o texto depois do `=`, mantendo os `{{marcadores}}`.
+3. `/imperiumcore idioma conferir <plugin> <codigo>` mostra o que falta, o que sobra e marcadores errados.
+4. Reinicie. Chave que faltar cai no idioma padrão.
+
+Vale para o Core e para todos os plugins Imperium.
+
+## Auditoria e logs
+
+- Diário local só de acréscimo, numerado e encadeado por hash, gravado em lotes com fsync; **modo seguro** se o registro falhar.
+- Cópia no banco opcional (só INSERT), com reenvio automático e conferência pelo hash.
+- Operações pendentes depois de uma queda aparecem na aba Operações; concluir/desfazer exige motivo, registrado na auditoria.
+- Log técnico estruturado por plugin em `logs/<plugin>/`, sem segredos, com id de correlação.
+- Mudanças e recusas na tela de Configurações também vão para a auditoria.
+- Outros mods podem registrar eventos na mesma auditoria pela API do Core.
 
 ## Perguntas frequentes
 
+**Preciso de banco de dados?** Não. Sem banco tudo funciona pelos arquivos locais, inclusive a auditoria.
+
 **Preciso instalar o driver do MariaDB?** Não. O MariaDB Connector/J 3.5.2 já vem dentro do jar.
 
-**O Core conecta em algum banco sozinho?** Não. A conexão só existe quando algum plugin a configura (ou quando você cria o `espelho.json`), e ela nasce vazia.
+**O Core conecta em algum banco sozinho?** Não. Só conecta se você criar o `espelho.json` ou preencher e ligar o `banco` de um plugin.
 
-**O espelho no banco é obrigatório?** Não. Sem `espelho.json` (e sem a ImperiumPonte) tudo fica só nos arquivos, como antes.
+**Mudei uma opção pela tela e nada aconteceu.** Veja se ela tem a marca **[R]**: só vale depois de reiniciar.
 
-**Editei a lista pós-boot e nada aconteceu.** `/imperiumcore recarregar` relê o arquivo, mas a lista só roda sozinha no próximo boot. Para rodar agora, use `/imperiumcore posboot`.
+**Um admin não consegue mudar o comando de um prêmio.** Opções com a marca **[C]** exigem `imperiumcore.config.comandos`, que
+fica à parte de propósito: ninguém com `config.editar` consegue se dar acesso escondendo um comando num prêmio.
 
-**E se o banco cair?** Os plugins recebem falha imediata (sem travar o servidor) e o Core tenta reconectar com espera crescente até 60 s. O log mostra um aviso ao cair e uma linha ao voltar.
+**O Tab do `/lp ... permission set` não sugere as permissões.** É limite do LuckPerms no Hytale. Use
+`/permissoes dar <grupo|jogador> <nome>` e aperte Tab; as permissões também aparecem no `/lp tree` e no `/lp editor`.
 
-**Funciona sem VaultUnlocked e LuckPerms?** Sim. Sem eles a economia aparece como ausente e os grupos usados são os nativos do Hytale.
+**Editei a lista pós-boot e nada aconteceu.** A lista roda sozinha no próximo boot. Para rodar agora: `/imperiumcore posboot`.
+
+**Funciona sem VaultUnlocked e LuckPerms?** Sim. Sem eles a economia aparece como ausente e os grupos usados são os do Hytale.
+
+## Histórico de versões
+
+- **1.4.3** — banco opcional centralizado: `banco.ligado` (true/false) em cada plugin; desligado nunca conecta. Aviso de licença (`LICENSE.txt`) dentro do jar.
+- **1.4.2** — `imperiumconfig simular` aceita várias permissões separadas por `+`.
+- **1.4.1** — opções que rodam comando ou dão acesso exigem `imperiumcore.config.comandos`; marcas [C] e [R]; recusas auditadas; `imperiumconfig simular`.
+- **1.4.0** — painel do ADM: Configurações (`/imperiumconfig`) e Permissões (`/permissoes`) de todos os plugins; catálogo entregue ao LuckPerms.
+- **1.3.0–1.3.4** — auditoria central (`/auditoria`), operação única, idiomas da comunidade, log técnico; gravação de config durável.
+- **1.2.0–1.2.2** — espelho opcional dos dados no banco; grupos estritos para decisões de segurança.
+- **1.1.x** — comandos pós-boot.
+- **1.0.0** — primeira versão.
 
 ## Licença
 
-A definir (Todos os direitos reservados até a definição).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

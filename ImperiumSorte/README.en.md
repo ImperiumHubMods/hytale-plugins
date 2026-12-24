@@ -1,7 +1,8 @@
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumSorte — Lucky Blocks with prizes, pranks and anti-abuse caps
-> Version 1.2.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+
+> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Adds two blocks with their own art: the **Lucky Block** (emerald) and the **Royal Lucky Block** (velvet with a crown). When broken, the block rolls an event: money, crate keys, items, a shower of prizes around you, another lucky block, good effects — or pranks, such as creatures coming out of the block, poison, roots at your feet or a "diamond" that was just painted stone. No event ever breaks buildings.
@@ -82,7 +83,7 @@ File: `mods/ImperiumHub_ImperiumSorte/config.json`
 | `comandoChave` | `lootbox givekey {nick} {caixa} {qtd}` | Console command that gives a key |
 | `segundosPorComando` | `10` | Maximum wait for each command |
 | `mundosBloqueados` | `["minijogos.*"]` | Regex of worlds where it does not roll (the block comes back) |
-| `permitirTestes` | `false` | Enables `/sorteadm simular` (lab only) |
+| `permitirTestes` | `false` | Enables `/sorteadm simular` (testing only; keep `false`) |
 
 The default events reference game items and a few from mods (XP tokens, mounts); whatever does not exist on the server is removed from the draw automatically. The `dinheiro:` and `chave:` actions are not removed: they depend on the commands above (see "Compatibility").
 
@@ -101,7 +102,17 @@ ImperiumSorte works in two modes:
 - **Without a database (factory default):** everything is stored in JSON files and `sorte.log`; the audit trail stays in the ImperiumCore local journal. All features work.
 - **With a MariaDB/MySQL database:** the plugin copies (mirrors) the counters to the `sorte_espelho` table — useful for websites, dashboards and backups. What is mirrored: `jogador_dia` (blocks, money and keys of the day per player) and `limites` (server totals). The **file remains the source of truth**: the game never depends on the database. Only changes are written; whatever disappears from the file is deleted from the database. Database down: the game keeps running and pending changes are resent automatically when it comes back.
 
-The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.json` exists with the connection details (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only; `"ligado": false` turns it off. The table is created with the `sql/espelho.sql` shipped with the source (adjust the database and user to your server). The startup log says whether the mirror is on.
+The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.json` exists with the connection details (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only. The plugin does not create the table: create it in your database with this schema:
+
+```sql
+CREATE TABLE IF NOT EXISTS sorte_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+To disable: `"ligado": false` in `espelho.json` (or delete the file). The startup log says whether the mirror is on.
 
 ## Compatibility and recommendations
 
@@ -138,7 +149,7 @@ Command descriptions in `/help` only exist in pt-BR/en-US (they are inside the j
 
 ## Audit and logs
 ImperiumSorte writes to the **ImperiumCore central audit log** (append-only journal with a hash chain and, if there is a database, a copy there; browse with `/auditoria`, Kingdom Menu › Staff):
-- `bloco.sorte.abrir` — who broke it, block **world and position**, type, rolled event (good/neutral/bad), prize summary and cap cut; refusals with a reason (daily limit, blocked world, left early, safe mode — with the break **cancelled**). Lab simulations are marked as simulated.
+- `bloco.sorte.abrir` — who broke it, block **world and position**, type, rolled event (good/neutral/bad), prize summary and cap cut; refusals with a reason (daily limit, blocked world, left early, safe mode — with the break **cancelled**). Simulations (`/sorteadm simular`) are marked as simulated.
 - `item.sorte.premio` (items in the inventory + shower around, stacks dropped on the ground), `dinheiro.sorte.premio` (amount), `item.sorte.chave` (crate and amount), `comando.sorte.premio` (extra event command), `item.sorte.devolver` (block returned by limit/blocked world), `item.sorte.achado` (found while mining, with the ore and position), `criatura.sorte.surpresa` (creatures and effects).
 - Admin: `item.sorte.admin-dar`, `admin.sorte.limpar` (counters before/after), `admin.sorte.testar`, `admin.sorte.simular`, reload, opening the panel and recovery after a crash.
 
@@ -177,7 +188,7 @@ ImperiumSorte writes to the **ImperiumCore central audit log** (append-only jour
 **Amounts show "R$".** The currency symbol is fixed in this version.
 
 ## Version history
-- **1.2.3** (23/12/2026) — description without the original server's name.
+- **1.2.3** (2026-12-23) — plugin description revised (no behaviour change).
 - **1.2.2** (2026-12-23) — options editable from the ImperiumCore 1.4+ settings panel.
 - **1.2.1** (2026-12-23) — security review: an item error never drops the same stack again, `/money` only from ImperiumEssentials 1.4.2+ with a unique reference, staff requests never duplicate, real actor for screen buttons.
 - **1.2.0** (2026-12-23) — ImperiumCore 1.3 central audit, single-use operation for every prize, safe mode (the block does not break without the log), per-player language (including the announcement), full en-US and technical log.
@@ -187,4 +198,4 @@ ImperiumSorte writes to the **ImperiumCore central audit log** (append-only jour
 - **1.0.0** (2026-12-22) — first version: Lucky Block and Royal Lucky Block, events, caps and mining finds.
 
 ## License
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

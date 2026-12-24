@@ -1,7 +1,10 @@
+![](banner.png)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumLive — câmera automática para transmissões ao vivo
-> Versão 1.0.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+
+> Versão 1.0.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumLive transforma uma conta da equipe numa câmera de transmissão. Ao ligar, a conta entra no modo espectador nativo do Hytale (o mesmo do `/spectate`), fica invisível para os jogadores e passa a acompanhar, em terceira pessoa, um jogador sorteado. A cada intervalo (60 s por padrão) a câmera troca para outro jogador, se houver.
@@ -96,7 +99,17 @@ O ImperiumLive funciona em dois modos:
 - **Sem banco (padrão de fábrica):** tudo fica em arquivos JSON na pasta do plugin. Todas as funções funcionam.
 - **Com banco MariaDB/MySQL:** com o **ImperiumCore 1.2.1+**, o plugin copia os seus dados (espelho) para a tabela `live_espelho` — útil para sites, painéis e backup. O **arquivo continua sendo a fonte da verdade**: o jogo nunca depende do banco. O que vai: `sessao` (live ligada e lugar de volta) e `nao_filmar` (quem pediu privacidade). Só o que mudou é gravado; o que sumiu do arquivo é apagado do banco. Banco fora: o jogo segue e a pendência é reenviada sozinha quando o banco volta.
 
-O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espelho.json` com os dados da conexão (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco; `"ligado": false` desliga. A tabela é criada com o `sql/espelho.sql` que acompanha o código (ajuste a base e o usuário ao seu servidor). O log da partida diz se o espelho ligou.
+O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espelho.json` com os dados da conexão (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco. O plugin não cria a tabela: crie-a no seu banco com este esquema:
+
+```sql
+CREATE TABLE IF NOT EXISTS live_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log da partida diz se o espelho ligou.
 
 ## Compatibilidade e recomendações
 
@@ -124,8 +137,8 @@ O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espel
 - Os textos ficam em `mods/ImperiumHub_ImperiumLive/idiomas/<idioma>.lang` (copiados do jar na primeira subida; editáveis). As chaves `cmd.*` e `arg.*` também são as descrições dos comandos no jogo.
 - O idioma das mensagens é o do servidor, escolhido em `idioma` no config.
 - Para um idioma novo, crie `idiomas/<codigo>.lang` (ex.: `es-ES.lang`) na mesma pasta; chave que faltar cai no padrão. Com o ImperiumCore 1.3+, `/imperiumcore idioma exportar` gera o modelo com todas as chaves e `/imperiumcore idioma conferir` aponta chaves faltando ou sobrando.
-- **Atenção:** na versão 1.0.2 o arquivo `en-US.lang` que vem no jar ainda está com os textos em português. Para usar em inglês, traduza a cópia `idiomas/en-US.lang` e ponha `"idioma": "en-US"`.
-- O subtítulo mostrado na tela da câmera (chave `hud.sub`) vem com o nome e o endereço do servidor do autor: troque o texto dessa chave no seu `idiomas/<idioma>.lang` (ex.: o nome do seu servidor) e rode `/live recarregar`.
+- **Atenção:** na versão 1.0.3 o arquivo `en-US.lang` que vem no jar ainda está com os textos em português. Para usar em inglês, traduza a cópia `idiomas/en-US.lang` e ponha `"idioma": "en-US"`.
+- O subtítulo mostrado na tela da câmera (chave `hud.sub`) vem como "Transmissão ao vivo": para pôr o nome do seu servidor, troque o texto dessa chave no seu `idiomas/<idioma>.lang` e rode `/live recarregar`.
 
 ## Auditoria e logs
 - O log do servidor registra a partida (intervalo, tipo de passeio, sessões guardadas, quantos pediram privacidade), cada ponto de passeio marcado (quem, mundo e posição), a limpeza dos pontos, cada recarga e os erros com a causa.
@@ -146,10 +159,10 @@ O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espel
 **Tirei o plugin com a live ligada e a conta ficou em espectador.** Desligue a live antes de remover o plugin; se já removeu, saia do modo espectador com o `/spectate` do próprio jogo.
 
 ## Histórico de versões
-- **1.0.3** (23/12/2026) — textos e valores padrão neutros (sem o nome, site ou loja do servidor de origem — o seu vai no config e em `idiomas/`).
+- **1.0.3** (23/12/2026) — subtítulo da câmera (`hud.sub`) neutro de fábrica: "Transmissão ao vivo" (o nome do seu servidor vai em `idiomas/`).
 - **1.0.2** (23/12/2026) — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.0.1** (22/12/2026) — espelho opcional dos dados em banco MariaDB/MySQL (ImperiumCore 1.2.1+).
 - **1.0.0** (22/12/2026) — primeira versão: câmera espectadora nativa, troca automática, passeio cinematográfico, privacidade por jogador.
 
 ## Licença
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

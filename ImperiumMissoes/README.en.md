@@ -1,3 +1,5 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumMissoes — daily rewards, quests and a seasonal Pass
@@ -27,7 +29,7 @@ The **seasonal Pass** (`/passe`) adds points from daily rewards and quests: leve
 
 ## Screens
 
-- **Player screen** with 4 tabs — Daily reward, Quests, Realm Pass and Titles. Opens with `/recompensas`, `/missoes`, `/passe` or `/titulos` (each on its tab) or from the **Realm Menu**: Daily reward under **Kits and rewards**, Quests and Realm Pass under **Adventure and events**, Titles under **My profile**. Buttons do the same as the subcommands.
+- **Player screen** with 4 tabs — Daily reward, Quests, Realm Pass and Titles. Opens with `/recompensas`, `/missoes`, `/passe` or `/titulos` (each on its tab) or from the **Realm Menu**: Daily reward under **Kits and rewards**, Quests and Realm Pass under **Adventure and events**, Titles under **My profile**. Standard Imperium layout (path, tabs, Back, Home, Back to menu, Close): Pass and Titles are paged and swapping a daily quest asks for confirmation. Buttons do the same as the subcommands.
 - **Admin panel** — `/missoesadm` or **Realm Menu › Staff › Quests (admin)**, following the standard Imperium screen template (path, tabs, Back, Home, Back to menu, Close): status, reload, view a player (picked from an online list), add Pass points, give/remove a title, reset (dailies, weeklies, pass, streak, all) and claim on the player's behalf — all with confirmation. `simular` stays in chat.
 
 The screen uses the viewer's game language (pt-BR or en-US). Permissions are the same as the commands — a screen never allows more.
@@ -36,33 +38,33 @@ The screen uses the viewer's game language (pt-BR or en-US). Permissions are the
 
 ### Players (free)
 
-| Command | Syntax | What it does | Permission |
-|---|---|---|---|
-| `/recompensas` | `/recompensas` | Opens the screen on the daily reward tab | free |
-| `/recompensas resgatar` | `/recompensas resgatar` | Claims today's prize | free |
-| `/missoes` | `/missoes` | Opens the screen on the quests tab | free |
-| `/missoes lista` | `/missoes lista` | Lists daily and weekly quests with progress | free |
-| `/missoes trocar` | `/missoes trocar <number>` | Swaps daily quest no. 1, 2 or 3 (daily limit) | free |
-| `/passe` | `/passe` | Opens the screen on the Pass tab | free |
-| `/passe resgatar` | `/passe resgatar` | Claims reached Pass levels (free and, if owned, VIP) | free |
-| `/titulos` | `/titulos` | Opens the screen on the titles tab | free |
-| `/titulos usar` | `/titulos usar <title>` | Uses an unlocked title | free |
-| `/titulos tirar` | `/titulos tirar` | Removes the current title | free |
+| Command | Syntax | What it does | Permission | Screen or chat |
+|---|---|---|---|---|
+| `/recompensas` | `/recompensas` | Opens the screen on the daily reward tab | free | Screen |
+| `/recompensas resgatar` | `/recompensas resgatar` | Claims today's prize | free | Chat |
+| `/missoes` | `/missoes` | Opens the screen on the quests tab | free | Screen |
+| `/missoes lista` | `/missoes lista` | Lists daily and weekly quests with progress | free | Chat |
+| `/missoes trocar` | `/missoes trocar <number>` | Swaps daily quest no. 1, 2 or 3 (daily limit) | free | Chat |
+| `/passe` | `/passe` | Opens the screen on the Pass tab | free | Screen |
+| `/passe resgatar` | `/passe resgatar` | Claims reached Pass levels (free and, if owned, VIP) | free | Chat |
+| `/titulos` | `/titulos` | Opens the screen on the titles tab | free | Screen |
+| `/titulos usar` | `/titulos usar <title>` | Uses an unlocked title | free | Chat |
+| `/titulos tirar` | `/titulos tirar` | Removes the current title | free | Chat |
 
 ### Administration (the console can do everything)
 
-| Command | Syntax | What it does | Permission |
-|---|---|---|---|
-| `/missoesadm` | `/missoesadm` | Opens the admin panel | `imperiummissoes.admin` |
-| `/missoesadm status` | `/missoesadm status` | Summary: active triggers, catalog, Pass, database | `imperiummissoes.admin` |
-| `/missoesadm recarregar` | `/missoesadm recarregar` | Reloads config, languages and catalog; reopens the database | `imperiummissoes.admin` |
-| `/missoesadm ver` | `/missoesadm ver <nick>` | Shows everything about a player (streak, Pass, quests, titles, caps) | `imperiummissoes.admin` |
-| `/missoesadm pontos` | `/missoesadm pontos <nick> <points>` | Adds (or removes, if negative) Pass points | `imperiummissoes.admin` |
-| `/missoesadm dartitulo` | `/missoesadm dartitulo <nick> <title>` | Unlocks a title | `imperiummissoes.admin` |
-| `/missoesadm tirartitulo` | `/missoesadm tirartitulo <nick> <title>` | Removes a title | `imperiummissoes.admin` |
-| `/missoesadm resetar` | `/missoesadm resetar <diarias\|semanais\|passe\|sequencia\|tudo> <nick>` | Resets the chosen part (an already paid prize is never reopened) | `imperiummissoes.admin` |
-| `/missoesadm resgatar` | `/missoesadm resgatar <diaria\|passe> <nick> [--vip=sim]` | Delivers as if the player had claimed (support) | `imperiummissoes.admin` |
-| `/missoesadm simular` | `/missoesadm simular <type> <nick> <value> [--qtd=N]` | Simulates a trigger (matar, chefe, masmorra, quebrar, colher, pescar, craftar, votar, online, mundo, conquista) | `imperiummissoes.admin` |
+| Command | Syntax | What it does | Permission | Screen or chat |
+|---|---|---|---|---|
+| `/missoesadm` | `/missoesadm` | Opens the admin panel | `imperiummissoes.admin` | Screen |
+| `/missoesadm status` | `/missoesadm status` | Summary: active triggers, catalog, Pass, database | `imperiummissoes.admin` | Chat |
+| `/missoesadm recarregar` | `/missoesadm recarregar` | Reloads config, languages and catalog; reopens the database | `imperiummissoes.admin` | Chat |
+| `/missoesadm ver` | `/missoesadm ver <nick>` | Shows everything about a player (streak, Pass, quests, titles, caps) | `imperiummissoes.admin` | Chat |
+| `/missoesadm pontos` | `/missoesadm pontos <nick> <points>` | Adds (or removes, if negative) Pass points | `imperiummissoes.admin` | Chat |
+| `/missoesadm dartitulo` | `/missoesadm dartitulo <nick> <title>` | Unlocks a title | `imperiummissoes.admin` | Chat |
+| `/missoesadm tirartitulo` | `/missoesadm tirartitulo <nick> <title>` | Removes a title | `imperiummissoes.admin` | Chat |
+| `/missoesadm resetar` | `/missoesadm resetar <diarias\|semanais\|passe\|sequencia\|tudo> <nick>` | Resets the chosen part (an already paid prize is never reopened) | `imperiummissoes.admin` | Chat |
+| `/missoesadm resgatar` | `/missoesadm resgatar <diaria\|passe> <nick> [--vip=sim]` | Delivers as if the player had claimed (support) | `imperiummissoes.admin` | Chat |
+| `/missoesadm simular` | `/missoesadm simular <type> <nick> <value> [--qtd=N]` | Simulates a trigger (matar, chefe, masmorra, quebrar, colher, pescar, craftar, votar, online, mundo, conquista) | `imperiummissoes.admin` | Chat |
 
 ## Permissions
 
@@ -82,8 +84,7 @@ Folder: `mods/ImperiumHub_ImperiumMissoes/` — `config.json` (below) and `catal
 | `idioma` | `pt-BR` | Default text language |
 | `prefixo` | `&8[&6Reino&8] &r` | Chat message prefix |
 | `fusoHorario` | `America/Sao_Paulo` | Time zone of the day/week reset (set yours) |
-| `banco` | empty | Own MariaDB/MySQL connection (`host`, `porta`, `base`, `usuario`, `senha`, `parametros`, `tamanhoPool`, `segundosConectar`, `segundosConsulta`) |
-| `usarBancoDaPonte` | `true` | With `banco` empty, uses ImperiumPonte's connection if installed |
+| `banco.*` | empty | See "Database (optional)" |
 | `servidor` | `principal` | Server name stored in the database (for networks with several servers) |
 | `tetos.dinheiroDia` / `dinheiroSemana` / `chavesDia` | `6000` / `60000` / `6` | Anti-abuse caps |
 | `missoes.diarias` / `semanais` | `3` / `3` | Number of quests (0–5) |
@@ -103,7 +104,7 @@ Folder: `mods/ImperiumHub_ImperiumMissoes/` — `config.json` (below) and `catal
 | `nomesChaves` | comum, rara, epica, lendaria | Display name of each crate |
 | `comandoDinheiro` | `money add {nick} {valor}` | Console command that pays (`op=` is added automatically) |
 | `comandoChave` | `lootbox givekey {nick} {caixa} {qtd}` | Console command that gives keys |
-| `permitirJogadorTeste` | `false` | Lab only: test player in `/missoesadm` |
+| `permitirJogadorTeste` | `false` | Development tests only (test player in `/missoesadm`). Keep `false` |
 | `segundosSalvar` | `30` | Data save interval |
 | `segundosPorComando` | `10` | Maximum wait for each prize command |
 
@@ -121,17 +122,10 @@ Without Core 1.4, edit `config.json` and run `/missoesadm recarregar`.
 
 ## Database (optional)
 
-- **No database (factory default):** everything works with files in the plugin folder — data, screens, single-use operations and audit (ImperiumCore local journal). `banco` ships empty; nothing connects.
-- **With a MariaDB/MySQL database:** progress, active quests, history and season also go to a database (`missao_*` tables) for a website or dashboard. The file stays the source of truth; a database outage never stops the game and pending changes are resent.
-- How to enable: fill `banco` in `config.json` (or install ImperiumPonte with a database and keep `usarBancoDaPonte = true`). The tables are in the source `sql/` folder.
-- **Note:** with ImperiumPonte installed and `usarBancoDaPonte = true` (default), the copy turns on by itself using its database. To avoid it, set `usarBancoDaPonte = false` and keep `banco` empty.
-
-## Without a database / with a database (`banco.ligado`)
-> (1.2.3 — upcoming version; this section applies from it on.)
-- **No database — `"banco": { "ligado": false }` (factory default):** everything works with the plugin folder files only: data, screens, rankings, single operations and audit (ImperiumCore local journal). Nothing tries to connect.
-- **With a database — `"ligado": true`:** progress, active missions and history also go to a MariaDB/MySQL database (for a website or panel). Use this plugin's own `banco` connection or leave it empty with `usarBancoDaPonte = true` to use ImperiumPonte's (if that one says `ligado: false`, it is not used). The file stays the source of truth; database down = the game goes on and pending writes are resent.
-- **Upgrading from an older version:** without the key in `config.json`, the plugin decides once at startup — on if there was already a connection (here or in Ponte), off otherwise — and writes the value to the file. Nothing changes for existing users.
-- The key lives only in the file (the panel's Settings screen hides the whole connection, which has a password).
+- **No database (factory default — `banco` empty):** everything works with the plugin folder files only — data, screens, single-use operations and audit (ImperiumCore local journal). Nothing connects.
+- **With MariaDB/MySQL:** progress, active quests, history and season also go to the plugin's own tables (`missao_*`) for a website or dashboard, and the levels in `espelho.niveisPublicos` become public events. The file stays the source of truth; a database outage never stops the game and pending changes are resent.
+- **How to enable:** fill in the `banco` block in `config.json` (`host`, `porta` 3306, `base`, `usuario`, `senha` and, optionally, `parametros`, `tamanhoPool`, `segundosConectar`, `segundosConsulta`). With ImperiumCore 1.4.3+, `banco.ligado: false` turns it off for good, even with the details filled in. The tables **are not created by the plugin**: the SQL schema comes in the download package — apply it to your database. Without the tables, the plugin warns in the log and just doesn't mirror.
+- The connection (which has a password) stays only in the file: the Settings screen never shows it.
 
 ## Compatibility and recommendations
 
@@ -146,7 +140,6 @@ Without Core 1.4, edit `config.json` and run `/missoesadm recarregar`.
 - **ImperiumVotos** — VOTAR quests.
 - **Endgame & QoL** (CHEFE and CONQUISTA) · **MajorDungeons** (CHEFE and MASMORRA) · **GoneFishing** (PESCAR).
 - **EssentialsPlus** — chat format showing the title.
-- **ImperiumPonte** — shared database connection.
 - **VaultUnlocked** — declared only for load order and reading the economy's answer; payment goes through the console command.
 
 **Recommended**
@@ -200,8 +193,7 @@ Quests write to the **ImperiumCore central audit** (append-only journal with a h
 **The money prize did not arrive.** Without ImperiumEssentials 1.4.2+ it stays pending for staff in `/auditoria` › Operations.
 
 ## Version history
-- **1.2.3** (23/12/2026) — truly OPTIONAL database: `banco.ligado` key (factory default `false`; an old config migrates by itself keeping what it used) and nothing from the original server in texts/defaults.
-- **1.2.2** (2026-12-23) — config editable in the ImperiumCore 1.4+ admin panel (Realm Menu › Staff › Settings), with range checks, `.bak` and reload.
+- **1.2.2** (2026-12-23) — config editable in the ImperiumCore 1.4+ admin panel (Realm Menu › Staff › Settings), with range checks, `.bak` and reload; player screen in the new layout (paged Pass and Titles, swap confirmation) and full en-US.
 - **1.2.1** (2026-12-23) — security review: economy check (ImperiumEssentials 1.4.2+), uncertain answers pending for staff, staff requests never duplicated, current name in commands.
 - **1.2.0** (2026-12-23) — central audit, single-use operation for every prize, proof in the player file with safe recovery, safe mode, per-player language, technical log.
 - **1.1.0** (2026-12-23) — admin panel screen, Realm Menu, nick suggestions, pt-BR and en-US.
@@ -209,4 +201,4 @@ Quests write to the **ImperiumCore central audit** (append-only journal with a h
 
 ## License
 
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

@@ -1,7 +1,8 @@
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumGeradores — lag-free creature generators with production caps
-> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+
+> Version 1.2.5 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Hytale has no player "spawner". ImperiumGeradores adds **generator blocks** with their own look: each one produces the items of a creature (chicken, zombie, spirits, golems…) by rolling the **game's official drop table**, without spawning any creature. Zero entities, zero AI, zero farm lag.
@@ -29,7 +30,7 @@ All screens follow the standard Imperium screen layout: path at the top, **Back*
 
 - **My generators** (`/geradores`, or Kingdom Menu › Money › Generators, with a "to collect" badge when something is stored): list with level, stack, location and what is stored; **Details**, **Upgrade** (shows the price and asks for confirmation before charging) and **Collect nearby** (yours within 32 blocks). **Prices and levels** tab.
 - **Staff panel** (`/geradoresadm`, or Kingdom Menu › Staff › Generators (staff)): Status (status, reload), Generators (player → generators → details and **Remove**, with confirmation) and the **Give generator** wizard (type → player → amount and level → confirm).
-- Chat only: `/geradores empilhar` (uses the item in hand) and `/geradoresadm teste …` (lab tools that depend on an exact world position).
+- Chat only: `/geradores empilhar` (uses the item in hand) and `/geradoresadm teste …` (test tools that depend on an exact world position).
 - Long lists are paginated; suggestions (Tab) on command arguments.
 
 ## Commands
@@ -106,7 +107,7 @@ File: `mods/ImperiumHub_ImperiumGeradores/config.json`
 | `vitrine.altura` | `1.0` | Model height above the block |
 | `vitrine.alturaNome` | `2.1` | Floating name height |
 | `diasDeLog` | `14` | Days of local log kept |
-| `permitirTestes` | `false` | Enables `/geradoresadm teste` (lab only) |
+| `permitirTestes` | `false` | Enables `/geradoresadm teste` (testing only; keep `false` on a live server) |
 
 Each type's `loja` field is just a label shown in `/geradores precos` (where the block is sold). The defaults (`plebeu`, `militar`, `baixanobreza`, `clero`, `medianobreza`, `altanobreza`, `soberano`) are example names: replace them with your shops' names or leave them empty.
 
@@ -116,7 +117,7 @@ Data: `mods/ImperiumHub_ImperiumGeradores/dados/geradores.json` (registry; saved
 Reload: `/geradoresadm recarregar`.
 
 ## Settings panel (ImperiumCore 1.4+)
-ImperiumGeradores registers its config class in the ImperiumCore panel. With **ImperiumCore 1.4+**, every option in `config.json` can be edited from the **Kingdom Menu › Staff › Settings** screen (`/imperiumconfig`, permission `imperiumcore.config.editar`): each value is checked against the config class range, the previous file becomes `.bak`, the plugin reloads immediately and the change goes to the audit log. Structures (`tipos`, `categorias`, `niveis`, `limites.reaisDiaPorPermissao`) are shown read-only; the `permitirTestes` lab switch does not appear on the screen.
+ImperiumGeradores registers its config class in the ImperiumCore panel. With **ImperiumCore 1.4+**, every option in `config.json` can be edited from the **Kingdom Menu › Staff › Settings** screen (`/imperiumconfig`, permission `imperiumcore.config.editar`): each value is checked against the config class range, the previous file becomes `.bak`, the plugin reloads immediately and the change goes to the audit log. Structures (`tipos`, `categorias`, `niveis`, `limites.reaisDiaPorPermissao`) are shown read-only; the `permitirTestes` test switch does not appear on the screen.
 
 The plugin's permissions show up in the `/permissoes` catalog and in LuckPerms (`/lp tree imperiumgeradores`, web editor), with autocomplete via `/permissoes dar <grupo|jogador> <name> <Tab>`.
 
@@ -127,7 +128,15 @@ ImperiumGeradores works in two modes:
 - **Without a database (factory default):** everything is stored in JSON files in the plugin folder; the audit trail stays in the ImperiumCore local journal. All features work.
 - **With a MariaDB/MySQL database:** the plugin copies (mirrors) its data to the `geradores_espelho` table — useful for websites, dashboards and backups. What is mirrored: `gerador` (each placed generator: owner, level, stored items) and `dono_dia` (value sold per owner today). The **file remains the source of truth**: the game never depends on the database. Only changes are written; whatever disappears from the file is deleted from the database. Database down: the game keeps running and pending changes are resent automatically when it comes back.
 
-The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.json` exists with the connection details (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only; `"ligado": false` turns it off. The table is created with the `sql/espelho.sql` shipped with the source (adjust the database and user to your server). The startup log says whether the mirror is on.
+The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.json` exists with the connection details (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only; `"ligado": false` turns it off. The startup log says whether the mirror is on. The plugin does not create the table by itself; create it in your database:
+
+```sql
+CREATE TABLE IF NOT EXISTS geradores_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
 
 ## Compatibility and recommendations
 
@@ -196,6 +205,9 @@ Generators write to the **ImperiumCore central audit log** (append-only journal 
 **I don't use BetterShopAuction.** Everything works; set sell prices in `precosExtras` for the value caps to apply, or set `arquivoLoja` to empty.
 
 ## Version history
+- **1.2.5** (2026-12-23) — license notice (`LICENSE.txt`, pt/en) inside the jar; nothing changes in game.
+- **1.2.4** (2026-12-23) — staff summary, reload and info, the wallet refusal reason and the item's "Level N stored" line in the
+  reader's language (pt-BR or en-US).
 - **1.2.3** (2026-12-23) — options editable from the ImperiumCore 1.4+ settings panel.
 - **1.2.2** (2026-12-23) — three-state economy: only a refusal with a code (`RECUSADO:`) counts as "nothing left"; everything else stays pending for staff.
 - **1.2.1** (2026-12-23) — security review: unreadable `geradores.json` = locked mode; uncertain charges pending; staff requests never duplicate; real actor for screen buttons.
@@ -205,4 +217,4 @@ Generators write to the **ImperiumCore central audit log** (append-only journal 
 - **1.0.0** (2026-12-22) — first version: 18 generator types, stacking, upgrades and production caps.
 
 ## License
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

@@ -2,7 +2,7 @@
 
 # ImperiumTumulo — túmulo seguro com lápide ao morrer, sem perder nem duplicar itens
 
-> Versão 1.2.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Quando o jogador morre, os itens dele (inventário, barra, armadura, utilidades, ferramentas e mochila) vão para um **túmulo** com uma
@@ -69,7 +69,7 @@ mais do que ele — e usa o idioma do jogo de quem vê.
 | devolver | `/tumuloadm devolver <jogador> <n>` | Devolve os itens ao dono (online) | `imperiumtumulo.admin` | Chat |
 | remover | `/tumuloadm remover <jogador> <n>` | Apaga o túmulo | `imperiumtumulo.admin` | Chat |
 | vencer | `/tumuloadm vencer <jogador> <n>` | Vence o túmulo agora (segue `aoVencer`) | `imperiumtumulo.admin` | Chat |
-| teste | `/tumuloadm teste <x> <y> <z> [mundo]` | Cria um túmulo de teste pelo mesmo caminho da morte (só com `permitirTestes`, laboratório) | `imperiumtumulo.admin` | Chat |
+| teste | `/tumuloadm teste <x> <y> <z> [mundo]` | Cria um túmulo de teste pelo mesmo caminho da morte (só com `permitirTestes` ligado) | `imperiumtumulo.admin` | Chat |
 
 `[n]` = número da lista (sem número = o túmulo mais perto).
 
@@ -97,7 +97,7 @@ Arquivo: `mods/ImperiumHub_ImperiumTumulo/config.json`. Recarregar: `/tumuloadm 
 | `alturaMinima` | `0` | Abaixo disso conta como "caiu no vazio" (túmulo espiritual) |
 | `distanciaAbrir` | `6` | Distância para abrir/pegar por comando (2–32) |
 | `respeitarTerrenos` | `true` | Não põe lápide em terreno alheio do SimpleClaims |
-| `mundosSemTumulo` | `minijogos`, `aerowars_match_*` | Mundos onde a morte segue a regra normal do jogo (aceita `*`) |
+| `mundosSemTumulo` | vazio | Mundos onde a morte segue a regra normal do jogo (aceita `*`) |
 | `mundosEspirituais` | `instance-*` | Mundos temporários com túmulo espiritual (aceita `*`) |
 | `manterNaMorte` | vazio | Ids de itens que ficam no inventário (aceita `*`) |
 | `grupoAbre` | `true` | O grupo do dono (PartyPro ou SimpleClaims) abre durante a proteção |
@@ -106,9 +106,9 @@ Arquivo: `mods/ImperiumHub_ImperiumTumulo/config.json`. Recarregar: `/tumuloadm 
 | `casa.raioMarcar` | `4` | Raio para achar o baú ao marcar (1–8) |
 | `marcadorNoMapa` | `true` | Mostra os túmulos no mapa (só para quem pode abrir) |
 | `iconeMapa` | `Death.png` | Ícone do marcador no mapa |
-| `permitirTestes` | `false` | Libera `/tumuloadm teste` (só laboratório; deixe `false`) |
+| `permitirTestes` | `false` | Libera `/tumuloadm teste` (só para testar; deixe `false`) |
 
-Os nomes em `mundosSemTumulo` são exemplos: troque pelos nomes dos mundos de minijogo do seu servidor (ou deixe a lista vazia).
+`mundosSemTumulo` vem vazio: ponha os nomes dos mundos de minijogo do seu servidor (ex.: `minijogos`, `arena_*`).
 Dados: `dados/tumulos.json` (itens), `dados/casas.json`, `dados/estatisticas.json`, `dados/tumulos.log`. Se o `tumulos.json` estiver
 ilegível, o plugin não grava por cima. Textos: `idiomas/pt-BR.lang` e `idiomas/en-US.lang`.
 
@@ -163,7 +163,7 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 
 ## Instalação
 1. Pare o servidor.
-2. Coloque `ImperiumCore` e `ImperiumTumulo-1.2.2.jar` em `mods/`.
+2. Coloque `ImperiumCore` e `ImperiumTumulo-1.2.3.jar` em `mods/`.
 3. Suba o servidor; o `config.json` é criado em `mods/ImperiumHub_ImperiumTumulo/`.
 4. Dê `imperiumtumulo.casa` ao VIP e `imperiumtumulo.admin` à equipe.
 5. Ajuste `mundosSemTumulo` com os mundos de minijogo do seu servidor, pela tela de Configurações (Core 1.4+) ou no `config.json` +
@@ -215,10 +215,10 @@ pode perder o que recebeu (nunca ganhar em dobro — o conteúdo fica na auditor
 - **O túmulo diz "em conferência".** Uma retirada foi interrompida por uma queda; a equipe decide em `/auditoria` › Operações.
 
 ## Histórico de versões
-- **1.2.3** (23/12/2026) — `mundosSemTumulo` vazio de fábrica e descrição sem o nome do servidor de origem.
+- **1.2.3** (23/12/2026) — `mundosSemTumulo` vem vazio de fábrica (cada servidor põe os seus mundos de minijogo).
 - **1.2.2** — opções editáveis no painel de configurações do ImperiumCore 1.4+.
 - **1.2.1** — revisão de segurança: falha depois de criar o túmulo nunca derruba itens de novo; a janela não leva a culpa do que o
-  sistema tirou; pedidos da equipe entregam uma vez só; teste só no laboratório (`permitirTestes`).
+  sistema tirou; pedidos da equipe entregam uma vez só; teste só com `permitirTestes`.
 - **1.2.0** — auditoria central do ImperiumCore, pegar/devolver/baú de casa como operação única, modo seguro, log técnico e idioma por
   jogador também no chat e no mapa.
 - **1.1.0** — telas do jogador e painel da equipe, entrada no Menu do Reino, textos pt-BR e en-US.
@@ -226,5 +226,4 @@ pode perder o que recebeu (nunca ganhar em dobro — o conteúdo fica na auditor
 - **1.0.0** — primeira versão.
 
 ## Licença
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou
-redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

@@ -1,8 +1,10 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumArmazem — virtual clan storage, with screen, search and selling
 
-> Version 1.2.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 The Storage is a **core** (a special block) that the clan owner places in the clan's claim (SimpleClaims). It keeps items in a **virtual
@@ -65,7 +67,7 @@ and never grants more than the commands.
 | abrir | `/armazemadm abrir <target>` | Opens another clan's storage | `imperiumarmazem.admin` | Screen |
 | nivel | `/armazemadm nivel <target> <level>` | Sets the level | `imperiumarmazem.admin` | Chat |
 | dar | `/armazemadm dar <nick>` | Gives a core to a clan owner | `imperiumarmazem.admin` | Chat |
-| teste | `/armazemadm teste <action> <args>` | Test tools (only with `permitirTestes`, lab use) | `imperiumarmazem.admin` | Chat |
+| teste | `/armazemadm teste <action> <args>` | Test tools (only with `permitirTestes`) | `imperiumarmazem.admin` | Chat |
 
 ## Permissions
 | Node | Who should have it | What it grants |
@@ -105,7 +107,7 @@ File: `mods/ImperiumHub_ImperiumArmazem/config.json`. Reload: `/armazemadm recar
 | `segundosGravar` | `10` | Storage save interval (2–300; takes effect on restart) |
 | `diasDeLog` | `30` | Days of journal kept (1–180) |
 | `msEntreAcoes` | `150` | Minimum wait between screen clicks, in ms |
-| `permitirTestes` | `false` | Enables `/armazemadm teste` (lab only; keep `false`) |
+| `permitirTestes` | `false` | Enables `/armazemadm teste` (testing only; keep `false` on a live server) |
 
 `bausIgnorados` ships with the id of a shop chest from another Imperium plugin (ImperiumMercador), which sells on its own; without that
 plugin the entry does nothing — replace it or add the chests that should never be pulled on your server.
@@ -159,14 +161,14 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 - **BetterShopAuction** — sell prices (without it, only `venda.precosExtras`).
 - **LuckPerms** — level and VIP permissions, with node autocomplete.
 - **ImperiumVip** — knows whether the owner has VIP while offline.
-- **EssentialsPlus** — used only by the lab test tools.
+- **EssentialsPlus** — used only by the test tools (`permitirTestes`).
 
 **Recommended**
 - **ImperiumTerreno** (advanced options for the same claim) · **ImperiumMercador**.
 
 ## Installation
 1. Stop the server.
-2. Put `ImperiumCore`, `SimpleClaims` and `ImperiumArmazem-1.2.1.jar` in `mods/`.
+2. Put `ImperiumCore`, `SimpleClaims` and `ImperiumArmazem-1.2.3.jar` in `mods/`.
 3. (Recommended) Install VaultUnlocked and an economy (ImperiumEssentials works), BetterShopAuction and LuckPerms.
 4. Start the server; `config.json` is created in `mods/ImperiumHub_ImperiumArmazem/`.
 5. Adapt the levels to your server's ranks (see "Default rank classes"), give `imperiumarmazem.vip` to VIPs and
@@ -187,7 +189,7 @@ Menu › Staff):
 - **Money:** `dinheiro.armazem.comprar`, `dinheiro.armazem.nivel` and `dinheiro.armazem.vender`, with amount, wallet before and after and
   the reason for each refusal.
 - **Items:** `item.armazem.guardar`, `item.armazem.retirar`, `bau.armazem.puxar` (what left which chests), `item.armazem.nucleo`.
-- **Staff:** opening the panel, opening/viewing another clan's storage, reload, giving a storage, changing level, lab tests and
+- **Staff:** opening the panel, opening/viewing another clan's storage, reload, giving a storage, changing level, tests and
   configuration changes through the Core panel.
 
 **Nothing twice:** buying the core, upgrading, selling, taking out and staff actions that create value are Core single-use operations, on
@@ -214,6 +216,9 @@ can leave a difference (taking out saves the stock before delivering, so the ris
 - **I can't upgrade.** You're missing the level's permission (`niveis[].permissao`) or money; see the requirement on the Levels tab.
 
 ## Version history
+- **1.2.3** (12/23/2026) — license notice (`LICENSE.txt`, pt/en) inside the jar; nothing changes in game.
+- **1.2.2** — the wallet refusal reason (insufficient balance, economy unavailable, refused) is shown in the language of whoever buys or
+  upgrades.
 - **1.2.1** — options editable in the ImperiumCore 1.4+ settings panel.
 - **1.2.0** — ImperiumCore central audit, single-use operations for charges, sales, withdrawals and staff actions, safe mode, per-player
   language and fully revised English.
@@ -222,5 +227,4 @@ can leave a difference (taking out saves the stock before delivering, so the ris
 - **1.0.0** — first version: core, virtual stock, levels, chest pulling and selling.
 
 ## License
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin,
-modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

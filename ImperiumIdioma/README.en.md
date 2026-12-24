@@ -2,7 +2,7 @@
 
 # ImperiumIdioma — server console and fixed messages in Portuguese
 
-> Version 1.1.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.1.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 
@@ -64,7 +64,7 @@ It uses no database and no files: everything happens in memory. There is no "wit
 ## Installation
 
 1. Stop the server.
-2. Copy `ImperiumIdioma-1.1.1.jar` into the `mods/` folder.
+2. Copy `ImperiumIdioma-1.1.2.jar` into the `mods/` folder.
 3. Start the server and check the log for the lines "Console em português" and "Texto fixo do servidor em português".
 
 ## How to translate
@@ -89,11 +89,10 @@ The plugin performs no player actions, so it writes no audit entries. In the ser
 
 ## Version history
 
-- **1.1.2** (23/12/2026) — description without the original server's name.
+- **1.1.2** (12/23/2026) — plugin description revised; nothing changes in how it works.
 - **1.1.1** — bilingual Imperium plugins keep their own English (not overwritten by pt-BR).
 - **1.1.0** — translation of the server's fixed text (command help, examples, argument errors) in console and chat; "Dobro" → "Decimal" fix.
 - **1.0.0** — console in Portuguese: pt-BR copied over en-US in memory, re-applied at boot and when messages change.
 
 ## License
-
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

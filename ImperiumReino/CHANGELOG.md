@@ -1,24 +1,30 @@
 # Changelog — ImperiumReino
 
-## 1.0.3 — Português
+## 1.1.0 — Português
 - Primeira versão pública.
-- Hologramas com dados ao vivo (online, mais ricos, ranks, tempo jogado), nunca gravados no mundo.
-- Guia do Reino (`/menu`, `/reino`) em tela própria, com abas e botões configuráveis; botão sem permissão ou de plugin ausente some sozinho.
-- Teleporte próprio para destinos do config, com espera entre usos.
-- Editor de hologramas em jogo (`/holograma`) com diagnóstico de linhas órfãs.
-- `config.json` e `hologramas.json` editáveis pela tela de Configurações do ImperiumCore 1.4+.
-- Aparece no Menu do Reino do ImperiumEssentials (Outros mods › Guia do Reino).
+- Chegada ao Reino: título, som e mensagem na 1ª entrada, Carta do Rei aberta sozinha e título "CAPITAL DO REINO" na 1ª visita à
+  Capital (uma vez por jogador).
+- Capital viva: partículas fixas em pontos escolhidos, só com jogador por perto.
+- Hologramas coloridos com dados ao vivo (online, hora, mais ricos, ranks, tempo jogado) e o mural da coroação (Top do Reino e último
+  coroado, com o ImperiumTempo 1.3.0+), nunca gravados no mundo.
+- Guia do Reino (`/menu`) com abas e botões configuráveis, teleporte próprio e permissão por botão e destino.
+- Editor de hologramas em jogo (`/holograma`) e limpeza de linhas órfãs.
+- Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; sem banco de dados.
 
-## 1.0.3 — English
+## 1.1.0 — English
 - First public release.
-- Live-data holograms (online, richest, ranks, playtime), never saved in the world.
-- Realm Guide (`/menu`, `/reino`) on its own screen, with configurable tabs and buttons; buttons without permission or from a missing plugin hide themselves.
-- Built-in teleport to config destinations, with a cooldown.
-- In-game hologram editor (`/holograma`) with orphan line diagnostics.
-- `config.json` and `hologramas.json` editable from the ImperiumCore 1.4+ Settings screen.
-- Shows up in the ImperiumEssentials Realm Menu (Other mods › Realm guide).
+- Kingdom Arrival: title, sound and message on first join, the King's Letter opening on its own and a "KINGDOM CAPITAL" title on the
+  first Capital visit (once per player).
+- Living Capital: fixed particles at chosen spots, only with a player nearby.
+- Colored holograms with live data (online, time, richest, ranks, playtime) and the coronation wall (Kingdom Top and last crowned player,
+  with ImperiumTempo 1.3.0+), never saved in the world.
+- Kingdom Guide (`/menu`) with configurable tabs and buttons, built-in teleport and per-button and per-destination permissions.
+- In-game hologram editor (`/holograma`) and orphan line cleanup.
+- Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; no database.
 
 ### Versões anteriores / Previous versions
+- 1.0.5 — textos e padrões neutros / neutral default texts and values.
+- 1.0.3 — painel de configurações do ImperiumCore 1.4+ / ImperiumCore 1.4+ settings panel.
 - 1.0.2 — ranking de riqueza pela economia do ImperiumEssentials / wealth ranking from the ImperiumEssentials economy.
-- 1.0.1 — botões padrão de Arena PvP, Temporada e Gincana / default PvP Arena, Season and Gymkhana buttons.
-- 1.0.0 — primeira versão (uso interno) / first version (internal use).
+- 1.0.1 — botões de Arena PvP, Temporada e Gincana / PvP Arena, Season and Gymkhana buttons.
+- 1.0.0 — primeira versão / first version.

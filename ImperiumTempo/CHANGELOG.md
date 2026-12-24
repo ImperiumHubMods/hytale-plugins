@@ -1,27 +1,32 @@
 # Changelog — ImperiumTempo
 
-## 1.2.1 — Português
+## 1.3.0 — Português
 - Primeira versão pública.
-- Ranking de tempo **ativo** (AFK não conta) por dia, semana e mês, mais o total.
-- Pódio premiado ao fechar cada período (dinheiro, chaves, comandos) com mínimo de minutos e tetos; prêmio guardado para quem está offline.
-- Nada pago em dobro: cada prêmio é uma operação única da auditoria do ImperiumCore, com modo seguro.
-- Mural dos Campeões com contador de vitórias.
-- Tela própria com abas e painel de ADM; entrada no Menu do Reino do ImperiumEssentials.
-- pt-BR e en-US completos, no idioma de cada jogador.
-- `config.json` editável pela tela de Configurações do ImperiumCore 1.4+; cópia opcional em banco MariaDB/MySQL.
+- Ranking de tempo ativo (AFK não conta) por dia, semana, mês e total, com pódio premiado e Mural dos Campeões.
+- Coroação semanal / Top do Reino: rankings de tempo online, tempo ativo, missões concluídas e criaturas derrotadas, pontos por
+  posição, cerimônia (anúncio, título e som para todos) e prêmios para o pódio.
+- Prêmios em dinheiro, chaves e comandos, com tetos; prêmio guardado para quem está offline.
+- Nada pago em dobro: cada lugar do pódio e da coroação é operação única, com a classificação gravada antes; auditoria central e modo
+  seguro.
+- Tela `/tempo` com abas (inclusive Top do Reino) e painel da equipe; entrada opcional no Menu do Reino do ImperiumEssentials.
+- Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; banco de dados opcional
+  (`banco.ligado`, desligado de fábrica).
 
-## 1.2.1 — English
+## 1.3.0 — English
 - First public release.
-- **Active** playtime ranking (AFK doesn't count) by day, week and month, plus all-time.
-- Podium rewarded when each period closes (money, keys, commands) with minimum minutes and caps; rewards stored for offline players.
-- Never paid twice: each reward is an ImperiumCore audit single operation, with safe mode.
-- Champions Wall with a win counter.
-- Own tabbed screen and admin panel; entry in the ImperiumEssentials Realm Menu.
-- Complete pt-BR and en-US, in each player's language.
-- `config.json` editable from the ImperiumCore 1.4+ Settings screen; optional MariaDB/MySQL copy.
+- Active playtime ranking (AFK doesn't count) by day, week, month and total, with a rewarded podium and a Champions Wall.
+- Weekly coronation / Kingdom Top: online time, active time, missions completed and creatures defeated rankings, points per position,
+  ceremony (announcement, title and sound for everyone) and podium rewards.
+- Money, key and command rewards, with caps; rewards kept for offline players.
+- Nothing paid twice: each podium and coronation place is a single-use operation, with the standings saved first; central audit and
+  safe mode.
+- `/tempo` tabbed screen (including Kingdom Top) and staff panel; optional ImperiumEssentials Realm Menu entry.
+- Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; optional database (`banco.ligado`, off by default).
 
 ### Versões anteriores / Previous versions
-- 1.2.0 — auditoria central, operação única, modo seguro, idioma por jogador / central audit, single operation, safe mode, per-player language.
+- 1.2.3 — banco opcional (`banco.ligado`) / optional database (`banco.ligado`).
+- 1.2.1 — painel de configurações do ImperiumCore 1.4+ / ImperiumCore 1.4+ settings panel.
+- 1.2.0 — auditoria central, operação única, modo seguro, idioma por jogador / central audit, single-use operation, safe mode, per-player language.
 - 1.1.0 — telas no molde padrão e painel de ADM / standard-template screens and admin panel.
 - 1.0.1 — correção das chaves de texto do `/tempo top` / fixed `/tempo top` text keys.
-- 1.0.0 — primeira versão (uso interno) / first version (internal use).
+- 1.0.0 — primeira versão / first version.

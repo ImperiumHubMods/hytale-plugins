@@ -1,7 +1,10 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumLive — automatic camera for live streams
-> Version 1.0.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+
+> Version 1.0.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumLive turns a staff account into a streaming camera. When turned on, the account enters Hytale's native spectator mode (the same one used by `/spectate`), becomes invisible to players and follows a randomly picked player in third person. Every interval (60 s by default) the camera switches to another player, if there is one.
@@ -96,7 +99,17 @@ ImperiumLive works in two modes:
 - **Without a database (factory default):** everything is stored in JSON files in the plugin folder. All features work.
 - **With a MariaDB/MySQL database:** with **ImperiumCore 1.2.1+**, the plugin copies (mirrors) its data to the `live_espelho` table — useful for websites, dashboards and backups. The **file remains the source of truth**: the game never depends on the database. What is mirrored: `sessao` (active live session and return spot) and `nao_filmar` (who asked for privacy). Only changes are written; whatever disappears from the file is deleted from the database. Database down: the game keeps running and pending changes are resent automatically when it comes back.
 
-The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.json` exists with the connection details (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only; `"ligado": false` turns it off. The table is created with the `sql/espelho.sql` shipped with the source (adjust the database and user to your server). The startup log says whether the mirror is on.
+The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.json` exists with the connection details (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only. The plugin does not create the table: create it in your database with this schema:
+
+```sql
+CREATE TABLE IF NOT EXISTS live_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+To disable: `"ligado": false` in `espelho.json` (or delete the file). The startup log says whether the mirror is on.
 
 ## Compatibility and recommendations
 
@@ -124,8 +137,8 @@ The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.
 - Texts live in `mods/ImperiumHub_ImperiumLive/idiomas/<language>.lang` (copied from the jar on first start; editable). The `cmd.*` and `arg.*` keys are also the in-game command descriptions.
 - The message language is the server's, chosen with `idioma` in the config.
 - For a new language, create `idiomas/<code>.lang` (e.g. `es-ES.lang`) in the same folder; missing keys fall back to the default. With ImperiumCore 1.3+, `/imperiumcore idioma exportar` generates the template with every key and `/imperiumcore idioma conferir` points out missing or extra keys.
-- **Note:** in version 1.0.2 the `en-US.lang` file shipped in the jar still contains the Portuguese texts. To use English, translate the `idiomas/en-US.lang` copy and set `"idioma": "en-US"`.
-- The subtitle shown on the camera's screen (key `hud.sub`) ships with the author's server name and address: change that key in your `idiomas/<language>.lang` (e.g. to your server's name) and run `/live recarregar`.
+- **Note:** in version 1.0.3 the `en-US.lang` file shipped in the jar still contains the Portuguese texts. To use English, translate the `idiomas/en-US.lang` copy and set `"idioma": "en-US"`.
+- The subtitle shown on the camera's screen (key `hud.sub`) ships as "Live broadcast": to show your server's name, change that key in your `idiomas/<language>.lang` and run `/live recarregar`.
 
 ## Audit and logs
 - The server log records startup (interval, tour type, saved sessions, how many players asked for privacy), every tour point marked (who, world and position), point clearing, every reload and errors with their cause.
@@ -146,10 +159,10 @@ The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.
 **I removed the plugin with the live mode on and the account stayed in spectator.** Turn the live mode off before removing the plugin; if you already removed it, leave spectator mode with the game's own `/spectate`.
 
 ## Version history
-- **1.0.3** (23/12/2026) — neutral texts and defaults (no name, website or store of the original server — yours goes in the config and in `idiomas/`).
+- **1.0.3** (2026-12-23) — neutral camera subtitle (`hud.sub`) by default: "Live broadcast" (your server's name goes in `idiomas/`).
 - **1.0.2** (2026-12-23) — options editable from the ImperiumCore 1.4+ settings panel.
 - **1.0.1** (2026-12-22) — optional data mirror to a MariaDB/MySQL database (ImperiumCore 1.2.1+).
 - **1.0.0** (2026-12-22) — first version: native spectator camera, automatic switching, cinematic tour, per-player privacy.
 
 ## License
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

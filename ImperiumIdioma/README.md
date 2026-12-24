@@ -2,7 +2,7 @@
 
 # ImperiumIdioma — console e mensagens fixas do servidor em português
 
-> Versão 1.1.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.1.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 
@@ -64,7 +64,7 @@ Não usa banco de dados nem arquivos: tudo acontece em memória. Não há modo "
 ## Instalação
 
 1. Pare o servidor.
-2. Copie `ImperiumIdioma-1.1.1.jar` para a pasta `mods/`.
+2. Copie `ImperiumIdioma-1.1.2.jar` para a pasta `mods/`.
 3. Suba o servidor e confira no log as linhas "Console em português" e "Texto fixo do servidor em português".
 
 ## Como traduzir
@@ -89,11 +89,10 @@ O plugin não executa ações de jogador, por isso não grava auditoria. No log 
 
 ## Histórico de versões
 
-- **1.1.2** (23/12/2026) — descrição sem o nome do servidor de origem.
+- **1.1.2** (23/12/2026) — descrição do plugin revisada; nada muda no funcionamento.
 - **1.1.1** — plugins Imperium bilíngues mantêm o próprio inglês (não são sobrescritos pelo pt-BR).
 - **1.1.0** — tradução do texto fixo do servidor (ajuda de comando, exemplos, erros de argumento) no console e no chat; correção de "Dobro" → "Decimal".
 - **1.0.0** — console em português: pt-BR copiado por cima do en-US em memória, reaplicado no boot e quando as mensagens mudam.
 
 ## Licença
-
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

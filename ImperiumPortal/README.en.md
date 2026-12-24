@@ -2,7 +2,7 @@
 
 # ImperiumPortal — safe level-based random travel and a protected capital
 
-> Version 1.2.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 
@@ -87,7 +87,7 @@ File: `mods/ImperiumHub_ImperiumPortal/config.json`. Reload: `/portaladm recarre
 | Key | Default | What it does |
 |---|---|---|
 | `idioma` | `pt-BR` | Default language |
-| `permitirTestes` | `false` | Enables `provas` and `templo` (lab only) |
+| `permitirTestes` | `false` | Enables `provas` and `templo` (testing only; keep `false`) |
 | `prefixo` | `&#7FD4FF[Portal do Reino] &r` | Chat prefix |
 | `mundoDestino` | `default` | Open world RTP takes players to |
 | `mundoCapital` | `reino` | Capital world — **set your capital's world name** |
@@ -155,8 +155,17 @@ Without Core 1.4, edit `config.json` and run `/portaladm recarregar`.
 
 - **No database (factory default):** everything works with files only (`esperas.json`). Nothing connects.
 - **With a MariaDB/MySQL database:** ImperiumCore keeps a **copy** (mirror) of each player's `/rtp` cooldown end in the `portal_espelho` table, for a website or dashboard. The file stays the source of truth; a database outage never affects the game.
-- How to enable: create `mods/ImperiumHub_ImperiumCore/espelho.json` with `ligado`, `segundos` and `banco` (`host`, `porta`, `base`, `usuario`, `senha`), and the table with `sql/espelho.sql` from the source (adjust database and user). Without that file, Core uses ImperiumPonte's database if installed; with neither, data stays on disk only.
-- To turn it off even with ImperiumPonte installed: `"ligado": false` in Core's `espelho.json`.
+- How to enable: create `mods/ImperiumHub_ImperiumCore/espelho.json` with `"ligado": true`, `"segundos"` and a `"banco"` block (`host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only. The plugin does not create the table: create it in your database with this schema:
+
+```sql
+CREATE TABLE IF NOT EXISTS portal_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+- To disable: `"ligado": false` in `espelho.json` (or delete the file). The startup log says whether the mirror is on.
 
 ## Compatibility and recommendations
 
@@ -179,7 +188,7 @@ Without Core 1.4, edit `config.json` and run `/portaladm recarregar`.
 ## Installation
 
 1. Stop the server.
-2. Put `ImperiumCore` and `ImperiumPortal-1.2.1.jar` in `mods/`; install SimpleClaims (and RPGLeveling if you want level zones).
+2. Put `ImperiumCore` and `ImperiumPortal-1.2.3.jar` in `mods/`; install SimpleClaims (and RPGLeveling if you want level zones).
 3. Disable EssentialsPlus `/rtp` if it is installed.
 4. Start the server and follow **Adapting it to your map** (center, forbidden areas, capital and portal).
 5. `/portaladm recarregar` and `/portaladm testar 1 5`.
@@ -188,14 +197,14 @@ Without Core 1.4, edit `config.json` and run `/portaladm recarregar`.
 
 - Texts live in `Server/Languages/pt-BR/imperiumportal.lang` (default) and `en-US/imperiumportal.lang` (full English), as `key = text` with `{{name}}` markers — keep the markers.
 - On first start the plugin copies them to `mods/ImperiumHub_ImperiumPortal/idiomas/`; edit the copy and run `/portaladm recarregar`. Missing keys come from the original.
-- Screens and messages follow the viewer's game language (pt → pt-BR, en → en-US). The protected-capital message (`capital.mensagemNegado`) is config text: translate it there.
+- Screens and messages follow the viewer's game language (pt → pt-BR, en → en-US). The protected-capital message also follows the reader's language while `capital.mensagemNegado` keeps its factory text; if you change it in the config, your text is used for everyone. Replies from `/portaladm testar`, `simular` and `zonas` also follow the language of whoever runs them.
 - New languages (es-ES, fr-FR…) without recompiling, through ImperiumCore: `/imperiumcore idioma exportar ImperiumPortal` → copy to `idiomas/<code>.lang`, translate and check with `/imperiumcore idioma conferir ImperiumPortal <code>`.
 
 ## Audit and logs
 
 With ImperiumCore 1.3.3+, every effect of the plugin goes to the **central audit** (append-only with a hash chain; browse with `/auditoria`, Realm Menu › Staff):
 - **Teleports:** `/rtp` and the capital portal, with **origin** and **destination** (world x,y,z), zone, level, cooldown and protection; every refusal with its reason (cooldown, combat, zone above level, blocked world, no safe spot, cancelled…).
-- **Staff:** reload, panel opened, portal box changed (old → new), capital NPC moved, lab tests.
+- **Staff:** reload, panel opened, portal box changed (old → new), capital NPC moved, tests (`provas`, `templo`).
 - **System:** NPC removed from the temple, capital NPCs created/replaced, watchdog reloading the capital, block denied in the capital (at most 1 entry per player every 2 s).
 - **No money, no items:** the plugin never charges or delivers anything; Core safe mode does not block travel (status shows it).
 - **Technical log:** `mods/ImperiumHub_ImperiumCore/logs/ImperiumPortal/YYYY-MM-DD.jsonl`; `viagens.log` and `testes-rtp.log` remain human-readable.
@@ -217,6 +226,8 @@ With ImperiumCore 1.3.3+, every effect of the plugin goes to the **central audit
 
 ## Version history
 
+- **1.2.3** (2026-12-23) — release build (no behaviour change).
+- **1.2.2** (2026-12-23) — protected-capital message and replies from `/portaladm testar`, `simular` and `zonas` in the reader's language (pt-BR/en-US).
 - **1.2.1** (2026-12-23) — config editable in the ImperiumCore 1.4+ admin panel (Realm Menu › Staff › Settings), with range checks, `.bak` and reload.
 - **1.2.0** (2026-12-23) — central audit (teleports with origin and destination, refusals, staff and system actions), technical log, per-player language, atomic cooldown saving.
 - **1.1.0** (2026-12-22/23) — player and staff screens, Realm Menu, argument suggestions, pt-BR and en-US.
@@ -225,5 +236,4 @@ With ImperiumCore 1.3.3+, every effect of the plugin goes to the **central audit
 - **1.0.0** — first version.
 
 ## License
-
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

@@ -1,7 +1,8 @@
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumFrascos — experience flasks for MMOSkillTree
-> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+
+> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Hytale has no "spendable" XP bar. ImperiumFrascos uses the per-skill XP of the **MMOSkillTree** mod (Mining, Swords, Smithing, Building…) and lets players **store XP from one skill in a flask and pour it into another**. Someone who levelled Building by accident, for example, can move part of it to Swords.
@@ -97,7 +98,15 @@ ImperiumFrascos works in two modes:
 - **Without a database (factory default):** everything is stored in JSON files in the plugin folder; the audit trail stays in the ImperiumCore local journal. All features work.
 - **With a MariaDB/MySQL database:** the plugin copies (mirrors) each player's flask (stored XP and counters, type `frasco`) to the `frascos_espelho` table — useful for websites, dashboards and backups. The **file remains the source of truth**: the game never depends on the database. Only changes are written; whatever disappears from the file is deleted from the database. Database down: the game keeps running and pending changes are resent automatically when it comes back.
 
-The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.json` exists with the connection details (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only; `"ligado": false` turns it off. The table is created with the `sql/espelho.sql` shipped with the source (adjust the database and user to your server). The startup log says whether the mirror is on.
+The mirror **only turns on** if the file `mods/ImperiumHub_ImperiumCore/espelho.json` exists with the connection details (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only; `"ligado": false` turns it off. The startup log says whether the mirror is on. The plugin does not create the table by itself; create it in your database:
+
+```sql
+CREATE TABLE IF NOT EXISTS frascos_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
 
 ## Compatibility and recommendations
 
@@ -168,6 +177,7 @@ Flasks write to the **ImperiumCore central audit log** (append-only journal with
 **How do I uninstall without losing players' XP?** Stored XP lives in `frascos.json`; use `/frascosadm ver <nick>` to see how much each player has before removing the jar.
 
 ## Version history
+- **1.2.4** (2026-12-23) — license notice (`LICENSE.txt`, pt/en) inside the jar; nothing changes in game.
 - **1.2.3** (2026-12-23) — options editable from the ImperiumCore 1.4+ settings panel.
 - **1.2.2** (2026-12-23) — three-state economy: only a refusal with a code (`RECUSADO:`) counts as "nothing left"; everything else stays pending for staff.
 - **1.2.1** (2026-12-23) — security review: uncertain charges and refunds stay pending, staff requests never duplicate, real actor for screen buttons.
@@ -177,4 +187,4 @@ Flasks write to the **ImperiumCore central audit log** (append-only journal with
 - **1.0.0** (2026-12-22) — first version: fill and pour with preview, cost, evaporation, capacity and daily limit.
 
 ## License
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

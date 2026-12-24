@@ -1,8 +1,10 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumTesouros — extra treasures in the natural chests of structures and dungeons
 
-> Version 1.2.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Adds **extra treasures** to the world's natural chests — base-game structures, dungeons (YUNG's HyDungeons, MajorDungeons, Endgame) and portals. The **first player to open** a natural chest gets a chance at a bonus: money, crate keys, items or a "treasure kit" (one armor piece, sword or pickaxe of copper, iron, thorium, cobalt or adamantite — and the ultra-rare full legendary set). The game's normal loot stays the same; the treasure **adds** to it.
@@ -81,11 +83,12 @@ File: `mods/ImperiumHub_ImperiumTesouros/config.json`
 | `diasValidade` | `90` | Days an annotated chest waits for its 1st opening |
 | `maxAnotados` | `300000` | Cap of annotated chests |
 | `eventoNoSite` | `true` | Rare-find event for a website feed (only acts with a database) |
-| `banco` | empty | Optional MariaDB/MySQL connection, for the event only — see "Database" |
-| `usarBancoDaPonte` | `true` | With `banco` empty, uses the connection from ImperiumPonte's config, if it exists |
-| `permitirTestes` | `false` | Enables `simular`, `anotar`, `gerarbau`, `carregar` (lab only) |
+| `banco.ligado` | `false` | Turns the optional database on (see "Database") |
+| `banco` | empty | Optional MariaDB/MySQL connection (`host`, `porta`, `base`, `usuario`, `senha`), for the event only |
+| `usarBancoDaPonte` | `true` | With `banco` empty, reuses a shared connection from another ImperiumHub plugin, if any; without one, nothing changes |
+| `permitirTestes` | `false` | Enables `simular`, `anotar`, `gerarbau`, `carregar` (testing only; keep `false`) |
 
-The default money values (150 to 2500 per chest, daily caps) and the `comum/rara/epica/lendaria` keys came from the author's server — tune them to your economy and to the crates you created in Better LootBox.
+The default money values (150 to 2500 per chest, daily caps) and the `comum/rara/epica/lendaria` keys are only a starting point — tune them to your economy and to the crates you created in Better LootBox.
 
 Data: `dados/baus-anotados.txt`, `dados/baus-pessoais.txt`, `dados/limites.json`, `dados/operacoes.json` and `tesouros.log`. Reload: `/tesourosadm recarregar`.
 
@@ -95,31 +98,44 @@ With **ImperiumCore 1.4+**, every option in `config.json` can be edited from the
 Without Core 1.4, edit `config.json` and run `/tesourosadm recarregar`.
 
 ## Database (optional)
-- **No database (files only):** everything works — draws, rewards, limits, screens, in-game announcement and audit. The files in `dados/` are the source of truth.
-- **With a MariaDB/MySQL database**, there are two independent copies, both only for a website to read:
-  - **Rare-find event** (`eventoNoSite`): announced finds go to ImperiumPonte's event table (website feed).
-  - **Mirror** (ImperiumCore 1.2.1+): table `tesouros_espelho` with daily limits per player and per server (annotated chests are left out on purpose). Only changes are written; if the database is down, pending data is resent when it comes back. The connection comes from `mods/ImperiumHub_ImperiumCore/espelho.json`; `"ligado": false` turns it off.
-- **Factory default in this version:** `banco` empty, `usarBancoDaPonte: true`, `eventoNoSite: true`. On a server without ImperiumPonte and without `espelho.json` there is **no database** (files only). **If ImperiumPonte is installed with a filled connection, the event starts using it by itself.** To never use a database: `eventoNoSite: false` and `"ligado": false` in the Core's `espelho.json`.
-- The mirror table must be created first with the author's `espelho.sql` script (adjust database name and user to your server).
+The plugin works in two modes, chosen in `config.json` with the `banco.ligado` key:
+- **No database — `"banco": { "ligado": false }` (factory default):** everything works with the `dados/` files only: draws, rewards,
+  limits, screens, in-game announcement, single-use operations and audit (ImperiumCore local journal). Nothing tries to connect.
+- **With a database — `"ligado": true` and the connection filled in `banco` (`host`, `porta`, `base`, `usuario`, `senha`):** on top of
+  all that, every announced rare find (with `eventoNoSite: true`) is also written to the MariaDB/MySQL database, for a website or panel
+  to show. The event goes to the `ponte_evento` table (columns `tipo`, `uuid`, `nick`, `dados`, `publico`; type `TESOURO`). The plugin
+  **does not create** that table: if it doesn't exist, a warning is logged once and rare finds stay in the in-game announcement only.
+  The files remain the source of truth; database down = the game goes on and the event is retried.
+- **Upgrading from an older version:** without the key in `config.json`, the plugin decides once at startup — on if there was already a
+  connection, off otherwise — and writes the value to the file. Nothing changes for existing users.
+- The connection lives only in the file: the Settings screen hides the whole `banco` block (it has a password).
 
-## Without a database / with a database (`banco.ligado`)
-> (Applies from the upcoming version listed first in the Version history.)
-- **No database — `"banco": { "ligado": false }` (factory default):** everything works with the plugin folder files only: data, screens, rankings, single operations and audit (ImperiumCore local journal). Nothing tries to connect.
-- **With a database — `"ligado": true`:** treasure events (rare finds) also go to a MariaDB/MySQL database (for a website or panel). Use this plugin's own `banco` connection or leave it empty with `usarBancoDaPonte = true` to use ImperiumPonte's (if that one says `ligado: false`, it is not used). The file stays the source of truth; database down = the game goes on and pending writes are resent.
-- **Upgrading from an older version:** without the key in `config.json`, the plugin decides once at startup — on if there was already a connection (here or in Ponte), off otherwise — and writes the value to the file. Nothing changes for existing users.
-- The key lives only in the file (the panel's Settings screen hides the whole connection, which has a password).
+**Limits mirror (independent of `banco.ligado`):** ImperiumCore can copy the daily limits (per player and per server) to the
+`tesouros_espelho` table; annotated chests are left out on purpose. Only changes are written; database down → pending data is resent when
+it comes back. To enable it, create `mods/ImperiumHub_ImperiumCore/espelho.json` with `"ligado": true`, `"segundos"` and a `"banco"` block
+(`host`, `porta`, `base`, `usuario`, `senha`). Without that file, data stays on disk only. The plugin does not create the table: create it
+with this schema:
+
+```sql
+CREATE TABLE IF NOT EXISTS tesouros_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+To disable the mirror: `"ligado": false` in `espelho.json` (or delete the file). The startup log says whether the mirror is on.
 
 ## Compatibility and recommendations
 
 **Requirements (mandatory)**
 - Hytale `>=0.8.0 <0.9.0` (tested on 0.8.3) · Java 25.
-- **ImperiumCore 1.3.3+** (1.4+ for the Settings screen).
+- **ImperiumCore 1.4.3+** (optional database and Settings screen).
 
 **Integrates with (optional — works without them)**
 - **ImperiumEssentials 1.4.2+** — pays `dinheiro:` rewards with operation proof (`money add … op=`); with it, the plugin shows up in the Realm Menu (Adventure and events › Realm Treasures) and the screen gets **Back to menu**. Without it, `/money` doesn't run and the money treasure isn't paid (never twice).
 - **Better LootBox** — `chave:` rewards (`comandoChave`).
 - **YUNG's HyDungeons, MajorDungeons, Endgame&QoL** — dungeon chests fall into the `masmorras` region; Endgame "shared loot" personal chests count once per player.
-- **ImperiumPonte** — reuses its database connection for the website event.
 - **EssentialsPlus** — coexists (load-order dependency only).
 
 **Recommended**
@@ -127,7 +143,7 @@ Without Core 1.4, edit `config.json` and run `/tesourosadm recarregar`.
 
 ## Installation
 1. Stop the server.
-2. Put `ImperiumCore` (1.3.3+) and `ImperiumTesouros-1.2.2.jar` in `mods/`.
+2. Put `ImperiumCore` (1.4.3+) and `ImperiumTesouros-1.2.4.jar` in `mods/`.
 3. (Optional) Install ImperiumEssentials 1.4.2+ and Better LootBox; create the `comum`, `rara`, `epica`, `lendaria` crates or rename them in the config.
 4. Start the server, adjust `config.json` and check the balance with `/tesourosadm testar masmorras`.
 5. `/tesourosadm recarregar`.
@@ -135,7 +151,7 @@ Without Core 1.4, edit `config.json` and run `/tesourosadm recarregar`.
 **Important:** it only applies to areas generated **after** installation — chests filled before no longer have a droplist. Dungeons and portals (new instances) work from day one.
 
 ## How to translate
-Texts live in `.lang` files (key = text), copied to `mods/ImperiumHub_ImperiumTesouros/idiomas/`. `pt-BR` is the default. **The `en-US` of this version is partial:** the screens are in English, but the chat treasure messages (find, announcement, `/tesouros info`), region names and command descriptions are still in Portuguese — translate those keys in `en-US.lang` and run `/tesourosadm recarregar`. Each player sees their own game language (pt → pt-BR, en → en-US; anything else → the server default). New languages (e.g. `es-ES.lang`) go through ImperiumCore's central language scheme. The diagnostic lines of `status` and `testar` are Portuguese only.
+Texts live in `.lang` files (key = text), copied to `mods/ImperiumHub_ImperiumTesouros/idiomas/`. `pt-BR` is the default and `en-US` is complete (screens, chat messages, region names and command descriptions); to change a text, edit the copy and run `/tesourosadm recarregar`. Each player sees their own game language (pt → pt-BR, en → en-US; anything else → the server default). New languages (e.g. `es-ES.lang`) go through ImperiumCore's central language scheme. Replies from `testar`, `contar` and `carregar` follow the language of whoever asks; the `status` diagnostic lines are Portuguese only.
 
 ## Audit and logs
 Treasures are written to the **ImperiumCore central audit** (append-only journal with a hash chain; view with `/auditoria`, Realm Menu › Staff):
@@ -161,7 +177,8 @@ Treasures are written to the **ImperiumCore central audit** (append-only journal
 - **How do I check chests are being detected?** `/tesourosadm status` (Diagnostic line) and `/tesourosadm contar <world>`.
 
 ## Version history
-- **1.2.4** (23/12/2026) — truly OPTIONAL database, centralized in ImperiumCore 1.4.3 (requires Core 1.4.3+): `banco.ligado` key (factory default `false`; an old config migrates by itself keeping what it used) and nothing from the original server in texts/defaults.
+- **1.2.4** (2026-12-23) — optional database through ImperiumCore 1.4.3's `banco.ligado` key (requires Core 1.4.3+): factory default `false`; an old config migrates by itself, keeping what it used.
+- **1.2.3** (2026-12-23) — complete `en-US`; replies from `testar`, `contar` and `carregar` in the language of whoever asks; first `banco.ligado` version.
 - **1.2.2** (2026-12-23) — `config.json` editable from the ImperiumCore 1.4+ Settings screen; three-state economy answer (only an explicit refusal undoes).
 - **1.2.1** (2026-12-23) — security review: one treasure per natural chest (and per cycle on the Endgame personal chest), economy checked, unclear answers pending for staff, current name in commands.
 - **1.2.0** (2026-12-23) — ImperiumCore 1.3 central audit, single operation on every treasure, safe mode, per-player language.
@@ -171,4 +188,4 @@ Treasures are written to the **ImperiumCore central audit** (append-only journal
 - **1.0.0** (2026-12-22) — first version: regional treasures in natural chests, kits, limits and announcement.
 
 ## License
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

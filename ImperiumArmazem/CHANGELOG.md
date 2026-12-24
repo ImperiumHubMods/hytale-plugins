@@ -1,7 +1,7 @@
 # Changelog — ImperiumArmazem
 
-## 1.2.1 — Português
-- Primeira versão pública.
+## 1.2.3 — Português
+- Primeira versão pública (com o aviso de licença `LICENSE.txt` dentro do jar).
 - Núcleo no terreno do clã (SimpleClaims) com estoque virtual de 540 a 10.000 espaços em 20 níveis configuráveis (com níveis VIP).
 - Tela com busca, retirar, guardar mochila, puxar os baús do terreno, melhorar e recolher; núcleo indestrutível.
 - Venda pelo preço da loja (BetterShopAuction) com taxa e tetos diários.
@@ -9,8 +9,8 @@
 - Nada em dobro: compras, níveis, vendas e retiradas como operação única; auditoria central, modo seguro e log técnico.
 - Todas as opções do config editáveis dentro do jogo com o ImperiumCore 1.4+; textos em pt-BR e en-US; banco de dados opcional.
 
-## 1.2.1 — English
-- First public release.
+## 1.2.3 — English
+- First public release (with the `LICENSE.txt` license notice inside the jar).
 - Core in the clan's claim (SimpleClaims) with virtual stock from 540 to 10,000 slots across 20 configurable levels (with VIP levels).
 - Screen with search, take, store backpack, pull claim chests, upgrade and pick up; indestructible core.
 - Selling at shop price (BetterShopAuction) with fee and daily caps.
@@ -19,6 +19,8 @@
 - Every config option editable in game with ImperiumCore 1.4+; pt-BR and en-US texts; optional database.
 
 ### Versões anteriores / Previous versions
+- 1.2.2 — motivo da recusa da carteira no idioma de quem compra / wallet refusal reason in the buyer's language.
+- 1.2.1 — opções no painel de configurações do ImperiumCore 1.4+ / options in the ImperiumCore 1.4+ settings panel.
 - 1.2.0 — auditoria central, operação única, modo seguro / central audit, single-use operations, safe mode.
 - 1.1.0 — painel e Menu do Reino / panel and Realm Menu.
 - 1.0.1 — revisão de segurança e espelho opcional no banco / security review and optional database mirror.

@@ -2,7 +2,7 @@
 
 # ImperiumTerreno — advanced options for clan claims (SimpleClaims)
 
-> Version 1.2.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Gives the owner of a **SimpleClaims** clan advanced options that apply to the clan's whole claim, all in one screen (`/terreno`):
@@ -76,7 +76,7 @@ default). Permissions are the same as the chat commands — a screen never grant
 | status | `/terrenoadm status` | Summary (economy, ImperiumVip, data, counters) | `imperiumterreno.admin` | Chat |
 | recarregar | `/terrenoadm recarregar` | Reloads config and languages | `imperiumterreno.admin` | Chat |
 | ver | `/terrenoadm ver <nick\|clan>` | A clan's options and sold access (by a member's nick or the clan name) | `imperiumterreno.admin` | Chat |
-| teste | `/terrenoadm teste <action> <args>` | Client-less tests (only with `permitirTestes`, lab use) | `imperiumterreno.admin` | Chat |
+| teste | `/terrenoadm teste <action> <args>` | Client-less tests (only with `permitirTestes` on) | `imperiumterreno.admin` | Chat |
 
 ## Permissions
 | Node | Who should have it | What it grants |
@@ -128,7 +128,7 @@ File: `mods/ImperiumHub_ImperiumTerreno/config.json`. Reload: `/terrenoadm recar
 | `venda.diasMaximo` | `30` | Maximum access duration, in days (1–365) |
 | `venda.maxAcessos` | `20` | Active sold accesses per clan (0–200) |
 | `venda.tetoDiaCla` | `200000` | How much a clan can receive per day from sales |
-| `permitirTestes` | `false` | Enables `/terrenoadm teste` (lab only; keep `false`) |
+| `permitirTestes` | `false` | Enables `/terrenoadm teste` (testing only; keep `false`) |
 
 Out-of-range values are clamped to the nearest limit. Data: `dados/terrenos.json` (atomic write + `.bak`).
 Texts: `idiomas/pt-BR.lang` and `idiomas/en-US.lang`.
@@ -186,7 +186,7 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 
 ## Installation
 1. Stop the server.
-2. Put `ImperiumCore`, `SimpleClaims` and `ImperiumTerreno-1.2.1.jar` in `mods/`. To sell access, also install VaultUnlocked and an
+2. Put `ImperiumCore`, `SimpleClaims` and `ImperiumTerreno-1.2.3.jar` in `mods/`. To sell access, also install VaultUnlocked and an
    economy (ImperiumEssentials works).
 3. Start the server; `config.json` is created in `mods/ImperiumHub_ImperiumTerreno/`.
 4. Give the `imperiumterreno.opcao.*` permissions to the ranks that should have each option and `imperiumterreno.admin` to admins.
@@ -195,7 +195,8 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 ## How to translate
 Texts live in `.lang` files (key = text): `pt-BR` is the default and `en-US` is complete. To change a text, edit the copy the plugin
 creates in `mods/ImperiumHub_ImperiumTerreno/idiomas/` and run `/terrenoadm recarregar`. Each player sees screens and replies in their
-own game language (pt → pt-BR, en → en-US; anything else → the server default). Missing keys fall back to the default. For a new language
+own game language (pt → pt-BR, en → en-US; anything else → the server default); so do staff `status`, `recarregar` and
+`/terrenoadm ver`. Missing keys fall back to the default. For a new language
 (e.g. `es-ES.lang`), copy `en-US.lang`, translate it and put it in the same folder.
 
 ## Audit and logs
@@ -231,6 +232,8 @@ time/weather, comfort health/stamina, blocked mobs and cancelled damage only sho
 - **I'm uninstalling.** Sold access remains as allies in SimpleClaims until it expires or is revoked; revoke it first.
 
 ## Version history
+- **1.2.3** (2026-12-23) — release build (no behaviour change).
+- **1.2.2** — staff `status`, `recarregar` and `/terrenoadm ver` in the language of whoever asks (pt-BR/en-US).
 - **1.2.1** — options editable in the ImperiumCore 1.4+ settings panel.
 - **1.2.0** — ImperiumCore central audit, single-use access purchase (no double charge/payment), safe mode, per-player language and
   technical log.
@@ -239,5 +242,4 @@ time/weather, comfort health/stamina, blocked mobs and cancelled damage only sho
 - **1.0.0** — first version: claim options, subdivisions and access sale/rent.
 
 ## License
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin,
-modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

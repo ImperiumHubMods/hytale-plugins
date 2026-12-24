@@ -1,7 +1,8 @@
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumFrascos — frascos de experiência para o MMOSkillTree
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+
+> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O Hytale não tem uma barra de XP "gastável". O ImperiumFrascos usa o XP de cada habilidade do mod **MMOSkillTree** (Mineração, Espadas, Ferraria, Construção…) e deixa o jogador **guardar XP de uma habilidade num frasco e despejar em outra**. Quem subiu Construção sem querer, por exemplo, pode levar parte disso para Espadas.
@@ -97,7 +98,15 @@ O ImperiumFrascos funciona em dois modos:
 - **Sem banco (padrão de fábrica):** tudo fica em arquivos JSON na pasta do plugin; a auditoria fica no diário local do ImperiumCore. Todas as funções funcionam.
 - **Com banco MariaDB/MySQL:** o plugin copia (espelha) os frascos de cada jogador (XP guardado e contadores, tipo `frasco`) para a tabela `frascos_espelho` — útil para sites, painéis e backup. O **arquivo continua sendo a fonte da verdade**: o jogo nunca depende do banco. Só o que mudou é gravado; o que sumiu do arquivo é apagado do banco. Banco fora: o jogo segue e a pendência é reenviada sozinha quando o banco volta.
 
-O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espelho.json` com os dados da conexão (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco; `"ligado": false` desliga. A tabela é criada com o `sql/espelho.sql` que acompanha o código (ajuste a base e o usuário ao seu servidor). O log da partida diz se o espelho ligou.
+O espelho **só liga** se existir o arquivo `mods/ImperiumHub_ImperiumCore/espelho.json` com os dados da conexão (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Sem esse arquivo, fica só no disco; `"ligado": false` desliga. O log da partida diz se o espelho ligou. O plugin não cria a tabela sozinho; crie no seu banco:
+
+```sql
+CREATE TABLE IF NOT EXISTS frascos_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
 
 ## Compatibilidade e recomendações
 
@@ -168,6 +177,7 @@ Os frascos gravam na **auditoria central do ImperiumCore** (diário só de acré
 **Como desinstalar sem perder XP dos jogadores?** O XP guardado fica em `frascos.json`; use `/frascosadm ver <nick>` para saber quanto cada um tem antes de tirar o jar.
 
 ## Histórico de versões
+- **1.2.4** (23/12/2026) — aviso de licença (`LICENSE.txt`, pt/en) dentro do jar; nada muda no jogo.
 - **1.2.3** (23/12/2026) — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.2.2** (23/12/2026) — economia em três estados: só a recusa com código (`RECUSADO:`) conta como "nada saiu"; o resto fica pendente para a equipe.
 - **1.2.1** (23/12/2026) — revisão de segurança: cobranças e estornos incertos ficam pendentes, pedidos da equipe sem duplicar, ator real do botão de tela.
@@ -177,4 +187,4 @@ Os frascos gravam na **auditoria central do ImperiumCore** (diário só de acré
 - **1.0.0** (22/12/2026) — primeira versão: encher e despejar com prévia, custo, evaporação, capacidade e limite diário.
 
 ## Licença
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

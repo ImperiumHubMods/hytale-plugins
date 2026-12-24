@@ -2,7 +2,7 @@
 
 # ImperiumEspaco — a private island for each player, in a separate world
 
-> Version 1.2.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 
@@ -117,7 +117,15 @@ The plugin works in both modes:
 - **No database (factory default):** everything lives in `dados/espacos.json`. Every feature works — spaces, invites, visits, screens and audit.
 - **With a MariaDB/MySQL database:** ImperiumCore copies (mirrors) the data into the `espaco_espelho` table — useful to show on a website or dashboard. The file remains the source of truth: the game never depends on the database. What goes: `espaco` (each space: owner, invited players, open or not) and `volta` (where the player was before entering). Only what changed is written, on its own thread; database down = the pending change is kept and resent automatically when it comes back.
 
-The mirror only turns on if `mods/ImperiumHub_ImperiumCore/espelho.json` exists with `"ligado": true` and the `banco` block (host, port, database, user and password of **your** database). Without that file, everything stays on disk (one line in the log). To turn it off, set `"ligado": false` or delete the file. The table has the columns `tipo`, `chave`, `uuid`, `nick`, `dados` (JSON), `hash` and `atualizado_em`, with primary key (`tipo`, `chave`).
+The mirror only turns on if `mods/ImperiumHub_ImperiumCore/espelho.json` exists with `"ligado": true` and the `banco` block (host, port, database, user and password of **your** database). Without that file, everything stays on disk (one line in the log). To turn it off, set `"ligado": false` or delete the file. The plugin does not create the table by itself; create it in your database:
+
+```sql
+CREATE TABLE IF NOT EXISTS espaco_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
 
 ## Compatibility and recommendations
 
@@ -137,7 +145,7 @@ The mirror only turns on if `mods/ImperiumHub_ImperiumCore/espelho.json` exists 
 ## Installation
 
 1. Stop the server.
-2. Copy `ImperiumCore` (1.3.3+) and `ImperiumEspaco-1.2.1.jar` into the `mods/` folder.
+2. Copy `ImperiumCore` (1.3.3+) and `ImperiumEspaco-1.2.2.jar` into the `mods/` folder.
 3. Start the server; `config.json` is created.
 4. Give `imperiumespaco.usar` to the group allowed to own a space and `imperiumespaco.admin` to staff.
 5. Adjust island size and look before players create spaces, then use `/espacoadm recarregar`.
@@ -173,6 +181,7 @@ The plugin writes to the **ImperiumCore central audit** (browse with `/auditoria
 
 ## Version history
 
+- **1.2.2** (12/23/2026) — license notice (`LICENSE.txt`, pt/en) inside the jar; nothing changes in game.
 - **1.2.1** — options editable through the ImperiumCore 1.4+ settings panel.
 - **1.2.0** — central audit (teleports, creation, island, invites, visits, staff actions), island as a single operation with safe resume, safe mode, per-player language and technical log.
 - **1.1.0** — screens on the standard template (player and staff), `/espaco` opens the screen, Realm Menu entries, player picked from a list and nick suggestions.
@@ -181,5 +190,4 @@ The plugin writes to the **ImperiumCore central audit** (browse with `/auditoria
 - **1.0.0** — first version: private island in a separate world, invites, visits and a world that unloads when empty.
 
 ## License
-
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin, modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

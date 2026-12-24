@@ -2,7 +2,7 @@
 
 # ImperiumTumulo — safe grave with a tombstone on death, without losing or duplicating items
 
-> Version 1.2.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 When a player dies, their items (inventory, hotbar, armour, utility, tools and backpack) go into a **grave** with a **tombstone** at the
@@ -69,7 +69,7 @@ uses the viewer's game language.
 | devolver | `/tumuloadm devolver <player> <n>` | Returns the items to the (online) owner | `imperiumtumulo.admin` | Chat |
 | remover | `/tumuloadm remover <player> <n>` | Deletes the grave | `imperiumtumulo.admin` | Chat |
 | vencer | `/tumuloadm vencer <player> <n>` | Expires the grave now (follows `aoVencer`) | `imperiumtumulo.admin` | Chat |
-| teste | `/tumuloadm teste <x> <y> <z> [world]` | Creates a test grave through the same death path (only with `permitirTestes`, lab use) | `imperiumtumulo.admin` | Chat |
+| teste | `/tumuloadm teste <x> <y> <z> [world]` | Creates a test grave through the same death path (only with `permitirTestes` on) | `imperiumtumulo.admin` | Chat |
 
 `[n]` = number in the list (no number = nearest grave).
 
@@ -97,7 +97,7 @@ File: `mods/ImperiumHub_ImperiumTumulo/config.json`. Reload: `/tumuloadm recarre
 | `alturaMinima` | `0` | Below this counts as "fell into the void" (spirit grave) |
 | `distanciaAbrir` | `6` | Distance to open/take by command (2–32) |
 | `respeitarTerrenos` | `true` | Never places a tombstone in someone else's SimpleClaims claim |
-| `mundosSemTumulo` | `minijogos`, `aerowars_match_*` | Worlds where death follows the vanilla rule (`*` allowed) |
+| `mundosSemTumulo` | empty | Worlds where death follows the vanilla rule (`*` allowed) |
 | `mundosEspirituais` | `instance-*` | Temporary worlds with spirit graves (`*` allowed) |
 | `manterNaMorte` | empty | Item ids kept in the inventory (`*` allowed) |
 | `grupoAbre` | `true` | The owner's group (PartyPro or SimpleClaims) can open during protection |
@@ -106,9 +106,9 @@ File: `mods/ImperiumHub_ImperiumTumulo/config.json`. Reload: `/tumuloadm recarre
 | `casa.raioMarcar` | `4` | Radius to find the chest when marking (1–8) |
 | `marcadorNoMapa` | `true` | Shows graves on the map (only to whoever can open them) |
 | `iconeMapa` | `Death.png` | Map marker icon |
-| `permitirTestes` | `false` | Enables `/tumuloadm teste` (lab only; keep `false`) |
+| `permitirTestes` | `false` | Enables `/tumuloadm teste` (testing only; keep `false`) |
 
-The names in `mundosSemTumulo` are examples: replace them with your server's minigame world names (or leave the list empty).
+`mundosSemTumulo` ships empty: add your server's minigame world names (e.g. `minijogos`, `arena_*`).
 Data: `dados/tumulos.json` (items), `dados/casas.json`, `dados/estatisticas.json`, `dados/tumulos.log`. If `tumulos.json` is unreadable,
 the plugin never writes over it. Texts: `idiomas/pt-BR.lang` and `idiomas/en-US.lang`.
 
@@ -163,7 +163,7 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 
 ## Installation
 1. Stop the server.
-2. Put `ImperiumCore` and `ImperiumTumulo-1.2.2.jar` in `mods/`.
+2. Put `ImperiumCore` and `ImperiumTumulo-1.2.3.jar` in `mods/`.
 3. Start the server; `config.json` is created in `mods/ImperiumHub_ImperiumTumulo/`.
 4. Give `imperiumtumulo.casa` to VIPs and `imperiumtumulo.admin` to staff.
 5. Set `mundosSemTumulo` to your server's minigame worlds, from the Settings screen (Core 1.4+) or in `config.json` +
@@ -215,10 +215,10 @@ lose what they received (never gain it twice — the content stays in the audit 
 - **The grave says "under review".** A take was interrupted by a crash; staff decides in `/auditoria` › Operations.
 
 ## Version history
-- **1.2.3** (23/12/2026) — `mundosSemTumulo` empty by default and description without the original server's name.
+- **1.2.3** (23/12/2026) — `mundosSemTumulo` ships empty (each server adds its own minigame worlds).
 - **1.2.2** — options editable in the ImperiumCore 1.4+ settings panel.
 - **1.2.1** — security review: a failure after creating the grave never drops items again; the window isn't blamed for what the system
-  removed; staff requests deliver only once; test only in the lab (`permitirTestes`).
+  removed; staff requests deliver only once; test only with `permitirTestes`.
 - **1.2.0** — ImperiumCore central audit, take/return/home chest as single-use operations, safe mode, technical log and per-player
   language in chat and on the map too.
 - **1.1.0** — player screens and staff panel, Realm Menu entry, pt-BR and en-US texts.
@@ -226,5 +226,4 @@ lose what they received (never gain it twice — the content stays in the audit 
 - **1.0.0** — first version.
 
 ## License
-All rights reserved. Free to use on any server (including monetized servers); reselling, re-uploading or redistributing the plugin,
-modified or not, is not allowed. See LICENSE in LICENCA.md.
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

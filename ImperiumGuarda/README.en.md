@@ -1,29 +1,47 @@
+![](banner.png)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumGuarda — anticheat punishment ladder, no-fly zones and combat tag
-> Version 1.1.0 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Author: ImperiumHub
+
+> Version 1.2.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
-ImperiumGuarda is a companion to HyAntiCheat. The anticheat detects and corrects cheating; the guard decides **what to do with the player**, using a reasonable punishment ladder: first a warning, then a kick, then a temporary ban. **There is never an automatic permanent ban.** Everything is logged with history, pardon and staff alerts.
+ImperiumGuarda is a companion to HyAntiCheat. The anticheat detects and corrects cheating; the guard decides **what to do with the
+player**, with a sensible punishment ladder: first a warning, then a kick, then a temporary ban. **There is never an automatic permanent
+ban.** Everything is logged with history, pardon and staff alerts.
 
-It also creates **no-fly zones** (spawn, minigames world, event arena, dungeons). Players with server-granted flight who enter one of these zones have flight turned off the same way the game does it, and fall damage is prevented for a few seconds.
+It also creates **no-fly zones** (spawn, minigame world, event arena, dungeons). A player with server-granted flight who enters one of these
+zones has flight turned off the same way the game does it, and falling is protected for a few seconds.
 
-Finally, the **combat tag**: a valid player-on-player hit tags both for 15 seconds. Anyone who logs out while tagged triggers a staff alert and a log line — no automatic punishment, because connection drops happen and staff decides.
-
-## Staff page (1.1.0)
-
-**`/guarda`** (no arguments, `imperiumguarda.admin`) opens the Guard page with five tabs: **Players** (pick online or by nickname → history, punish via the ladder — warning, kick, temp-ban; also needs `imperiumguarda.punir` — and pardon/pardon ban), **No-fly areas** (list, mark here with name and radius 10/25/50/100, remove), **Combat** (who is tagged now), **Status** (summary and reload) and **Health** (1.2.0: ImperiumCore audit status — safe mode, queue, database, pending operations — and the latest warnings/errors of the plugin's technical log, paginated). Every action asks for confirmation. Chat and console subcommands (HyAntiCheat calls `/guarda punir`) are unchanged. With **ImperiumEssentials**, the Guard shows up in the Realm Menu (Staff category) and the page gets "Back" and "Realm Menu". Texts in Portuguese (default) and English, following the client language.
+Finally, the **combat tag**: a valid player-on-player hit tags both for 15 seconds. Logging out while tagged alerts staff and writes a journal
+line — no automatic punishment, because connections drop and staff decide.
 
 ## Features
-- Editable punishment ladder (`aviso`, `expulsar`, `ban:<minutes>`), with 7-day memory and 60 s burst grouping.
-- Native Hytale ban with an end date (the game itself refuses the login and shows the remaining time); 7-day cap (absolute maximum 30).
-- Staff exempt: only logging and a "check for false positive" alert.
-- Per-player history, pardon of guard-issued bans and pardon of any ban.
-- Chat alerts for permission holders and, optionally, on Discord.
-- Several no-fly zone types: whole world, world prefix, box, cylinder and Invasion arena; in-game marking.
-- Protected fall after flight is cut; staff, creative and spectator are free.
-- PvP combat tag with logout alert.
-- Monthly log of punishments, pardons, cut flights and combat logouts.
+- Editable punishment ladder (`aviso`, `expulsar`, `ban:<minutes>`), with 7-day memory and bursts grouped within 60 s.
+- Native Hytale ban with an end date (the game itself refuses entry and shows the time left); 7-day cap (absolute maximum 30).
+- Staff exempt: only logging and a "check whether it's a false positive" alert. Hierarchy: punishing a staff member needs its own
+  permission.
+- Per-player history, pardon of the ban the guard gave and pardon of any ban.
+- Chat alerts for those with permission and, optionally, on Discord.
+- Several kinds of no-fly zones: whole world, world prefix, box, cylinder and Invasion arena; marking in game.
+- Fall protection after flight is cut; staff, creative and spectator stay free.
+- PvP combat tag with logout alerts.
+- ImperiumCore central audit, safe mode, technical log and a **Health** tab; its own monthly journal.
+- pt-BR and en-US texts, in each player's client language.
+- Every `config.json` option editable in game with ImperiumCore 1.4+.
+
+## Screens
+- `/guarda` — **staff screen** with five tabs: **Players** (pick online or by nick → history, punish via the ladder — warning, kick,
+  temporary ban; also needs `imperiumguarda.punir` — and pardon/pardon ban), **No-fly zones** (list, mark here with name and radius
+  10/25/50/100, remove), **Combat** (who is tagged now), **Status** (summary and reload) and **Health** (ImperiumCore audit state — safe
+  mode, queue, database, pending operations — and the plugin's latest technical-log warnings/errors, paged; details only for those with
+  `imperiumcore.auditoria`).
+
+Path in the **Realm Menu** (with ImperiumEssentials): **Staff › Guarda**.
+
+Every action asks for confirmation in the footer; the screen gets "Back" and "Realm Menu" with ImperiumEssentials. The screen calls the same
+service as the command and never allows more than it.
 
 ## Commands
 ### Players
@@ -32,141 +50,175 @@ None. The guard is a staff tool.
 ### Administration
 | Command | Syntax | What it does | Permission | Screen or chat |
 |---|---|---|---|---|
-| `/guarda status` | `/guarda status` | Plugin summary | `imperiumguarda.admin` | Chat |
-| `/guarda recarregar` | `/guarda recarregar` | Reloads config, languages and the Invasion arena | `imperiumguarda.admin` | Chat |
-| `/guarda areas` | `/guarda areas` | Lists no-fly zones | `imperiumguarda.admin` | Chat |
-| `/guarda combate` | `/guarda combate` | Who is combat-tagged right now | `imperiumguarda.admin` | Chat |
-| `/guarda historico` | `/guarda historico <nick>` | Player's infraction history | `imperiumguarda.admin` | Chat |
-| `/guarda perdoar` | `/guarda perdoar <nick>` | Removes an active ban issued by the guard | `imperiumguarda.admin` | Chat |
-| `/guarda perdoarban` | `/guarda perdoarban <nick>` | Removes any ban from the player | `imperiumguarda.admin` | Chat |
-| `/guarda punir` | `/guarda punir <nick> <aviso\|kick\|ban> [reason]` | Records an infraction and applies the next step (this is what HyAntiCheat calls from the console) | `imperiumguarda.admin` + `imperiumguarda.punir` | Chat |
-| `/guarda area marcar` | `/guarda area marcar <name> <radius>` | Creates a circular no-fly zone where you stand (height ±64) | `imperiumguarda.admin` | Chat |
-| `/guarda area remover` | `/guarda area remover <name>` | Removes a zone | `imperiumguarda.admin` | Chat |
-| `/guarda teste` | `/guarda teste <nick>` | Creates test history for a nick (only with `permitirTestes`) | `imperiumguarda.admin` | Chat |
+| /guarda | `/guarda` | Opens the staff screen | `imperiumguarda.admin` | Screen |
+| status | `/guarda status` | Plugin summary | `imperiumguarda.admin` | Chat |
+| recarregar | `/guarda recarregar` | Reloads config, languages and the Invasion arena | `imperiumguarda.admin` | Chat |
+| areas | `/guarda areas` | Lists the no-fly zones | `imperiumguarda.admin` | Chat |
+| combate | `/guarda combate` | Who is combat-tagged now | `imperiumguarda.admin` | Chat |
+| historico | `/guarda historico <nick>` | The player's infraction history | `imperiumguarda.admin` | Chat |
+| perdoar | `/guarda perdoar <nick>` | Lifts the still-active ban the guard gave | `imperiumguarda.admin` | Chat |
+| perdoarban | `/guarda perdoarban <nick>` | Lifts any ban on the player | `imperiumguarda.admin` | Chat |
+| punir | `/guarda punir <nick> <aviso\|kick\|ban> [reason]` | Records an infraction and applies the next step (the command HyAntiCheat calls from the console) | `imperiumguarda.admin` + `imperiumguarda.punir` | Chat |
+| area marcar | `/guarda area marcar <name> <radius>` | Creates a circular no-fly zone where you stand (height ±64) | `imperiumguarda.admin` | Chat |
+| area remover | `/guarda area remover <name>` | Removes a zone | `imperiumguarda.admin` | Chat |
+| teste | `/guarda teste <nick>` | Creates test history for a nick (only with `permitirTestes`) | `imperiumguarda.admin` | Chat |
 
-The console can use every command.
+The console can use every command. Nick suggestions while typing (Tab).
 
 ## Permissions
-| Node | Who should have it | What it grants |
+| Node | Who should have it | What it unlocks |
 |---|---|---|
-| `imperiumguarda.admin` | Staff | The `/guarda` command and all subcommands |
-| `imperiumguarda.punir` | Administration (and console) | `/guarda punir` |
-| `imperiumguarda.punir.equipe` | Administration | Also punish staff members (hierarchy: without it `/guarda punir` refuses a staff target; console and anticheat always can) |
-| `imperiumguarda.avisos` (configurable in `permissaoAvisos`) | Staff | Receives guard alerts in chat |
+| `imperiumguarda.admin` | Staff | The `/guarda` command, the screen and all subcommands |
+| `imperiumguarda.punir` | Administration (and console) | `/guarda punir` and punishing from the screen |
+| `imperiumguarda.punir.equipe` | Administration | Also punish staff members (without it, `/guarda punir` refuses a staff target; console and anticheat always can) |
+| `imperiumguarda.avisos` (configurable in `permissaoAvisos`) | Staff | Receives the guard's chat alerts |
 | `imperiumguarda.isento` (configurable in `punicao.permissaoIsento`) | Staff | Never punished automatically |
-| `imperiumguarda.voo.liberar` (configurable in `voo.permissaoLiberar`) | Staff | Can fly inside no-fly zones |
+| `imperiumguarda.voo.liberar` (configurable in `voo.permissaoLiberar`) | Staff | Flies inside no-fly zones |
+| `imperium.ver-invisiveis` | Staff | See invisible players in pick lists and nick suggestions (node shared by Imperium plugins) |
 
 ## Configuration
-
-> **On screen (since 1.2.1, with ImperiumCore 1.4.0):** Kingdom Menu › Staff › **Settings** (or `/imperiumconfig`) shows and edits config.json without opening folders — full mode: every value is checked by the plugin's own config class (range), saved with `.bak`, the plugin reloads by itself and the change goes to the audit log. Passwords/database connection never show. Permission: `imperiumcore.config.editar` (all) or `imperiumcore.config.editar.imperiumguarda`.
-File: `mods/ImperiumHub_ImperiumGuarda/config.json`
+File: `mods/ImperiumHub_ImperiumGuarda/config.json`. Reload: `/guarda recarregar`.
 
 | Key | Default | What it does |
 |---|---|---|
-| `idioma` | `pt-BR` | Message language |
+| `idioma` | `pt-BR` | Default message language |
+| `idiomaDoJogador` | `true` | Each player sees their client language (`false` = everyone in `idioma`) |
 | `prefixo` | `&8[&cGuarda&8] &r` | Chat prefix |
+| `gruposEquipe` | `dono`, `admin`, `moderador`, `staff` | LuckPerms groups that count as staff (punish hierarchy) |
 | `permissaoAvisos` | `imperiumguarda.avisos` | Who receives chat alerts |
-| `avisarDiscord` | `true` | Sends alerts to Discord (requires ImperiumDiscord) |
+| `avisarDiscord` | `true` | Sends alerts to Discord (needs ImperiumDiscord) |
 | `canalDiscord` | `registro` | Logical Discord channel: `registro`, `console` or `status` |
-| `permitirTestes` | `false` | Enables `/guarda teste` (testing only) |
-| `punicao.ligada` | `true` | Enables the punishment ladder |
-| `punicao.degraus` | `["aviso","expulsar","ban:60","ban:1440"]` | Ladder steps |
-| `punicao.diasMemoria` | `7` | Older infractions are dropped (1–90) |
-| `punicao.segundosAgrupar` | `60` | Requests within this window count as one infraction |
+| `permitirTestes` | `false` | Enables `/guarda teste` (development tests). Keep `false` |
+| `punicao.ligada` | `true` | Turns the punishment ladder on |
+| `punicao.degraus` | `["aviso","expulsar","ban:60","ban:1440"]` | Ladder steps (a ban without minutes is refused) |
+| `punicao.diasMemoria` | `7` | Older infractions drop out of the count (1–90) |
+| `punicao.segundosAgrupar` | `60` | Requests within this window count as one infraction (0–3600) |
 | `punicao.maxMinutosBan` | `10080` | Automatic ban cap (absolute maximum 43200 = 30 days) |
-| `punicao.permissaoIsento` | `imperiumguarda.isento` | Permission of players never punished |
+| `punicao.permissaoIsento` | `imperiumguarda.isento` | Permission of who is never punished |
 | `punicao.motivo` | default text | Reason shown to the player |
-| `punicao.rodapeBan` | default text | Ban message footer (set it to your own contact channel) |
-| `voo.ligado` | `true` | Enables no-fly zones |
+| `punicao.rodapeBan` | default text | Ban message footer (adjust to your contact channel) |
+| `voo.ligado` | `true` | Turns no-fly zones on |
 | `voo.msChecagem` | `1000` | Check interval (250–10000 ms) |
 | `voo.segundosQuedaSegura` | `10` | Seconds without fall damage after flight is cut |
 | `voo.permissaoLiberar` | `imperiumguarda.voo.liberar` | Permission to fly inside zones |
-| `voo.areas` | spawn, minijogos, invasao, masmorras | Zone list (see below) |
-| `combate.ligado` | `true` | Enables the combat tag |
+| `voo.areas` | `spawn`, `minijogos`, `invasao`, `masmorras` | Zone list (see below) |
+| `combate.ligado` | `true` | Turns the combat tag on |
 | `combate.segundosMarca` | `15` | Tag duration (3–120) |
 | `combate.avisarFuga` | `true` | Alerts staff when a tagged player logs out |
 
-Each zone has `nome`, `tipo`, `mundo`, `x`, `y`, `z`, `x2`, `y2`, `z2`, `raio`, `altura` and `nota`. Types: `mundo` (whole world), `prefixo` (every world whose name starts with `mundo`, e.g. `instance-`), `caixa` (box from x,y,z to x2,y2,z2), `cilindro` (center, radius and height) and `invasao` (reads the ImperiumInvasao arena; without it, uses the zone's own values). The default spawn coordinates are from our map — adjust them to yours.
+Each zone has `nome`, `tipo`, `mundo`, `x`, `y`, `z`, `x2`, `y2`, `z2`, `raio`, `altura` and `nota`. Types: `mundo` (whole world), `prefixo`
+(every world whose name starts with `mundo`, e.g. `instance-`), `caixa` (from x,y,z to x2,y2,z2), `cilindro` (centre, radius and height) and
+`invasao` (reads the ImperiumInvasao arena; without it, uses the zone's own values). The default zones are examples (coordinates and world
+names from a sample map): adjust them to your map or mark your own with `/guarda area marcar`.
 
-Data: `mods/ImperiumHub_ImperiumGuarda/dados/historico.json` and `dados/diario/guarda-YYYY-MM.log`.
-Texts: `mods/ImperiumHub_ImperiumGuarda/idiomas/<language>.lang`.
-Reload: `/guarda recarregar`.
+Data: `dados/historico.json` and `dados/diario/guarda-YYYY-MM.log`. Texts: `idiomas/<language>.lang`.
 
-## Database mirror (optional)
-Since 1.0.1, with **ImperiumCore 1.2.1+**, the plugin copies its data to a **MariaDB/MySQL** database — for websites, dashboards and backups. The **file is still the source of truth**: the game never depends on the database.
-- Table `guarda_espelho` (`tipo`, `chave`, `uuid`, `nick`, `dados` JSON, `hash`, `atualizado_em`): create it with `sql/espelho.sql` (adjust the database name and user to your server; undo: `sql/espelho-rollback.sql`).
-- What goes there: `historico` — the guard's punishments per player.
-- Only what changed is written (SHA-1 comparison), on its own thread; whatever disappears from the file is deleted from the database.
-- Database down or table missing: the game keeps going, the pending change is kept and resent automatically when the database is back (one warning in the log).
-- Connection: `mods/ImperiumHub_ImperiumCore/espelho.json` (`ligado`, `segundos`, `banco`: `host`, `porta`, `base`, `usuario`, `senha`). Without that file (and without ImperiumPonte) it stays disk-only; `"ligado": false` turns it off. The boot log says whether the mirror started.
+## Settings panel (ImperiumCore 1.4+)
+With **ImperiumCore 1.4+**, every `config.json` option above can be edited in game from **Realm Menu › Staff › Settings**
+(`/imperiumconfig`, permission `imperiumcore.config.editar`): current value, default, range and description; the value is validated by
+the config class itself, the previous file becomes `.bak`, the plugin reloads on the spot and every change goes to the audit.
 
-## Dependencies
-- **Required:** ImperiumHub:ImperiumCore (>=1.3.1).
-- **Optional:** de.smile:HyAntiCheat (detects cheating and calls `/guarda punir`) · ImperiumHub:ImperiumDiscord (Discord alerts) · ImperiumHub:ImperiumInvasao (no-fly zone on the event arena) · LuckPerms:LuckPerms (load order only).
-- **Database:** none — JSON and log files.
-- **Other Imperium plugins:** ImperiumDiscord and ImperiumInvasao, optional.
+This plugin's permissions show up in the `/permissoes` catalogue (Realm Menu › Staff › Permissions) and in **LuckPerms** (`/lp tree
+imperiumguarda`, web editor), with autocomplete via `/permissoes dar <grupo|jogador> <name> <Tab>`.
+
+Without Core 1.4, edit `config.json` and use `/guarda recarregar` — everything works the same.
+
+## Database (optional)
+The plugin works in two modes:
+- **No database (factory default):** everything stays in files (`dados/`). Punishment ladder, history, pardons, no-fly zones, combat tag,
+  screens and audit work normally.
+- **With MariaDB/MySQL:** ImperiumCore copies (mirrors) the per-player punishment history (`historico`) to the `guarda_espelho` table, for a
+  website, dashboard or backup. The **file remains the source of truth**: the game never depends on the database. Only changes are written;
+  if the database goes down, pending items are resent on their own when it's back.
+
+To turn it on: create `mods/ImperiumHub_ImperiumCore/espelho.json` with `"ligado": true`, `"segundos"` and the `"banco"` block (`host`,
+`porta`, `base`, `usuario`, `senha`) and create the table in your database:
+
+```sql
+CREATE TABLE IF NOT EXISTS guarda_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+To turn it off: `"ligado": false` in `espelho.json` (or delete the file). The startup log says whether the mirror is on. A database outage
+blocks nothing.
 
 ## Compatibility and recommendations
 
-**Requirements (mandatory):** Hytale 0.8.x (>=0.8.0 <0.9.0, tested on 0.8.3) · `ImperiumHub:ImperiumCore` 1.3.1+.
+**Requirements (mandatory)**
+- Hytale `>=0.8.0 <0.9.0` (tested on server 0.8.3) · Java 25.
+- **ImperiumCore** `>=1.3.1` (1.4+ for the settings panel).
 
-**Integrates with (optional):**
-- **HyAntiCheat** — it calls the punishment ladder (`/guarda punir`).
-- **ImperiumDiscord** — Guard notices on Discord. **ImperiumInvasao** — the Invasion arena becomes a no-fly area.
-- **LuckPerms** — staff permissions. **ImperiumEssentials** — Guard in the Realm Menu (Staff) and Back/Menu navigation.
+**Integrates with (optional — works without)**
+- **HyAntiCheat** — detects cheating and calls the punishment ladder (`/guarda punir`).
+- **ImperiumDiscord** — Guard alerts on Discord.
+- **ImperiumInvasao** — the Invasion arena becomes a no-fly zone.
+- **LuckPerms** — staff groups (hierarchy) and permissions.
+- **ImperiumEssentials** — Guard in the Realm Menu (Staff) and Back/Menu navigation.
 
-**Recommended:** HyAntiCheat + LuckPerms; ImperiumEssentials for the unified staff panel.
+**Recommended**
+- HyAntiCheat + LuckPerms; ImperiumEssentials for a unified staff panel.
 
 ## Installation
 1. Stop the server.
-2. Put the ImperiumCore (1.3.1+) and ImperiumGuarda jars (and HyAntiCheat) in `mods/`.
-3. In HyAntiCheat's punishment file, replace the kick/ban/report actions with `guarda punir %playername% kick`, `guarda punir %playername% ban` and `guarda punir %playername% aviso`.
-4. Start the server and adjust `voo.areas` and `punicao.rodapeBan` for your map and community.
+2. Put ImperiumCore (1.3.1+), `ImperiumGuarda-1.2.1.jar` and HyAntiCheat in `mods/`.
+3. In HyAntiCheat's punishment file, replace the kick/ban/report actions with `guarda punir %playername% kick`,
+   `guarda punir %playername% ban` and `guarda punir %playername% aviso`.
+4. Start the server and adjust `voo.areas`, `gruposEquipe` and `punicao.rodapeBan` to your map and community.
 5. Give `imperiumguarda.admin`, `.punir`, `.avisos`, `.isento` and `.voo.liberar` to staff.
 6. Run `/guarda recarregar`.
 
-To uninstall, remove the jar **and** restore HyAntiCheat's original actions — without the guard, the anticheat would call a command that does not exist.
-
-## FAQ
-**Can the guard ban someone forever?** No. A `ban` step without minutes is refused and the cap is 7 days (30 at most, even when edited).
-
-**Several checks fired at once. Did the player climb the whole ladder?** No. Requests within 60 seconds count as a single infraction.
-
-**Is staff using `/fly` punished?** No. HyAntiCheat recognizes server-granted flight, and holders of `imperiumguarda.isento` are never punished.
-
-**Is teleporting during combat blocked?** No. Hytale 0.8.3 has no command event, and blocking teleports would break minigames and events that teleport at the end of a fight.
-
-**What is "safe mode"?** If ImperiumCore's audit journal stops writing (full disk, error), punishments and pardons requested by **staff** are refused until it is back, and online staff are alerted. Enforcement **does not stop**: HyAntiCheat/console requests keep applying warnings, kicks and temporary bans, and the record carries a `modo_seguro` mark (the journal keeps it in memory until the disk is back). A database outage blocks nothing.
-
-**Does a claim with flight enabled inside a no-fly zone work?** The two will fight (the claim turns flight on, the guard turns it off). Avoid overlapping them.
+Uninstall: remove the jar **and** restore HyAntiCheat's original actions — without the guard, the anticheat would call a command that doesn't
+exist.
 
 ## How to translate
-
-Texts live in `Server/Languages/<language>/imperiumguarda.lang` inside the jar (pt-BR default, full en-US) and are copied to
-`mods/ImperiumHub_ImperiumGuarda/idiomas/pt-BR.lang` and `en-US.lang`, where the server owner can edit them (missing keys come from the jar).
-**New community language, no recompiling (1.2.0, through ImperiumCore 1.3.1+):**
-1. `/imperiumcore idioma exportar imperiumguarda` — writes `idiomas/_modelo.lang` with every key (pt as value, en as a comment).
-2. Copy it to `mods/ImperiumHub_ImperiumGuarda/idiomas/<code>.lang` (e.g. `es-ES.lang`) and translate after the `=`, keeping `{{…}}`, the `&` codes and `\n`.
-3. `/imperiumcore idioma conferir imperiumguarda es-ES` — lists missing/extra keys and mismatched placeholders.
+Texts live in `.lang` files inside the jar (pt-BR default, en-US complete) and are copied to `mods/ImperiumHub_ImperiumGuarda/idiomas/`,
+where the owner can edit them (`key = text`, `&` codes and `{{…}}` placeholders — keep the placeholders; a missing key comes from the jar).
+New language, without recompiling (ImperiumCore 1.3.1+):
+1. `/imperiumcore idioma exportar imperiumguarda` — writes `idiomas/_modelo.lang` with every key.
+2. Copy it to `idiomas/<code>.lang` (e.g. `es-ES.lang`) and translate after the `=`.
+3. `/imperiumcore idioma conferir imperiumguarda es-ES` — shows missing/extra keys and mismatched placeholders.
 4. Restart the server (or `/guarda recarregar`).
-Each player sees their game language: pt* → pt-BR, en* → en-US, any other code with a file in the folder → that one; otherwise `idioma` in config.json. Missing keys fall back to the default. Limit: command descriptions in `/help` only exist in pt-BR and en-US (they live in the jar).
 
-## Logs and audit
+Each player sees their game language: pt* → pt-BR, en* → en-US, another code with a file in the folder → that one; otherwise the config
+`idioma`. Command descriptions in `/help` only exist in pt-BR and en-US.
 
-**Audit (1.2.0):** every effect of the Guard goes to ImperiumCore's central audit log (hash-chained journal, optional database copy, `/auditoria` search), with who did it (player, console/anticheat or the plugin itself), the target (uuid + nick), position, reason, duration and the history before/after. Recorded types:
-`punicao.aviso` (warning) · `punicao.expulsar` (kick) · `punicao.tempban` (with minutes and end) · `punicao.agrupada` (grouped) · `punicao.pedido` (every refusal: safe mode, invalid type/nick, offline without history, ladder off, exempt, hierarchy) · `punicao.perdoar` · `punicao.perdoarban` (pardons) · `punicao.expirou` (ban expired, system actor) · `voo.cortado` (flight cut, position and area) · `combate.fuga` (combat logout) · `area.marcar` / `area.mover` / `area.remover` (with the old position) · `admin.recarregar` · `admin.tela.abrir` · `admin.tela` (action confirmed on the page) · `teste.semear`.
+## Audit and logs
+Every Guard effect goes to the **ImperiumCore central audit** (hash-chained journal; look up in `/auditoria`), with who did it (player,
+console/anticheat or the plugin itself), the target (uuid + nick), position, reason, duration and history before/after:
+`punicao.aviso` · `punicao.expulsar` · `punicao.tempban` (with minutes and end) · `punicao.agrupada` · `punicao.pedido` (every refusal: safe
+mode, invalid type/nick, offline without history, ladder off, exempt, hierarchy) · `punicao.perdoar` · `punicao.perdoarban` ·
+`punicao.expirou` · `voo.cortado` (position and zone) · `combate.fuga` · `area.marcar` / `area.mover` / `area.remover` · `admin.recarregar` ·
+`admin.tela.abrir` · `admin.tela` · `teste.semear`.
 
-**Safe mode:** while the journal is stopped, only staff requests (punish/pardon) are refused — with an alert to online staff; the anticheat and console keep punishing and the event carries `modo_seguro`. The Health tab shows details only to holders of `imperiumcore.auditoria`; without it, just "healthy" or "has a problem".
+**Safe mode:** if the audit journal stops writing, only **staff** requests (punish/pardon) are refused, with a warning to online staff.
+Enforcement **doesn't stop**: HyAntiCheat and console requests keep applying warnings, kicks and temporary bans, and the record carries the
+`modo_seguro` flag. A console command without a timely answer is marked uncertain, never repeated.
 
-**Technical log:** warnings and errors go to `mods/ImperiumHub_ImperiumCore/logs/ImperiumGuarda/YYYY-MM-DD.jsonl` (time, level, event, correlation with the audit id, cause; daily rotation and retention by ImperiumCore). Handled errors are never swallowed (one line per place per run). The latest ones show in the **Health** tab of `/guarda` and in `/auditoria` › Health. No passwords or tokens in the log. The Guard never hands out items or money (so it does not use single-use operations).
+**Technical log:** warnings and errors in `mods/ImperiumHub_ImperiumCore/logs/ImperiumGuarda/YYYY-MM-DD.jsonl` (rotation and retention by
+ImperiumCore); the latest show up on the **Health** tab and in `/auditoria` › Health. No passwords or tokens in the log. The Guard doesn't
+deliver items or money. Each punishment also stays in the Guard's history and monthly journal.
 
-Every punishment also stays in the Guard's history and monthly journal.
+## FAQ
+- **Can the guard ban someone forever?** No. A `ban` step without minutes is refused and the cap is 7 days (30 at most, even when edited).
+- **Several checks fired at once. Did the player climb the whole ladder?** No. Requests within 60 seconds count as one infraction.
+- **Is staff with `/fly` punished?** No. HyAntiCheat recognises server-granted flight, and those with `imperiumguarda.isento` are never
+  punished.
+- **Can a moderator punish another through the guard?** Only with `imperiumguarda.punir.equipe`. Console and anticheat always can.
+- **Is teleporting in combat blocked?** No. Hytale 0.8.3 has no command event, and blocking teleports would break minigames and events that
+  teleport at the end of a fight.
+- **Does a claim with flight allowed inside a no-fly zone work?** The two fight each other (the claim turns it on, the guard turns it off).
+  Avoid overlapping them.
 
 ## Version history
-
-- **1.2.0** — ImperiumCore 1.3.1 central audit on every punishment, pardon, ban expiry, flight cut, combat logout, area and reload (refusals included); safe mode; structured technical log; **Health** tab; staff and punished-player messages in each one's language; community languages (`idiomas/<code>.lang`).
-- **1.1.0** — staff page (`/guarda`), punish hierarchy (`imperiumguarda.punir.equipe`, strict groups from ImperiumCore 1.2.2+), two languages, nick autocomplete.
-- **1.0.x** — anticheat punishment ladder, no-fly areas, combat tag, database mirror.
+- **1.2.1** (2026-12-23) — options editable in the ImperiumCore 1.4+ settings panel; permissions in the `/permissoes` catalogue and in
+  LuckPerms.
+- **1.2.0** — ImperiumCore 1.3.1 central audit on every punishment, pardon, ban expiry, flight cut, combat logout, zone and reload (with
+  refusals); safe mode that doesn't stop enforcement; technical log; **Health** tab; alerts in each person's language; community languages.
+- **1.1.0** — staff screen (`/guarda`), punish hierarchy (`imperiumguarda.punir.equipe`), two languages, nick autocomplete.
+- **1.0.x** — anticheat punishment ladder, no-fly zones, combat tag, database mirror.
 
 ## License
-To be defined (All rights reserved until defined).
+Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.

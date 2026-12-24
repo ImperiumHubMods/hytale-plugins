@@ -2,7 +2,7 @@
 
 # ImperiumForja — ferramentas e armas que sobem de nível com o uso (Maestria)
 
-> Versão 1.2.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 
@@ -119,7 +119,15 @@ A Forja funciona nos dois modos:
 - **Sem banco (padrão de fábrica):** tudo fica no item e nos arquivos da pasta do plugin. Todas as funções funcionam — XP, bônus, prêmios, telas e auditoria.
 - **Com banco MariaDB/MySQL:** o ImperiumCore copia (espelha) os dados da Forja para a tabela `forja_espelho` — útil para mostrar em um site ou painel. O arquivo continua sendo a fonte da verdade: o jogo nunca depende do banco. O que vai: `jogador_dia` (dinheiro/chaves do dia por jogador) e `limites` (teto do servidor). Só o que mudou é gravado, numa thread própria; banco fora do ar = a pendência fica guardada e é reenviada sozinha quando ele volta.
 
-O espelho só liga se existir `mods/ImperiumHub_ImperiumCore/espelho.json` com `"ligado": true` e o bloco `banco` (endereço, porta, base, usuário e senha do **seu** banco). Sem esse arquivo, fica só no disco (uma linha no log). Para desligar, `"ligado": false` ou apague o arquivo. A tabela tem as colunas `tipo`, `chave`, `uuid`, `nick`, `dados` (JSON), `hash` e `atualizado_em`, com chave primária (`tipo`, `chave`).
+O espelho só liga se existir `mods/ImperiumHub_ImperiumCore/espelho.json` com `"ligado": true` e o bloco `banco` (endereço, porta, base, usuário e senha do **seu** banco). Sem esse arquivo, fica só no disco (uma linha no log). Para desligar, `"ligado": false` ou apague o arquivo. O plugin não cria a tabela sozinho; crie no seu banco:
+
+```sql
+CREATE TABLE IF NOT EXISTS forja_espelho (
+  tipo VARCHAR(32) NOT NULL, chave VARCHAR(120) NOT NULL, uuid CHAR(36) NULL, nick VARCHAR(32) NULL,
+  dados LONGTEXT NOT NULL CHECK (JSON_VALID(dados)), hash CHAR(40) NOT NULL, atualizado_em DATETIME(3) NOT NULL,
+  PRIMARY KEY (tipo, chave), KEY ix_uuid (uuid), KEY ix_atualizado (atualizado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
 
 ## Compatibilidade e recomendações
 
@@ -141,7 +149,7 @@ O espelho só liga se existir `mods/ImperiumHub_ImperiumCore/espelho.json` com `
 ## Instalação
 
 1. Pare o servidor.
-2. Copie `ImperiumCore` (1.3.3+) e `ImperiumForja-1.2.1.jar` para a pasta `mods/`.
+2. Copie `ImperiumCore` (1.3.3+) e `ImperiumForja-1.2.2.jar` para a pasta `mods/`.
 3. (Opcional) Instale ImperiumEssentials (Menu do Reino e economia), DynamicTooltipsLib e Better LootBox.
 4. Suba o servidor; o `config.json` é criado.
 5. Ajuste XP, bônus, prêmios (nomes das caixas, valores ou nada) e `mundosSemXp`, e use `/forjaadm recarregar`.
@@ -178,6 +186,7 @@ A Forja grava na **auditoria central do ImperiumCore** (consulta em `/auditoria`
 
 ## Histórico de versões
 
+- **1.2.2** (23/12/2026) — aviso de licença (`LICENSE.txt`, pt/en) dentro do jar; nada muda no jogo.
 - **1.2.1** — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
 - **1.2.0** — auditoria central (subida de nível, prêmios, ações da equipe), prêmio de marco como operação única com retomada segura, modo seguro, economia ImperiumEssentials 1.4.2+, idioma por jogador e log técnico.
 - **1.1.0** — telas no molde padrão (jogador e equipe), opções no Menu do Reino, textos em pt-BR e en-US, escolha do jogador numa lista e sugestão de nicks.
@@ -185,5 +194,4 @@ A Forja grava na **auditoria central do ImperiumCore** (consulta em `/auditoria`
 - **1.0.0** — primeira versão: Maestria no item, bônus, títulos, raridades e prêmios nos marcos.
 
 ## Licença
-
-Todos os direitos reservados. Uso gratuito em qualquer servidor (inclusive com fins lucrativos); proibido revender, reenviar ou redistribuir o plugin, modificado ou não. Texto completo em [LICENSE](../LICENSE).
+Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).

@@ -1,28 +1,29 @@
 # Changelog — ImperiumMercador
 
-## 1.3.2 — Português
-- Primeira versão pública.
-- Baú do Mercador (comum e Real/VIP) que vende sozinho pelo preço de venda da loja e paga o dono mesmo fora do jogo.
-- Taxa, teto por dono, teto do servidor e limite de baús; item especial nunca é vendido.
-- Cada venda é uma operação única: nunca paga em dobro; resposta incerta trava o baú para a equipe decidir.
-- Alfaiate do Reino: vitrine semanal de roupas de mobs, retalhos fixos e atalho para a loja de roupas.
-- Telas no Menu do Reino; todas as opções do config.json editáveis no painel do ADM do ImperiumCore 1.4+.
-- Auditoria central de vendas, baús, entregas e trocas; pt-BR e en-US.
+## 1.3.4 — Português
+- Banco de dados opcional de verdade: chave `banco.ligado` (padrão de fábrica `false`, só arquivos locais). Config de versão anterior
+  migra sozinho, mantendo o banco de quem já usava.
+- Exige ImperiumCore 1.4.3+.
+- Textos e padrões sem o nome do servidor de origem.
+- Segue tudo da 1.3.2: Baú do Mercador (comum e Real/VIP) que vende sozinho pelo preço de venda da loja, taxa, tetos e limite de baús;
+  Alfaiate do Reino com vitrine semanal de roupas de mobs; operação única em vendas, entregas e trocas; auditoria central; telas no Menu
+  do Reino; opções editáveis no painel do ImperiumCore 1.4+; pt-BR e en-US.
 
-## 1.3.2 — English
-- First public release.
-- Merchant Chest (regular and Royal/VIP) that sells by itself at the shop sell price and pays the owner even offline.
-- Fee, per-owner cap, server-wide cap and chest limit; special items are never sold.
-- Each sale is a single-use operation: never paid twice; an uncertain answer locks the chest for staff to decide.
-- Royal Tailor: weekly showcase of mob outfits, fixed scraps trades and a clothing shop shortcut.
-- Realm Menu screens; every config.json option editable in the ImperiumCore 1.4+ admin panel.
-- Central audit of sales, chests, deliveries and trades; pt-BR and en-US.
+## 1.3.4 — English
+- Truly optional database: `banco.ligado` key (factory default `false`, local files only). Configs from earlier versions migrate on
+  their own, keeping the database for those who already used one.
+- Requires ImperiumCore 1.4.3+.
+- Texts and defaults without the origin server's name.
+- Everything from 1.3.2 stays: Merchant Chest (regular and Royal/VIP) that sells by itself at the shop sell price, fees, caps and chest
+  limit; Royal Tailor with a weekly showcase of mob outfits; single-use operations for sales, deliveries and trades; central audit;
+  Realm Menu screens; options editable in the ImperiumCore 1.4+ panel; pt-BR and en-US.
 
 ### Versões anteriores / Previous versions
-- 1.3.1 — revisão independente do Alfaiate / independent Tailor review.
+- 1.3.2 — opções no painel do ImperiumCore 1.4+ / options in the ImperiumCore 1.4+ panel.
+- 1.3.1 — revisão do Alfaiate / Tailor review.
 - 1.3.0 — Alfaiate do Reino / Royal Tailor.
 - 1.2.1 — pagamento em 3 estados / 3-state payment.
 - 1.2.0 — auditoria central e operação única / central audit and single-use operations.
 - 1.1.0 — telas e Menu do Reino / screens and Realm Menu.
 - 1.0.1 — revisão de segurança / security review.
-- 1.0.0 — primeira versão interna / first internal version.
+- 1.0.0 — primeira versão / first version.
