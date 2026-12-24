@@ -1,5 +1,7 @@
 ![](banner.png)
 
+[🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumRankup — ranks, rankup e prestígios com cerimônia de promoção e editor visual no jogo

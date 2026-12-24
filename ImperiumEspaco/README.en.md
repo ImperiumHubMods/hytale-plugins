@@ -1,5 +1,7 @@
 ![](banner.png)
 
+[🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumEspaco — a private island for each player, in a separate world

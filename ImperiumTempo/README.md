@@ -1,5 +1,7 @@
 ![](banner.png)
 
+[🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumTempo — ranking de tempo ativo, coroação semanal (Top do Reino), prêmios e Mural dos Campeões

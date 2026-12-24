@@ -1,5 +1,7 @@
 ![](banner.png)
 
+[🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumClas — Guerra de Clãs declarada, com janelas, cerco ao estandarte e prestígio

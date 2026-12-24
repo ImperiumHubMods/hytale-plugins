@@ -1,5 +1,7 @@
 ![](banner.png)
 
+[🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumGeradores — geradores de criaturas sem lag e com teto de produção

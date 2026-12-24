@@ -1,5 +1,7 @@
 ![](banner.png)
 
+[🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumForja — ferramentas e armas que sobem de nível com o uso (Maestria)

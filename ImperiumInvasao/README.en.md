@@ -1,5 +1,7 @@
 ![](banner.png)
 
+[🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumInvasao — scheduled co-op boss event with a war mood, hordes, a fair scoreboard and rewards

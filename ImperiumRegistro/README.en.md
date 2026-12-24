@@ -1,5 +1,7 @@
 ![](banner.png)
 
+[🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumRegistro — block, container and item logging with inspector, lookup, previewed rollback and inventory backups

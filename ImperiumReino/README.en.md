@@ -1,5 +1,7 @@
 ![](banner.png)
 
+[🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumReino — Kingdom Arrival, a living Capital, live holograms and a Kingdom Guide on its own screen
