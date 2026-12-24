@@ -110,7 +110,7 @@ Folder: `mods/ImperiumHub_ImperiumMissoes/` — `config.json` (below) and `catal
 | `segundosSalvar` | `30` | Data save interval |
 | `segundosPorComando` | `10` | Maximum wait for each prize command |
 
-**`catalogo.json`** — quests, daily reward (7-day cycle and milestones), Pass (season, levels, points per level, free/VIP prizes, `permissaoVip`), titles (id, name, color, LuckPerms group) and milestones. Created from the default catalog in the jar; an invalid catalog keeps the previous one. Default prizes use the `comum`, `rara`, `epica` and `lendaria` Better LootBox crates and `titulo_<id>` LuckPerms groups — create them on your server or change the catalog. Default texts are in Portuguese; translate them in the catalog. It does not appear in the settings panel (edit the file and run `/missoesadm recarregar`).
+**`catalogo.json`** — quests, daily reward (7-day cycle and milestones), Pass (season, levels, points per level, free/VIP prizes, `permissaoVip`), titles (id, name, color, LuckPerms group) and milestones. Created from the default catalog in the jar; an invalid catalog keeps the previous one. The factory season is an example **with no deadline** (`"passe": {"temporada": {"id": "t1", "nome": "Temporada 1", "inicio": "", "fim": ""}}`): the Pass stays open until you set your own dates (`YYYY-MM-DD`); changing the `id` starts a new season. Default prizes use the `comum`, `rara`, `epica` and `lendaria` Better LootBox crates and `titulo_<id>` LuckPerms groups — create them on your server or change the catalog. Default texts are in Portuguese; translate them in the catalog. It does not appear in the settings panel (edit the file and run `/missoesadm recarregar`).
 
 Data: `dados/jogadores/<uuid>.json` (with `.bak`) and `dados/nicks.json`. Texts: `Server/Languages/<language>/imperiummissoes.lang` (pt-BR and en-US).
 
@@ -195,6 +195,7 @@ Quests write to the **ImperiumCore central audit** (append-only journal with a h
 **The money prize did not arrive.** Without ImperiumEssentials 1.4.2+ it stays pending for staff in `/auditoria` › Operations.
 
 ## Version history
+- **1.2.6** (2026-12-24) — neutral factory Pass: sample season "Temporada 1" with no dates (= no deadline, no warning), default catalog titles and texts without "Temporada I"; an existing `catalogo.json` stays the same.
 - **1.2.5** (2026-12-23) — `banco.ligado: false` also applies to the shared connection; `/missoesadm status` and `recarregar` in both languages; money shown with the server's currency symbol (ImperiumCore 1.4.4+; was a fixed "R$").
 - **1.2.2** (2026-12-23) — config editable in the ImperiumCore 1.4+ admin panel (Realm Menu › Staff › Settings), with range checks, `.bak` and reload; player screen in the new layout (paged Pass and Titles, swap confirmation) and full en-US.
 - **1.2.1** (2026-12-23) — security review: economy check (ImperiumEssentials 1.4.2+), uncertain answers pending for staff, staff requests never duplicated, current name in commands.

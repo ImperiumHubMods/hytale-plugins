@@ -110,7 +110,7 @@ Pasta: `mods/ImperiumHub_ImperiumMissoes/` — `config.json` (abaixo) e `catalog
 | `segundosSalvar` | `30` | Intervalo de gravação dos dados |
 | `segundosPorComando` | `10` | Espera máxima de cada comando de prêmio |
 
-**`catalogo.json`** — missões, recompensa diária (ciclo de 7 dias e marcos), Passe (temporada, níveis, pontos por nível, prêmios grátis/VIP, `permissaoVip`), títulos (id, nome, cor, grupo do LuckPerms) e marcos. Nasce do catálogo padrão do jar; catálogo inválido mantém o anterior. Os prêmios padrão usam as caixas `comum`, `rara`, `epica` e `lendaria` do Better LootBox e os grupos `titulo_<id>` do LuckPerms — crie-os no seu servidor ou troque no catálogo. Ele não aparece no painel de configurações (edite o arquivo e use `/missoesadm recarregar`).
+**`catalogo.json`** — missões, recompensa diária (ciclo de 7 dias e marcos), Passe (temporada, níveis, pontos por nível, prêmios grátis/VIP, `permissaoVip`), títulos (id, nome, cor, grupo do LuckPerms) e marcos. Nasce do catálogo padrão do jar; catálogo inválido mantém o anterior. A temporada de fábrica é um exemplo **sem prazo** (`"passe": {"temporada": {"id": "t1", "nome": "Temporada 1", "inicio": "", "fim": ""}}`): o Passe fica aberto até você pôr as datas da sua (`AAAA-MM-DD`); trocar o `id` começa uma temporada nova. Os prêmios padrão usam as caixas `comum`, `rara`, `epica` e `lendaria` do Better LootBox e os grupos `titulo_<id>` do LuckPerms — crie-os no seu servidor ou troque no catálogo. Ele não aparece no painel de configurações (edite o arquivo e use `/missoesadm recarregar`).
 
 Dados: `dados/jogadores/<uuid>.json` (com `.bak`) e `dados/nicks.json`. Textos: `Server/Languages/<idioma>/imperiummissoes.lang` (pt-BR e en-US).
 
@@ -195,6 +195,7 @@ As missões gravam na **auditoria central do ImperiumCore** (diário só de acr�
 **O prêmio em dinheiro não caiu.** Sem o ImperiumEssentials 1.4.2+ ele fica pendente para a equipe em `/auditoria` › Operações.
 
 ## Histórico de versões
+- **1.2.6** (24/12/2026) — Passe de fábrica neutro: temporada de exemplo "Temporada 1" sem datas (= sem prazo, sem aviso), títulos e textos do catálogo padrão sem "Temporada I" e "Dinheiro na moeda do servidor"; quem já tem `catalogo.json` continua igual.
 - **1.2.5** (23/12/2026) — `banco.ligado: false` vale também para a conexão compartilhada; `/missoesadm status` e `recarregar` nos dois idiomas; valores em dinheiro com o símbolo da moeda do servidor (ImperiumCore 1.4.4+; antes "R$" fixo).
 - **1.2.2** (23/12/2026) — config editável no painel do ADM do ImperiumCore 1.4+ (Menu do Reino › Equipe › Configurações), com conferência de faixas, `.bak` e recarga; tela do jogador no molde novo (páginas no Passe e nos Títulos, confirmação da troca) e en-US completo.
 - **1.2.1** (23/12/2026) — revisão de segurança: economia conferida (ImperiumEssentials 1.4.2+), resposta incerta pendente para a equipe, pedidos da equipe sem duplicação, nome atual nos comandos.
