@@ -144,7 +144,7 @@ File: `mods/ImperiumHub_ImperiumClas/config.json` (created on first start). Relo
 | `minutosClaSumido` | `10` | Clan missing from SimpleClaims for this long = disbanded |
 | `permissaoFora` | `imperiumclas.fora` | Node left out of the ranking |
 
-**War-free zone:** the factory value (`default`, x 757, z 478, radius 160) is only an example. When installing, set the center of your
+**War-free zone:** the list starts empty. When installing, set the center of your
 spawn (or any safe area) in `config.json` and run `/guerraadm recarregar`. Example:
 `"zonasSemGuerra": [{"mundo": "default", "x": 0, "z": 0, "raio": 150}]`.
 
@@ -268,3 +268,13 @@ every 10 s (leaving and being kicked can't be told apart); invites, roles and gr
 
 ## License
 Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.
+
+## Works great with
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumArmazem/icone.png" alt="" width="32"> | [ImperiumArmazem](../ImperiumArmazem/README.en.md) | Virtual clan storage on claimed land. |
+| <img src="../ImperiumCompeticao/icone.png" alt="" width="32"> | [ImperiumCompeticao](../ImperiumCompeticao/README.en.md) | 1v1 PvP colosseum, seasons and events. |
+| <img src="../ImperiumDiscord/icone.png" alt="" width="32"> | [ImperiumDiscord](../ImperiumDiscord/README.en.md) | Chat and announcements between server and Discord. |
+| <img src="../ImperiumGuarda/icone.png" alt="" width="32"> | [ImperiumGuarda](../ImperiumGuarda/README.en.md) | Escalating punishments, no-fly zones and combat tag. |
+| <img src="../ImperiumTerreno/icone.png" alt="" width="32"> | [ImperiumTerreno](../ImperiumTerreno/README.en.md) | Extra options for claims (SimpleClaims). |

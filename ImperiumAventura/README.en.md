@@ -142,7 +142,7 @@ File: `mods/ImperiumHub_ImperiumAventura/config.json`. Reload: `/aventuraadm rec
 |---|---|---|
 | `caca.ligada` | `true` | Turns the Hunt on |
 | `caca.mundos` | `default` | Worlds where it applies |
-| `caca.spawnX` / `spawnZ` | `757` / `478` | Center for measuring distance (example; set your spawn) |
+| `caca.spawnX` / `spawnZ` | `null` | Center for measuring distance — empty = spawn of the elite's world |
 | `caca.distanciaPasso` / `bonusPorPasso` / `bonusMaximo` | `750` / `0.12` / `0.72` | Strength and loot bonus by distance |
 | `caca.estrelas[]` | ★: 120 + 3/level, XP 15, 1 point · ★★: 450 + 8/level, XP 60, 5 points, relic 1% | `reaisBase`, `reaisPorNivel`, `chaves` (chance per crate), `reliquiaChance`, `xp`, `pontos` |
 | `caca.reliquiaComandos` / `reliquiaNome` | `give {nick} Tritale_Heros_Bow --quantity=1` / `Arco do Herói` | Relic |
@@ -171,7 +171,7 @@ File: `mods/ImperiumHub_ImperiumAventura/config.json`. Reload: `/aventuraadm rec
 | `integracoes.site` / `segundosSite` / `eventos` | `true` / `15` / `true` | Copy and events in the database (only act with the database on) |
 
 **Before opening the server, adjust to your world:**
-- `caca.spawnX/spawnZ` — the center of your spawn (elite distance is measured from it).
+- `caca.spawnX/spawnZ` — empty uses the world spawn; set another center only if distance should count from somewhere else.
 - `masmorra.modelos[]` — the arena maps your server has; the default uses the `Tritale_Arena_Heros_Shade` instance, from a third-party
   content pack.
 - `masmorra.faixas[]` and the relics (`Tritale_*`) — NPC roles and items from mods; switch to the ones your server has. Use
@@ -282,6 +282,7 @@ items delivered to the inventory are saved right away, but chests, blocks and dr
 - **Who doesn't show in the ranking?** Anyone with the `permissaoFora` node (default `imperiumaventura.fora`).
 
 ## Version history
+- **1.2.5** (2026-12-23) — server currency through ImperiumCore 1.4.4 (no fixed "R$", also in the rules via `{{moeda}}`); `caca.spawnX/spawnZ` empty by default (world spawn); `/aventuraadm status`, `recarregar`, `conferir` and `testar` in the reader's language.
 - **1.2.4** (23/12/2026) — truly optional database (`banco.ligado`, default `false`; old configs migrate on their own); requires
   ImperiumCore 1.4.3+; complete English texts.
 - **1.2.2** — `config.json` editable through the ImperiumCore 1.4+ Settings screen.
@@ -295,3 +296,13 @@ items delivered to the inventory are saved right away, but chests, blocks and dr
 
 ## License
 Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.
+
+## Works great with
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumDiscord/icone.png" alt="" width="32"> | [ImperiumDiscord](../ImperiumDiscord/README.en.md) | Chat and announcements between server and Discord. |
+| <img src="../ImperiumHistoria/icone.png" alt="" width="32"> | [ImperiumHistoria](../ImperiumHistoria/README.en.md) | Story with NPCs, guild and professions. |
+| <img src="../ImperiumMissoes/icone.png" alt="" width="32"> | [ImperiumMissoes](../ImperiumMissoes/README.en.md) | Daily reward, quests and season pass. |
+| <img src="../ImperiumSorte/icone.png" alt="" width="32"> | [ImperiumSorte](../ImperiumSorte/README.en.md) | Lucky blocks. |
+| <img src="../ImperiumTesouros/icone.png" alt="" width="32"> | [ImperiumTesouros](../ImperiumTesouros/README.en.md) | Extra treasure in world chests. |

@@ -4,7 +4,7 @@
 
 # ImperiumRankup — ranks, rankup and prestiges with a promotion ceremony and an in-game visual editor
 
-> Version 1.5.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.5.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumRankup creates a **rank ladder** for your server. Players gather what the next rank asks for (money, level, playtime, items,
@@ -125,7 +125,7 @@ editor already saves and applies on its own).
 | `grupos.trocarGrupo` | `true` | Switches the permission group on rankup |
 | `grupos.provedor` | `auto` | `auto` (LuckPerms if present, otherwise Hytale groups), `luckperms`, `hytale` or `nenhum` (none) |
 | `grupos.protegidos` | `vip, vip+, mvp, admin, moderador, staff, OP` | Groups the plugin never removes (adjust to your group names) |
-| `economia.simbolo` | `R$ ` | Symbol before amounts |
+| `economia.simbolo` | empty | Symbol before amounts (empty = server currency from ImperiumCore 1.4.4+; then `formato` and `casasDecimais` come from there) |
 | `economia.formato` | `pt-BR` | `pt-BR` (1.000,50) or `en-US` (1,000.50) |
 | `economia.casasDecimais` | `0` | Decimal places shown |
 | `economia.usarFormatoDaEconomia` | `false` | Use the economy's own formatting (VaultUnlocked) |
@@ -148,7 +148,7 @@ editor already saves and applies on its own).
 | `prestigios.ativado` | `false` | Enables prestiges |
 | `prestigios.resetarRank` | `true` | On prestige, go back to the starting rank |
 | `prestigios.lista` | 3 examples (Prestígio I to III) | Each with `id`, `nome`, `grupo`, `requisitos`, `comandos`, `mensagens` |
-| `ranks` | 36 examples (Aldeão to Imperador) | Each with `id`, `nome`, `grupo` (empty = uses the id), `categoria` (optional), `proximo` (empty = top), `requisitos` (`tipo`, `valor`, `alvo`, `cobrar`), `comandos`, `desbloqueia`, `mensagens` |
+| `ranks` | 7 examples (Novato to Lenda, categories Iniciante/Aventureiro/Lenda) | Each with `id`, `nome`, `grupo` (empty = uses the id), `categoria` (optional), `proximo` (empty = top), `requisitos` (`tipo`, `valor`, `alvo`, `cobrar`), `comandos`, `desbloqueia`, `mensagens` |
 
 **Categories:** each rank's `categoria` field is optional and empty in the example ladder, so out of the box there is only the per-rank
 announcement. Fill in the ranks' category (in the editor, Ranks tab, or in `config.json`) to get the special announcement: when the
@@ -276,6 +276,7 @@ to link the error to what the player did.
   (same concepts: requirements, commands, messages and prestiges).
 
 ## Version history
+- **1.5.2** (2026-12-23) — generic example ladder (7 ranks in 3 categories: Iniciante, Aventureiro, Lenda; money only); empty factory `economia.simbolo` = server currency (ImperiumCore 1.4.4+); `/rankup3 reload` integrations summary in the language of whoever asks.
 - **1.5.1** (23/12/2026) — example ranks without ready-made perks (`desbloqueia` empty so each server describes its own) and a neutral
   webhook name (`ImperiumRankup`).
 - **1.5.0** — promotion ceremony: title, sound and particle on every rank; `categoria` field and a special announcement (sound and title
@@ -293,3 +294,13 @@ to link the error to what the player did.
 
 ## License
 Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.
+
+## Works great with
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumDiscord/icone.png" alt="" width="32"> | [ImperiumDiscord](../ImperiumDiscord/README.en.md) | Chat and announcements between server and Discord. |
+| <img src="../ImperiumEssentials/icone.png" alt="" width="32"> | [ImperiumEssentials](../ImperiumEssentials/README.en.md) | Essential commands: economy, homes, warps, kits, punishments. |
+| <img src="../ImperiumMissoes/icone.png" alt="" width="32"> | [ImperiumMissoes](../ImperiumMissoes/README.en.md) | Daily reward, quests and season pass. |
+| <img src="../ImperiumReino/icone.png" alt="" width="32"> | [ImperiumReino](../ImperiumReino/README.en.md) | Live-data holograms and server guide. |
+| <img src="../ImperiumTempo/icone.png" alt="" width="32"> | [ImperiumTempo](../ImperiumTempo/README.en.md) | Playtime ranking with rewards. |

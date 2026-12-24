@@ -4,7 +4,7 @@
 
 # ImperiumReino — Kingdom Arrival, a living Capital, live holograms and a Kingdom Guide on its own screen
 
-> Version 1.1.0 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.1.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Makes the server feel "alive" from the first minute.
@@ -116,19 +116,19 @@ Folder: `mods/ImperiumHub_ImperiumReino/` — `config.json` (below) and `hologra
 | `menu.apelidos` | `reino` | `/menu` aliases |
 | `menu.site` | empty | Your server's website address, used by the `link:site` button (empty = the button disappears) |
 | `menu.discord` | `/discord convite` | Discord text/command |
-| `menu.abas` | 7 tabs: carta, inicio, viajar, lojas, kits, ranking, ajuda | Tabs (`id`, `nome`, `tipo` = `itens`/`inicio`/`ranking`, `texto`, `itens[]`) |
+| `menu.abas` | 6 sample tabs: carta, inicio, viajar, kits, ranking, ajuda | Tabs (`id`, `nome`, `tipo` = `itens`/`inicio`/`ranking`, `texto`, `itens[]`) |
 | `menu.abas[].itens` | example buttons | Each button: `nome`, `descricao`, `acao` (`comando:<cmd>`, `ir:<destination>`, `aba:<id>`, `link:<url\|site>`) and `permissao` |
-| `destinos` | mercado, lojas, minijogos | `ir:` destinations (`nome`, `mundo`, `x`, `y`, `z`, `yaw`, `permissao`) |
+| `destinos` | spawn (world `default`, `null` coordinates) | `ir:` destinations (`nome`, `mundo`, `x`, `y`, `z`, `yaw`, `permissao`; `x`/`y`/`z` `null` = world spawn) |
 
 `hologramas.json` — a `hologramas[]` list with `id` (a–z, 0–9, `_`, `-`, up to 32), `ligado`, `mundo`, `x`, `y`, `z` (top line) and
 `linhas[]`. **It starts with no holograms**: create them with `/holograma criar`.
 
 **Before opening the server, adjust to your world:**
-- `destinos` — the coordinates of `mercado`, `lojas` and `minijogos` (world `minijogos`) are examples. Replace them with yours or delete
+- `destinos` — the factory default is only `spawn` (spawn of the `default` world). Add your own (e.g. market, arena) with coordinates or delete
   them; an `ir:` button with a missing destination doesn't show.
 - `chegada.mundoCapital` and `chegada.comandoCapital` — the name of your Capital (or spawn) world and the command that leads there.
 - `enfeites.pontos` — the spots in your Capital that should emit particles.
-- The King's Letter text, the Help tab and the button descriptions (e.g. "Bônus diário — R$ 250 + 1 Chave Comum") are examples, in
+- The King's Letter text, the Help tab and the button descriptions (e.g. "Kits — Os kits que você pode pegar") are examples, in
   Portuguese: edit them in `menu.abas` to match your economy and language.
 - The holograms' `{hora}` always uses Brasília time (not configurable in this version).
 
@@ -212,6 +212,7 @@ recompiling (ImperiumCore 1.3.1+): `/imperiumcore idioma exportar ImperiumReino`
   which shows the Guide as one of its options.
 
 ## Version history
+- **1.1.1** (2026-12-23) — generic factory menu and destinations (6 sample tabs; `spawn` destination at the world spawn, `null` coordinates = spawn); amounts in the server currency (ImperiumCore 1.4.4+); `/reinoadm status`, `recarregar` and `/holograma lista` in the language of whoever asks.
 - **1.1.0** (23/12/2026) — Kingdom Arrival (welcome, King's Letter and a title on the first Capital visit), living Capital (fixed
   particles) and the coronation wall on holograms (Kingdom Top and last crowned player, with ImperiumTempo 1.3.0+).
 - **1.0.5** — neutral default texts and values (your website and shop go in the config and `idiomas/`); `menu.site` empty by default.
@@ -222,3 +223,14 @@ recompiling (ImperiumCore 1.3.1+): `/imperiumcore idioma exportar ImperiumReino`
 
 ## License
 Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.
+
+## Works great with
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumEssentials/icone.png" alt="" width="32"> | [ImperiumEssentials](../ImperiumEssentials/README.en.md) | Essential commands: economy, homes, warps, kits, punishments. |
+| <img src="../ImperiumIdioma/icone.png" alt="" width="32"> | [ImperiumIdioma](../ImperiumIdioma/README.en.md) | Server console in Portuguese. |
+| <img src="../ImperiumLive/icone.png" alt="" width="32"> | [ImperiumLive](../ImperiumLive/README.en.md) | Automatic camera for live streams. |
+| <img src="../ImperiumPortal/icone.png" alt="" width="32"> | [ImperiumPortal](../ImperiumPortal/README.en.md) | Safe random teleport by level. |
+| <img src="../ImperiumRankup/icone.png" alt="" width="32"> | [ImperiumRankup](../ImperiumRankup/README.en.md) | Ranks and prestiges with configurable requirements. |
+| <img src="../ImperiumTempo/icone.png" alt="" width="32"> | [ImperiumTempo](../ImperiumTempo/README.en.md) | Playtime ranking with rewards. |

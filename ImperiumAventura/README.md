@@ -143,7 +143,7 @@ Arquivo: `mods/ImperiumHub_ImperiumAventura/config.json`. Recarregar: `/aventura
 |---|---|---|
 | `caca.ligada` | `true` | Liga a Caçada |
 | `caca.mundos` | `default` | Mundos onde vale |
-| `caca.spawnX` / `spawnZ` | `757` / `478` | Centro para medir a distância (exemplo; ponha o seu spawn) |
+| `caca.spawnX` / `spawnZ` | `null` | Centro para medir a distância — vazio = spawn do mundo da elite |
 | `caca.distanciaPasso` / `bonusPorPasso` / `bonusMaximo` | `750` / `0.12` / `0.72` | Bônus de força e saque pela distância |
 | `caca.estrelas[]` | ★: 120 + 3/nível, XP 15, 1 ponto · ★★: 450 + 8/nível, XP 60, 5 pontos, relíquia 1% | `reaisBase`, `reaisPorNivel`, `chaves` (chance por caixa), `reliquiaChance`, `xp`, `pontos` |
 | `caca.reliquiaComandos` / `reliquiaNome` | `give {nick} Tritale_Heros_Bow --quantity=1` / `Arco do Herói` | Relíquia |
@@ -172,7 +172,7 @@ Arquivo: `mods/ImperiumHub_ImperiumAventura/config.json`. Recarregar: `/aventura
 | `integracoes.site` / `segundosSite` / `eventos` | `true` / `15` / `true` | Cópia e eventos no banco (só agem com o banco ligado) |
 
 **Antes de abrir o servidor, ajuste ao seu mundo:**
-- `caca.spawnX/spawnZ` — o centro do seu spawn (a distância das elites é medida a partir dele).
+- `caca.spawnX/spawnZ` — vazios usam o spawn do mundo; grave outro centro só se a distância deve contar de outro lugar.
 - `masmorra.modelos[]` — os mapas de arena que o seu servidor tem; o padrão usa a instância `Tritale_Arena_Heros_Shade`, de um pacote de
   conteúdo de terceiros.
 - `masmorra.faixas[]` e as relíquias (`Tritale_*`) — papéis de NPC e itens de mods; troque pelos que o seu servidor tem. Use
@@ -283,6 +283,7 @@ entregues no inventário são salvos na hora, mas baús, blocos e itens no chão
 - **Quem não aparece no ranking?** Quem tiver o nó de `permissaoFora` (padrão `imperiumaventura.fora`).
 
 ## Histórico de versões
+- **1.2.5** (23/12/2026) — moeda do servidor pelo ImperiumCore 1.4.4 (sem "R$" fixo, também nas regras com `{{moeda}}`); `caca.spawnX/spawnZ` vazios de fábrica (spawn do mundo); `/aventuraadm status`, `recarregar`, `conferir` e `testar` no idioma de quem lê.
 - **1.2.4** (23/12/2026) — banco opcional de verdade (`banco.ligado`, padrão `false`; config antigo migra sozinho); exige ImperiumCore
   1.4.3+; textos em inglês completos.
 - **1.2.2** — `config.json` editável pela tela de Configurações do ImperiumCore 1.4+.
@@ -296,3 +297,13 @@ entregues no inventário são salvos na hora, mas baús, blocos e itens no chão
 
 ## Licença
 Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).
+
+## Combina com
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumDiscord/icone.png" alt="" width="32"> | [ImperiumDiscord](../ImperiumDiscord/README.md) | Chat e avisos entre o servidor e o Discord. |
+| <img src="../ImperiumHistoria/icone.png" alt="" width="32"> | [ImperiumHistoria](../ImperiumHistoria/README.md) | História com NPCs, guilda e ofícios. |
+| <img src="../ImperiumMissoes/icone.png" alt="" width="32"> | [ImperiumMissoes](../ImperiumMissoes/README.md) | Recompensa diária, missões e passe de temporada. |
+| <img src="../ImperiumSorte/icone.png" alt="" width="32"> | [ImperiumSorte](../ImperiumSorte/README.md) | Blocos da sorte. |
+| <img src="../ImperiumTesouros/icone.png" alt="" width="32"> | [ImperiumTesouros](../ImperiumTesouros/README.md) | Tesouros extras nos baús do mundo. |

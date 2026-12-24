@@ -144,7 +144,7 @@ Arquivo: `mods/ImperiumHub_ImperiumClas/config.json` (criado na primeira partida
 | `minutosClaSumido` | `10` | Clã sumido do SimpleClaims por esse tempo = desfeito |
 | `permissaoFora` | `imperiumclas.fora` | Nó fora do ranking |
 
-**Zona sem guerra:** o valor de fábrica (`default`, x 757, z 478, raio 160) é só um exemplo. Ao instalar, troque pelo centro do seu
+**Zona sem guerra:** de fábrica a lista vem vazia. Ao instalar, marque o centro do seu
 spawn (ou de qualquer área segura) no `config.json` e use `/guerraadm recarregar`. Exemplo:
 `"zonasSemGuerra": [{"mundo": "default", "x": 0, "z": 0, "raio": 150}]`.
 
@@ -269,3 +269,13 @@ placar e telas continuam.
 
 ## Licença
 Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).
+
+## Combina com
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumArmazem/icone.png" alt="" width="32"> | [ImperiumArmazem](../ImperiumArmazem/README.md) | Armazém virtual do clã no terreno. |
+| <img src="../ImperiumCompeticao/icone.png" alt="" width="32"> | [ImperiumCompeticao](../ImperiumCompeticao/README.md) | Coliseu PvP 1x1, temporadas e gincanas. |
+| <img src="../ImperiumDiscord/icone.png" alt="" width="32"> | [ImperiumDiscord](../ImperiumDiscord/README.md) | Chat e avisos entre o servidor e o Discord. |
+| <img src="../ImperiumGuarda/icone.png" alt="" width="32"> | [ImperiumGuarda](../ImperiumGuarda/README.md) | Punições em escada, áreas sem voo e marca de combate. |
+| <img src="../ImperiumTerreno/icone.png" alt="" width="32"> | [ImperiumTerreno](../ImperiumTerreno/README.md) | Opções extras para terrenos (SimpleClaims). |

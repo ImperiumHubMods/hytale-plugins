@@ -110,7 +110,7 @@ File: `mods/ImperiumHub_ImperiumRegistro/config.json`. Reload: `/registroadm rec
 | Key | Default | What it does |
 |---|---|---|
 | `idioma` | `pt-BR` | Server default language |
-| `servidor` | sample name | This server's name in the log and database — change it to yours |
+| `servidor` | `principal` | This server's name in the log and database — change it to yours |
 | `prefixo` | `&8[&6Registro&8] &r` | Chat message prefix |
 | `rollbackAtivo` | `false` | Turns undo/redo on |
 | `devolucaoAtiva` | `false` | Turns backup returns on (backups are recorded either way) |
@@ -235,6 +235,7 @@ or threw a bomb.
 - **Can I use it together with CoreProtect?** Yes: ImperiumRegistro uses `/registro`, not `/co`.
 
 ## Version history
+- **1.1.1** (2026-12-23) — reload and database alerts in `/registroadm estado` in both languages; `servidor` = `principal` by default.
 - **1.1.0** (2026-12-23) — undo/redo and inventory returns with the anti-duplication guarantees: preview rebuilt and compared before
   running (`rollback.validadePrevia`), rollback that only touches blocks without creating items (chests and broken blocks go to staff;
   options `moverItens`, `quebraDeJogador`, `quebraSemDono`), backup lineage, death returns only by forcing, staff decisions outside
@@ -245,3 +246,13 @@ or threw a bomb.
 
 ## License
 Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.
+
+## Works great with
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumCompeticao/icone.png" alt="" width="32"> | [ImperiumCompeticao](../ImperiumCompeticao/README.en.md) | 1v1 PvP colosseum, seasons and events. |
+| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.en.md) | Removes repeated harmless warnings from the console. |
+| <img src="../ImperiumGuarda/icone.png" alt="" width="32"> | [ImperiumGuarda](../ImperiumGuarda/README.en.md) | Escalating punishments, no-fly zones and combat tag. |
+| <img src="../ImperiumTumulo/icone.png" alt="" width="32"> | [ImperiumTumulo](../ImperiumTumulo/README.en.md) | Grave that keeps your items on death. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Secure API for staff AI agents. |

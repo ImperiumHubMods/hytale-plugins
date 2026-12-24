@@ -134,11 +134,11 @@ Arquivo: `mods/ImperiumHub_ImperiumPortal/config.json`. Recarregar: `/portaladm 
 
 ### Como adaptar ao seu mapa
 
-Os valores de fábrica de `rtp.centroX/centroZ`, `areasProibidas`, `portais` e `mundoCapital` vêm do mapa onde o plugin foi criado e **não servem no seu mundo**. Ao instalar:
+De fábrica `rtp.centroX/centroZ` ficam vazios (= spawn do `mundoDestino`) e `areasProibidas` e `portais` vêm vazios. Ao instalar:
 
-1. Vá ao centro do seu spawn e anote x e z (tecla de coordenadas). Ponha em `rtp.centroX` e `rtp.centroZ` (pelo painel de configurações ou no `config.json`).
-2. Em `areasProibidas`, troque as duas caixas de exemplo pelas áreas onde ninguém deve cair (spawn, arenas, cidades), com os cantos x1,z1 e x2,z2. Lista vazia `[]` também vale (só os terrenos e o raio mínimo protegem).
-3. Se tiver uma capital em mundo próprio, ponha o nome dele em `mundoCapital` e em `rtp.mundosPermitidos`; entre na capital, pare no meio do seu portal e rode `/portaladm portal` (grava a caixa 3×3). Sem capital, ponha `capital.proteger = false` e apague o portal de exemplo de `portais` (`[]`).
+1. Se os raios devem contar de outro lugar que não o spawn do mundo, anote x e z e ponha em `rtp.centroX` e `rtp.centroZ` (pelo painel de configurações ou no `config.json`).
+2. Em `areasProibidas`, marque as áreas onde ninguém deve cair (spawn, arenas, cidades), com os cantos x1,z1 e x2,z2. Lista vazia `[]` também vale (só os terrenos e o raio mínimo protegem).
+3. Se tiver uma capital em mundo próprio, ponha o nome dele em `mundoCapital` e em `rtp.mundosPermitidos`; entre na capital, pare no meio do seu portal e rode `/portaladm portal` (grava a caixa 3×3). Sem capital, ponha `capital.proteger = false` e deixe `portais` vazio (`[]`).
 4. `/portaladm recarregar`, depois `/portaladm zonas` e `/portaladm testar 1 5` para conferir.
 
 Listas de objetos (`zonas`, `areasProibidas`, `portais`, `npcsDeMod.naCapital`) aparecem só para leitura no painel; edite-as no `config.json`.
@@ -240,3 +240,12 @@ Com o ImperiumCore 1.3.3+, todo efeito do plugin vai para a **auditoria central*
 
 ## Licença
 Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).
+
+## Combina com
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumEspaco/icone.png" alt="" width="32"> | [ImperiumEspaco](../ImperiumEspaco/README.md) | Ilha privada para cada jogador. |
+| <img src="../ImperiumReino/icone.png" alt="" width="32"> | [ImperiumReino](../ImperiumReino/README.md) | Hologramas com dados ao vivo e guia do servidor. |
+| <img src="../ImperiumTerreno/icone.png" alt="" width="32"> | [ImperiumTerreno](../ImperiumTerreno/README.md) | Opções extras para terrenos (SimpleClaims). |
+| <img src="../ImperiumTumulo/icone.png" alt="" width="32"> | [ImperiumTumulo](../ImperiumTumulo/README.md) | Túmulo com os itens ao morrer. |

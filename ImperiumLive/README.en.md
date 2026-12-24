@@ -82,7 +82,7 @@ File: `mods/ImperiumHub_ImperiumLive/config.json`
 | `passeio.pontos` | `[]` | Points marked with `/live ponto add` (world, x, y, z, yaw, pitch); with points, the tour goes from one to the next. All in the same world, up to 40 |
 | `passeio.segundosPorPonto` | `8` | Time between points (2–120) |
 
-The default tour center (`757.5, 112, 478.5`) is only an example and almost certainly not your map's spawn: change `passeio.x/y/z` and `passeio.mundo`, or mark points with `/live ponto add`.
+By default the tour circles the spawn of world `passeio.mundo` (`passeio.x/y/z` empty). For another center, set all three numbers, or mark points with `/live ponto add`.
 
 Data: `mods/ImperiumHub_ImperiumLive/dados/sessoes.json` (active live sessions and return spot) and `dados/nao-filmar.json` (who asked for privacy).
 Reload: `/live recarregar`.
@@ -167,3 +167,11 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 
 ## License
 Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.
+
+## Works great with
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumDiscord/icone.png" alt="" width="32"> | [ImperiumDiscord](../ImperiumDiscord/README.en.md) | Chat and announcements between server and Discord. |
+| <img src="../ImperiumReino/icone.png" alt="" width="32"> | [ImperiumReino](../ImperiumReino/README.en.md) | Live-data holograms and server guide. |
+| <img src="../ImperiumVotos/icone.png" alt="" width="32"> | [ImperiumVotos](../ImperiumVotos/README.en.md) | Rewards for server list votes. |

@@ -82,7 +82,7 @@ Arquivo: `mods/ImperiumHub_ImperiumLive/config.json`
 | `passeio.pontos` | `[]` | Pontos marcados com `/live ponto add` (mundo, x, y, z, yaw, pitch); com pontos, o passeio vai de um ao outro. Todos no mesmo mundo, até 40 |
 | `passeio.segundosPorPonto` | `8` | Tempo entre pontos (2–120) |
 
-O centro padrão do passeio (`757.5, 112, 478.5`) é só um exemplo e quase certamente não é o spawn do seu mapa: troque `passeio.x/y/z` e `passeio.mundo`, ou marque pontos com `/live ponto add`.
+De fábrica o passeio gira em volta do spawn do mundo `passeio.mundo` (`passeio.x/y/z` vazios). Para outro centro, grave os três números, ou marque pontos com `/live ponto add`.
 
 Dados: `mods/ImperiumHub_ImperiumLive/dados/sessoes.json` (live ligada e lugar de volta) e `dados/nao-filmar.json` (quem pediu privacidade).
 Recarregar: `/live recarregar`.
@@ -167,3 +167,11 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 
 ## Licença
 Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).
+
+## Combina com
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumDiscord/icone.png" alt="" width="32"> | [ImperiumDiscord](../ImperiumDiscord/README.md) | Chat e avisos entre o servidor e o Discord. |
+| <img src="../ImperiumReino/icone.png" alt="" width="32"> | [ImperiumReino](../ImperiumReino/README.md) | Hologramas com dados ao vivo e guia do servidor. |
+| <img src="../ImperiumVotos/icone.png" alt="" width="32"> | [ImperiumVotos](../ImperiumVotos/README.md) | Recompensas por voto em listas de servidores. |

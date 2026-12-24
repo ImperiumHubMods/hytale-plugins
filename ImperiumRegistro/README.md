@@ -109,7 +109,7 @@ Arquivo: `mods/ImperiumHub_ImperiumRegistro/config.json`. Recarregar: `/registro
 | Chave | Padrão | O que faz |
 |---|---|---|
 | `idioma` | `pt-BR` | Idioma padrão do servidor |
-| `servidor` | nome de exemplo | Nome deste servidor no registro e no banco — troque pelo nome do seu |
+| `servidor` | `principal` | Nome deste servidor no registro e no banco — troque pelo nome do seu |
 | `prefixo` | `&8[&6Registro&8] &r` | Prefixo das mensagens no chat |
 | `rollbackAtivo` | `false` | Liga desfazer/refazer |
 | `devolucaoAtiva` | `false` | Liga a devolução de backups (os backups são gravados de qualquer forma) |
@@ -233,6 +233,7 @@ ou atirou a bomba também não é informado pelo jogo.
 - **Posso usar junto com o CoreProtect?** Sim: o Registro usa `/registro`, não `/co`.
 
 ## Histórico de versões
+- **1.1.1** (23/12/2026) — recarregar e alertas do banco no `/registroadm estado` nos dois idiomas; `servidor` = `principal` de fábrica.
 - **1.1.0** (23/12/2026) — desfazer/refazer e devolução de inventário com as garantias contra duplicação: prévia refeita e comparada
   antes de executar (`rollback.validadePrevia`), rollback que só mexe em bloco sem criar item (baú e bloco quebrado vão para a equipe;
   opções `moverItens`, `quebraDeJogador`, `quebraSemDono`), linhagem de backups, devolução de morte só forçando, decisão da equipe
@@ -243,3 +244,13 @@ ou atirou a bomba também não é informado pelo jogo.
 
 ## Licença
 Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qualquer servidor de Hytale, pessoal ou comercial. Pode configurar e traduzir à vontade. Proibido revender ou redistribuir o plugin, original ou modificado, fora do CurseForge e do repositório oficial (github.com/ImperiumHubMods/hytale-plugins).
+
+## Combina com
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumCompeticao/icone.png" alt="" width="32"> | [ImperiumCompeticao](../ImperiumCompeticao/README.md) | Coliseu PvP 1x1, temporadas e gincanas. |
+| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.md) | Tira do console os avisos repetidos e inofensivos. |
+| <img src="../ImperiumGuarda/icone.png" alt="" width="32"> | [ImperiumGuarda](../ImperiumGuarda/README.md) | Punições em escada, áreas sem voo e marca de combate. |
+| <img src="../ImperiumTumulo/icone.png" alt="" width="32"> | [ImperiumTumulo](../ImperiumTumulo/README.md) | Túmulo com os itens ao morrer. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.md) | API segura para agentes de IA da equipe. |

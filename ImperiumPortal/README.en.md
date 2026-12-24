@@ -134,11 +134,11 @@ File: `mods/ImperiumHub_ImperiumPortal/config.json`. Reload: `/portaladm recarre
 
 ### Adapting it to your map
 
-The factory values of `rtp.centroX/centroZ`, `areasProibidas`, `portais` and `mundoCapital` come from the map the plugin was created on and **do not fit your world**. When installing:
+By default `rtp.centroX/centroZ` are empty (= spawn of `mundoDestino`) and `areasProibidas` and `portais` start empty. When installing:
 
-1. Go to the center of your spawn and note x and z. Put them in `rtp.centroX` and `rtp.centroZ` (settings panel or `config.json`).
-2. In `areasProibidas`, replace the two example boxes with the areas nobody should land in (spawn, arenas, towns), using corners x1,z1 and x2,z2. An empty list `[]` is fine too (claims and the minimum radius still protect).
-3. If you have a capital in its own world, put its name in `mundoCapital` and in `rtp.mundosPermitidos`; enter the capital, stand in the middle of your portal and run `/portaladm portal` (saves the 3×3 box). No capital? Set `capital.proteger = false` and remove the example portal from `portais` (`[]`).
+1. If the radii should count from somewhere other than the world spawn, note x and z and put them in `rtp.centroX` and `rtp.centroZ` (settings panel or `config.json`).
+2. In `areasProibidas`, mark the areas nobody should land in (spawn, arenas, towns), using corners x1,z1 and x2,z2. An empty list `[]` is fine too (claims and the minimum radius still protect).
+3. If you have a capital in its own world, put its name in `mundoCapital` and in `rtp.mundosPermitidos`; enter the capital, stand in the middle of your portal and run `/portaladm portal` (saves the 3×3 box). No capital? Set `capital.proteger = false` and leave `portais` empty (`[]`).
 4. `/portaladm recarregar`, then `/portaladm zonas` and `/portaladm testar 1 5` to check.
 
 Lists of objects (`zonas`, `areasProibidas`, `portais`, `npcsDeMod.naCapital`) are read-only in the panel; edit them in `config.json`.
@@ -240,3 +240,12 @@ With ImperiumCore 1.3.3+, every effect of the plugin goes to the **central audit
 
 ## License
 Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale server, personal or commercial. You may configure and translate it freely. Reselling or redistributing the plugin, original or modified, outside CurseForge and the official repository (github.com/ImperiumHubMods/hytale-plugins) is not allowed.
+
+## Works great with
+
+| | Plugin | |
+|---|---|---|
+| <img src="../ImperiumEspaco/icone.png" alt="" width="32"> | [ImperiumEspaco](../ImperiumEspaco/README.en.md) | Private island for each player. |
+| <img src="../ImperiumReino/icone.png" alt="" width="32"> | [ImperiumReino](../ImperiumReino/README.en.md) | Live-data holograms and server guide. |
+| <img src="../ImperiumTerreno/icone.png" alt="" width="32"> | [ImperiumTerreno](../ImperiumTerreno/README.en.md) | Extra options for claims (SimpleClaims). |
+| <img src="../ImperiumTumulo/icone.png" alt="" width="32"> | [ImperiumTumulo](../ImperiumTumulo/README.en.md) | Grave that keeps your items on death. |
