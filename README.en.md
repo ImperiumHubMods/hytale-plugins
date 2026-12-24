@@ -10,41 +10,41 @@ Plugins for Hytale servers, in English and Portuguese. Downloads, manuals and su
 
 ## Plugins
 
-| | Plugin | What it does |
-|---|---|---|
-| <img src="ImperiumCore/icone.png" alt="" width="48"> | [ImperiumCore](ImperiumCore/README.en.md) | Base library, required by the others. In-game settings, permissions and audit log. |
-| <img src="ImperiumArmazem/icone.png" alt="" width="48"> | [ImperiumArmazem](ImperiumArmazem/README.en.md) | Virtual clan storage on claimed land. |
-| <img src="ImperiumAventura/icone.png" alt="" width="48"> | [ImperiumAventura](ImperiumAventura/README.en.md) | Endless dungeon and elite creature hunts. |
-| <img src="ImperiumBanco/icone.png" alt="" width="48"> | [ImperiumBanco](ImperiumBanco/README.en.md) | Player bank with statement and daily interest. |
-| <img src="ImperiumClas/icone.png" alt="" width="48"> | [ImperiumClas](ImperiumClas/README.en.md) | Clan wars. |
-| <img src="ImperiumCompeticao/icone.png" alt="" width="48"> | [ImperiumCompeticao](ImperiumCompeticao/README.en.md) | 1v1 PvP colosseum, seasons and events. |
-| <img src="ImperiumDiscord/icone.png" alt="" width="48"> | [ImperiumDiscord](ImperiumDiscord/README.en.md) | Chat and announcements between server and Discord. |
-| <img src="ImperiumEspaco/icone.png" alt="" width="48"> | [ImperiumEspaco](ImperiumEspaco/README.en.md) | Private island for each player. |
-| <img src="ImperiumEssentials/icone.png" alt="" width="48"> | [ImperiumEssentials](ImperiumEssentials/README.en.md) | Essential commands: economy, homes, warps, kits, punishments. |
-| <img src="ImperiumFiltro/icone.png" alt="" width="48"> | [ImperiumFiltro](ImperiumFiltro/README.en.md) | Removes repeated harmless warnings from the console. |
-| <img src="ImperiumForja/icone.png" alt="" width="48"> | [ImperiumForja](ImperiumForja/README.en.md) | Tools and weapons that level up with use. |
-| <img src="ImperiumFrascos/icone.png" alt="" width="48"> | [ImperiumFrascos](ImperiumFrascos/README.en.md) | Store and transfer XP between skills (MMOSkillTree). |
-| <img src="ImperiumGeradores/icone.png" alt="" width="48"> | [ImperiumGeradores](ImperiumGeradores/README.en.md) | Creature drop generators, lag-free. |
-| <img src="ImperiumGuarda/icone.png" alt="" width="48"> | [ImperiumGuarda](ImperiumGuarda/README.en.md) | Escalating punishments, no-fly zones and combat tag. |
-| <img src="ImperiumHistoria/icone.png" alt="" width="48"> | [ImperiumHistoria](ImperiumHistoria/README.en.md) | Story with NPCs, guild and professions. |
-| <img src="ImperiumIdioma/icone.png" alt="" width="48"> | [ImperiumIdioma](ImperiumIdioma/README.en.md) | Server console in Portuguese. |
-| <img src="ImperiumInvasao/icone.png" alt="" width="48"> | [ImperiumInvasao](ImperiumInvasao/README.en.md) | Scheduled cooperative boss fight. |
-| <img src="ImperiumLive/icone.png" alt="" width="48"> | [ImperiumLive](ImperiumLive/README.en.md) | Automatic camera for live streams. |
-| <img src="ImperiumMercador/icone.png" alt="" width="48"> | [ImperiumMercador](ImperiumMercador/README.en.md) | Chest that sells its contents at shop price. |
-| <img src="ImperiumMissoes/icone.png" alt="" width="48"> | [ImperiumMissoes](ImperiumMissoes/README.en.md) | Daily reward, quests and season pass. |
-| <img src="ImperiumPortal/icone.png" alt="" width="48"> | [ImperiumPortal](ImperiumPortal/README.en.md) | Safe random teleport by level. |
-| <img src="ImperiumRankup/icone.png" alt="" width="48"> | [ImperiumRankup](ImperiumRankup/README.en.md) | Ranks and prestiges with configurable requirements. |
-| <img src="ImperiumRegistro/icone.png" alt="" width="48"> | [ImperiumRegistro](ImperiumRegistro/README.en.md) | Block and chest logging with rollback. |
-| <img src="ImperiumReino/icone.png" alt="" width="48"> | [ImperiumReino](ImperiumReino/README.en.md) | Live-data holograms and server guide. |
-| <img src="ImperiumReliquias/icone.png" alt="" width="48"> | [ImperiumReliquias](ImperiumReliquias/README.en.md) | Special owner-bound VIP items. |
-| <img src="ImperiumSorte/icone.png" alt="" width="48"> | [ImperiumSorte](ImperiumSorte/README.en.md) | Lucky blocks. |
-| <img src="ImperiumTempo/icone.png" alt="" width="48"> | [ImperiumTempo](ImperiumTempo/README.en.md) | Playtime ranking with rewards. |
-| <img src="ImperiumTerreno/icone.png" alt="" width="48"> | [ImperiumTerreno](ImperiumTerreno/README.en.md) | Extra options for claims (SimpleClaims). |
-| <img src="ImperiumTesouros/icone.png" alt="" width="48"> | [ImperiumTesouros](ImperiumTesouros/README.en.md) | Extra treasure in world chests. |
-| <img src="ImperiumTumulo/icone.png" alt="" width="48"> | [ImperiumTumulo](ImperiumTumulo/README.en.md) | Grave that keeps your items on death. |
-| <img src="ImperiumVigia/icone.png" alt="" width="48"> | [ImperiumVigia](ImperiumVigia/README.en.md) | Secure API for staff AI agents. |
-| <img src="ImperiumVip/icone.png" alt="" width="48"> | [ImperiumVip](ImperiumVip/README.en.md) | Timed VIP ranks (LuckPerms). |
-| <img src="ImperiumVotos/icone.png" alt="" width="48"> | [ImperiumVotos](ImperiumVotos/README.en.md) | Rewards for server list votes. |
+| | Plugin | What it does | Download |
+|---|---|---|---|
+| <img src="ImperiumCore/icone.png" alt="" width="48"> | [ImperiumCore](ImperiumCore/README.en.md) | Base library, required by the others. In-game settings, permissions and audit log. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumCore-1.4.4) |
+| <img src="ImperiumArmazem/icone.png" alt="" width="48"> | [ImperiumArmazem](ImperiumArmazem/README.en.md) | Virtual clan storage on claimed land. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumArmazem-1.2.4) |
+| <img src="ImperiumAventura/icone.png" alt="" width="48"> | [ImperiumAventura](ImperiumAventura/README.en.md) | Endless dungeon and elite creature hunts. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumAventura-1.2.5) |
+| <img src="ImperiumBanco/icone.png" alt="" width="48"> | [ImperiumBanco](ImperiumBanco/README.en.md) | Player bank with statement and daily interest. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumBanco-1.2.6) |
+| <img src="ImperiumClas/icone.png" alt="" width="48"> | [ImperiumClas](ImperiumClas/README.en.md) | Clan wars. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumClas-1.2.4) |
+| <img src="ImperiumCompeticao/icone.png" alt="" width="48"> | [ImperiumCompeticao](ImperiumCompeticao/README.en.md) | 1v1 PvP colosseum, seasons and events. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumCompeticao-1.2.7) |
+| <img src="ImperiumDiscord/icone.png" alt="" width="48"> | [ImperiumDiscord](ImperiumDiscord/README.en.md) | Chat and announcements between server and Discord. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumDiscord-1.2.3) |
+| <img src="ImperiumEspaco/icone.png" alt="" width="48"> | [ImperiumEspaco](ImperiumEspaco/README.en.md) | Private island for each player. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumEspaco-1.2.3) |
+| <img src="ImperiumEssentials/icone.png" alt="" width="48"> | [ImperiumEssentials](ImperiumEssentials/README.en.md) | Essential commands: economy, homes, warps, kits, punishments. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumEssentials-1.4.7) |
+| <img src="ImperiumFiltro/icone.png" alt="" width="48"> | [ImperiumFiltro](ImperiumFiltro/README.en.md) | Removes repeated harmless warnings from the console. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumFiltro-1.0.3) |
+| <img src="ImperiumForja/icone.png" alt="" width="48"> | [ImperiumForja](ImperiumForja/README.en.md) | Tools and weapons that level up with use. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumForja-1.2.3) |
+| <img src="ImperiumFrascos/icone.png" alt="" width="48"> | [ImperiumFrascos](ImperiumFrascos/README.en.md) | Store and transfer XP between skills (MMOSkillTree). | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumFrascos-1.2.5) |
+| <img src="ImperiumGeradores/icone.png" alt="" width="48"> | [ImperiumGeradores](ImperiumGeradores/README.en.md) | Creature drop generators, lag-free. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumGeradores-1.2.6) |
+| <img src="ImperiumGuarda/icone.png" alt="" width="48"> | [ImperiumGuarda](ImperiumGuarda/README.en.md) | Escalating punishments, no-fly zones and combat tag. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumGuarda-1.2.2) |
+| <img src="ImperiumHistoria/icone.png" alt="" width="48"> | [ImperiumHistoria](ImperiumHistoria/README.en.md) | Story with NPCs, guild and professions. | |
+| <img src="ImperiumIdioma/icone.png" alt="" width="48"> | [ImperiumIdioma](ImperiumIdioma/README.en.md) | Server console in Portuguese. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumIdioma-1.1.3) |
+| <img src="ImperiumInvasao/icone.png" alt="" width="48"> | [ImperiumInvasao](ImperiumInvasao/README.en.md) | Scheduled cooperative boss fight. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumInvasao-1.3.1) |
+| <img src="ImperiumLive/icone.png" alt="" width="48"> | [ImperiumLive](ImperiumLive/README.en.md) | Automatic camera for live streams. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumLive-1.0.4) |
+| <img src="ImperiumMercador/icone.png" alt="" width="48"> | [ImperiumMercador](ImperiumMercador/README.en.md) | Chest that sells its contents at shop price. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumMercador-1.3.5) |
+| <img src="ImperiumMissoes/icone.png" alt="" width="48"> | [ImperiumMissoes](ImperiumMissoes/README.en.md) | Daily reward, quests and season pass. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumMissoes-1.2.5) |
+| <img src="ImperiumPortal/icone.png" alt="" width="48"> | [ImperiumPortal](ImperiumPortal/README.en.md) | Safe random teleport by level. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumPortal-1.2.4) |
+| <img src="ImperiumRankup/icone.png" alt="" width="48"> | [ImperiumRankup](ImperiumRankup/README.en.md) | Ranks and prestiges with configurable requirements. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumRankup-1.5.2) |
+| <img src="ImperiumRegistro/icone.png" alt="" width="48"> | [ImperiumRegistro](ImperiumRegistro/README.en.md) | Block and chest logging with rollback. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumRegistro-1.1.1) |
+| <img src="ImperiumReino/icone.png" alt="" width="48"> | [ImperiumReino](ImperiumReino/README.en.md) | Live-data holograms and server guide. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumReino-1.1.1) |
+| <img src="ImperiumReliquias/icone.png" alt="" width="48"> | [ImperiumReliquias](ImperiumReliquias/README.en.md) | Special owner-bound VIP items. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumReliquias-1.2.5) |
+| <img src="ImperiumSorte/icone.png" alt="" width="48"> | [ImperiumSorte](ImperiumSorte/README.en.md) | Lucky blocks. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumSorte-1.2.4) |
+| <img src="ImperiumTempo/icone.png" alt="" width="48"> | [ImperiumTempo](ImperiumTempo/README.en.md) | Playtime ranking with rewards. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumTempo-1.3.1) |
+| <img src="ImperiumTerreno/icone.png" alt="" width="48"> | [ImperiumTerreno](ImperiumTerreno/README.en.md) | Extra options for claims (SimpleClaims). | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumTerreno-1.2.4) |
+| <img src="ImperiumTesouros/icone.png" alt="" width="48"> | [ImperiumTesouros](ImperiumTesouros/README.en.md) | Extra treasure in world chests. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumTesouros-1.2.5) |
+| <img src="ImperiumTumulo/icone.png" alt="" width="48"> | [ImperiumTumulo](ImperiumTumulo/README.en.md) | Grave that keeps your items on death. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumTumulo-1.2.4) |
+| <img src="ImperiumVigia/icone.png" alt="" width="48"> | [ImperiumVigia](ImperiumVigia/README.en.md) | Secure API for staff AI agents. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumVigia-1.0.2) |
+| <img src="ImperiumVip/icone.png" alt="" width="48"> | [ImperiumVip](ImperiumVip/README.en.md) | Timed VIP ranks (LuckPerms). | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumVip-1.2.4) |
+| <img src="ImperiumVotos/icone.png" alt="" width="48"> | [ImperiumVotos](ImperiumVotos/README.en.md) | Rewards for server list votes. | [⬇️ GitHub](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumVotos-1.3.4) |
 
 Each folder has the plugin's full manual: commands, permissions and configuration.
 
