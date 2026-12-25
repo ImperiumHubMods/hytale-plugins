@@ -1,5 +1,21 @@
 # Changelog — ImperiumPortal
 
+## 1.2.5 — Português
+- **Viagem dentro da zona do nível:** um mapa das zonas (mesma conta do nível das criaturas do RPGLeveling) é feito uma vez por mundo e o sorteio escolhe pontos DENTRO da zona do jogador — acabou a busca num anel enorme que caía em outra zona e desistia. O anel antigo fica só como reserva (`rtp.sortearNaZona`, `passoMapaZonas`, `raioMapaZonas`).
+- **Chegada segura de verdade:** a proteção vale desde o teleporte e só começa a contar quando o jogador se mexe no destino (tela de carregamento longa não gasta a proteção), até `segundosProtecaoMaxima`; durante a proteção o jogador fica **fora da mira das criaturas** (`invisivelNaProtecao`) além de não levar dano.
+- **Segunda conferência de criaturas na chegada:** 2 s depois de chegar (as criaturas do lugar já carregaram) confere de novo e, se houver criatura perto, leva o jogador a outro lugar seguro sem cobrar espera (`reconferirChegada`, `realocacoesMaximas`). A conferência da busca também espera mais as criaturas do chunk recém-carregado.
+- **Cuidado de noite:** de noite (luz do sol abaixo de `luzMinimaDia`) o raio de criaturas é maior (`raioMonstrosNoite`) e a proteção mais longa (`segundosProtecaoNoite`), com aviso ao jogador.
+- **Portal:** dispara na primeira passada e, se a busca falhar com o jogador ainda dentro, tenta de novo sozinho (sem precisar sair e entrar); partícula visível de fábrica (`MagicPortal_ForgottenTemple`).
+- **Equipe:** `/portaladm espera limpar <nick>`; `/portaladm blocos achar|livres|mover` (mundo da capital, funciona pelo console; mover leva blocos grandes com rotação e anota o comando de desfazer em `blocos.log`); status mostra o mapa das zonas e as realocações.
+
+## 1.2.5 — English
+- **Travel inside the level zone:** a zone map (same math as RPGLeveling creature levels) is built once per world and the draw picks points INSIDE the player's zone — no more huge ring search that landed in other zones and gave up. The old ring stays only as a fallback (`rtp.sortearNaZona`, `passoMapaZonas`, `raioMapaZonas`).
+- **Truly safe arrival:** protection starts at the teleport and only starts counting down once the player moves at the destination (a long loading screen no longer burns it), up to `segundosProtecaoMaxima`; while protected the player is **out of creatures' sight** (`invisivelNaProtecao`) besides taking no damage.
+- **Second creature check on arrival:** 2 s after arriving (the spot's creatures are loaded) it checks again and, if a creature is near, moves the player to another safe spot with no cooldown (`reconferirChegada`, `realocacoesMaximas`). The search check also waits longer for creatures of freshly loaded chunks.
+- **Night care:** at night (sunlight below `luzMinimaDia`) the creature radius is larger (`raioMonstrosNoite`) and protection longer (`segundosProtecaoNoite`), with a message to the player.
+- **Portal:** triggers on the first pass and, if the search fails while the player is still inside, retries on its own (no need to step out and back in); visible particle by default (`MagicPortal_ForgottenTemple`).
+- **Staff:** `/portaladm espera limpar <nick>`; `/portaladm blocos achar|livres|mover` (capital world, works from the console; move carries big blocks with rotation and logs the undo command in `blocos.log`); status shows the zone map and relocations.
+
 ## 1.2.4 — Português
 - Primeira versão pública.
 - `/rtp` para um lugar seguro na zona do nível do jogador (RPGLeveling), fora de terrenos e áreas proibidas.
