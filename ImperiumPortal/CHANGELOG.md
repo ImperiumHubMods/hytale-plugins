@@ -1,5 +1,19 @@
 # Changelog — ImperiumPortal
 
+## 1.2.6 — Português
+- Revisão de segurança da chegada protegida: a realocação (criatura perto na chegada) não teleporta se o jogador entrou em combate, atacou (perdeu a proteção) ou a chegada mudou, e uma realocação que estourou o tempo nunca roda depois.
+- Ninguém fica invulnerável nem fora da mira das criaturas por engano: sair do jogo, sair do mundo de destino ou a chegada não se confirmar encerra ou encurta a proteção, e a mira é devolvida a todo jogador que não está mais protegido.
+- Chegada reconhecida também quando o jogador já andou para longe do ponto (a contagem curta da proteção começa na hora).
+- O sorteio dentro da zona respeita o raio mínimo e o máximo depois do ajuste ao chunk; o mapa das zonas nunca passa do `raioMaximo`.
+- `/portaladm blocos mover`: movimento com reivindicação atômica (um movimento dado como falho não roda depois) e auditoria/`blocos.log` com o resultado real (parcial = erro).
+
+## 1.2.6 — English
+- Safe-arrival security review: relocation (creature near on arrival) does not teleport if the player entered combat, attacked (lost protection) or the arrival changed, and a relocation that timed out never runs later.
+- Nobody stays invulnerable or out of creatures' sight by mistake: leaving the game, leaving the destination world or an unconfirmed arrival ends or shortens protection, and sight is restored to every player no longer protected.
+- Arrival is also recognized when the player already walked away from the spot (the short protection countdown starts right away).
+- The in-zone draw honors the minimum and maximum radius after the chunk adjustment; the zone map never goes beyond `raioMaximo`.
+- `/portaladm blocos mover`: atomic claim (a move reported as failed never runs later) and audit/`blocos.log` with the real result (partial = error).
+
 ## 1.2.5 — Português
 - **Viagem dentro da zona do nível:** um mapa das zonas (mesma conta do nível das criaturas do RPGLeveling) é feito uma vez por mundo e o sorteio escolhe pontos DENTRO da zona do jogador — acabou a busca num anel enorme que caía em outra zona e desistia. O anel antigo fica só como reserva (`rtp.sortearNaZona`, `passoMapaZonas`, `raioMapaZonas`).
 - **Chegada segura de verdade:** a proteção vale desde o teleporte e só começa a contar quando o jogador se mexe no destino (tela de carregamento longa não gasta a proteção), até `segundosProtecaoMaxima`; durante a proteção o jogador fica **fora da mira das criaturas** (`invisivelNaProtecao`) além de não levar dano.
