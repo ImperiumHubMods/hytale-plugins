@@ -165,6 +165,13 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 **Recommended**
 - **ImperiumMissoes** (vote quests) · any economy for money prizes.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| JHS-Votifier | Conflict | It is the vote receiver and must stay installed, but it has its own rewards, announcement, reminder, vote party, streaks and offline votes. With those on, players get rewards and messages twice (its streak feature can even fire the same vote twice). | Use JHS-Votifier only as the receiver: turn off its rewards, chat announcement and reminder, vote party, streaks and offline votes. |
+| EssentialsPlus (economy) or any other mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: the money part of the reward is not credited (it is logged); the rest of the reward is delivered normally. Nothing is ever paid twice. | For money rewards, let ImperiumEssentials 1.4.2+ own `/money`; otherwise prefer item or key rewards. |
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore`, `JHS-Votifier` and `ImperiumVotos-1.3.3.jar` in `mods/`.

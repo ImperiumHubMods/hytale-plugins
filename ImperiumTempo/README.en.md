@@ -184,6 +184,12 @@ connection, otherwise off) and writes the value to the file. Nothing changes for
 **Recommended**
 - **ImperiumRankup** (playtime requirement on the ladder) · **ImperiumAventura** and **ImperiumInvasao** (other weekly rankings).
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| EssentialsPlus (economy) or any other mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: money prizes from the podium and the crowning stay saved. Nothing is ever paid twice. | For money rewards, let ImperiumEssentials 1.4.2+ own `/money`; otherwise prefer item or key rewards. |
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` (1.4.3+) and `ImperiumTempo-1.3.0.jar` in `mods/`.

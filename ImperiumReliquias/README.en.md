@@ -145,6 +145,10 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 - **ImperiumVip** — the relics were designed as a VIP Pass perk.
 - **ImperiumForja** — another special-items system that goes well with the relics.
 
+## Do not use with
+
+No known conflicts with third-party mods as of this version. Found one? Open an issue on GitHub.
+
 ## Installation
 1. Stop the server.
 2. Put the ImperiumCore (1.3.3+) jar and the ImperiumReliquias jar in `mods/`.

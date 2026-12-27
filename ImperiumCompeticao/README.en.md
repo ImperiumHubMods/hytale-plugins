@@ -205,6 +205,12 @@ The password stays only in the server's `config.json`.
 **Recommended**
 - **ImperiumRankup** · **ImperiumHistoria**.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| EssentialsPlus (economy) or any other mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: money prizes stay saved until staff pays them with `/competicaoadm pagar <nick>`. Nothing is ever paid twice. | For money rewards, let ImperiumEssentials 1.4.2+ own `/money`; otherwise prefer item or key rewards. |
+
 ## Installation
 1. Stop the server.
 2. Put ImperiumCore (1.4.3+) and `ImperiumCompeticao-1.2.7.jar` in `mods/` (and ImperiumEssentials, VaultUnlocked and SimpleClaims if you

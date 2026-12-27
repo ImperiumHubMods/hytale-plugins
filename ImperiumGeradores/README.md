@@ -159,6 +159,12 @@ CREATE TABLE IF NOT EXISTS geradores_espelho (
 - Uma loja que venda os blocos de gerador (ex.: **ImperiumMercador** ou **BetterShopAuction**) — ou entregue com `/geradoresadm dar`.
 - **LuckPerms** com ranks (ex.: **ImperiumRankup**) — para dar limites e tetos maiores por rank.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| Alec's Animal Husbandry | Convive (automático) | A criatura de vitrine do gerador não é um NPC (é só um modelo parado, sem IA e sem gravação no mundo), então a Lanterna de Alma desse mod não consegue capturá-la: não há como duplicar bicho. | Nada; podem ficar juntos. |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque em `mods/` os jars do ImperiumCore (1.3.3+), do ImperiumGeradores e, se quiser, do VaultUnlocked (com um plugin de economia) e do BetterShopAuction.

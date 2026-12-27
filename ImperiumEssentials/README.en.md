@@ -392,6 +392,14 @@ filled in, otherwise off — and writes the value to the file. Nothing changes f
   **ImperiumGuarda** (Guard panel in the Staff category) · a character progression mod (MMOSkillTree or RPGLeveling) to fill the
   Character category.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| EssentialsPlus | Coexists (automatic) | Essentials reads EssentialsPlus' `disabledCommands` and only registers the commands it freed (`/msg`, `/r`, `/mail`, `/mute` and `/unmute` only all five together). The Essentials economy stays off while the EssentialsPlus economy is on (never two economies). `/spawn` and `/tp` always belong to Essentials. | You can keep it. To switch for good: `/essmigrar simular` and `/essmigrar aplicar` (homes, warps, spawns, kits, balances, mutes, temporary bans and more), then remove EssentialsPlus. |
+| AdminUI | Replaces | Essentials has the staff index at `/admin` (with AdminUI's shortcuts), ban, whitelist, mute, backup and the admin stick. Both use the `/admin` command, and each has its own mute list that does not talk to the other. | Run `/essmigrar aplicar` (brings mutes and admin stick choices) and remove AdminUI. |
+| BetterModlist | Replaces | Essentials has `/modlist` (`/mods`) with search and filters; both use the `/modlist` command. | Remove BetterModlist (there is no data to migrate). |
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` (1.4.3+) and `ImperiumEssentials-1.4.6.jar` in `mods/`.

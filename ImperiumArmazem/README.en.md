@@ -168,6 +168,10 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 **Recommended**
 - **ImperiumTerreno** (advanced options for the same claim) · **ImperiumMercador**.
 
+## Do not use with
+
+No known conflicts with third-party mods as of this version. Found one? Open an issue on GitHub.
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore`, `SimpleClaims` and `ImperiumArmazem-1.2.3.jar` in `mods/`.

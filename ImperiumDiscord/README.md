@@ -197,6 +197,13 @@ apague o arquivo). O log da partida diz se o espelho ligou.
 **Recomendados**
 - **ImperiumVotos** · **ImperiumRankup** · **ImperiumClas** (anuncia guerras no canal de conquistas).
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| EssentialsPlus | Conflito | Os dois registram `/discord`; o ImperiumDiscord não desliga o do EssentialsPlus sozinho. | Ponha `discord` no `disabledCommands` do EssentialsPlus. |
+| ImperiumLive (antigo) | Substitui | Virou o módulo Live do ImperiumDiscord; o jar separado não recebe mais atualizações. | Substitui — remova o jar antigo (mesma pasta e config). |
+
 ## Instalação
 1. Crie um aplicativo e um robô no portal de desenvolvedores do Discord, ligue a **Message Content Intent** (Bot › Privileged Gateway
    Intents) e convide o robô ao seu servidor do Discord.

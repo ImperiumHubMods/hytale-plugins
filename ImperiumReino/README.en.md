@@ -173,6 +173,10 @@ those plugins use a database, Reino still reads through the plugin itself, with 
 - **ImperiumEssentials** (Realm Menu), **ImperiumRankup** and **ImperiumTempo** for complete holograms · **ImperiumHistoria** (the King's
   Letter "Start the story" button) · **ImperiumPortal** (the Capital Portal).
 
+## Do not use with
+
+No known conflict with third-party mods as of this version. Found one? Open an issue on GitHub.
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` and `ImperiumReino-1.1.0.jar` in `mods/`.

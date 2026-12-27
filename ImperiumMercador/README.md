@@ -201,6 +201,10 @@ conexão, senão desliga — e grava o valor no `config.json`. Nada muda para qu
 - **ImperiumBanco** · **ImperiumArmazem** · **ImperiumTerreno** ou **SimpleClaims** (proteja o chão embaixo do baú) · um mod de NPC
   (ex.: HyCitizens) que rode `/alfaiate` como o jogador ao clicar.
 
+## Não use junto com
+
+Nenhum conflito conhecido com mods de terceiros até esta versão. Achou um? Abra uma issue no GitHub.
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque em `mods/` o `ImperiumCore` (1.4.3+), o VaultUnlocked (com um plugin de economia), o BetterShopAuction e o

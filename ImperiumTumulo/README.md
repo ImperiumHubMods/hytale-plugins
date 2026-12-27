@@ -165,6 +165,12 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 - **ImperiumVip** (ou qualquer grupo VIP) para o baú de casa · **ImperiumClas** (guerras de clã) · **BetterMap** (o marcador do túmulo
   convive com o dele) · **EssentialsPlus** (o `/back` leva para perto do túmulo).
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| Gravestones | Substitui | Faz a mesma coisa (túmulo com os itens na morte). Os dois agem na mesma morte; o Gravestones não declara ordem com o drop do jogo e guarda os itens dentro do bloco do mundo, que explosão, rollback ou quebra podem apagar. | Remova o Gravestones. Não há migrador: antes de tirá-lo, deixe os jogadores recolherem os túmulos abertos dele. |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore` e `ImperiumTumulo-1.2.3.jar` em `mods/`.

@@ -175,6 +175,10 @@ conexão preenchida, senão desliga — e grava o valor no `config.json`. Nada m
 **Recomendados**
 - **ImperiumRankup** (ranks que liberam limites maiores) · **ImperiumVip**.
 
+## Não use junto com
+
+Nenhum conflito conhecido com mods de terceiros até esta versão. Achou um? Abra uma issue no GitHub.
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore` (1.4.3+) e `ImperiumBanco-1.2.5.jar` em `mods/`.

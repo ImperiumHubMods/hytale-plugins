@@ -210,6 +210,13 @@ connection, otherwise off) and writes the value to the file. Nothing changes for
 - An area-protection plugin for the arena (without blocking creatures or damage) · **ImperiumClas** (invasion points in clan prestige)
   · **ImperiumTempo** and **ImperiumAventura** (other weekly rankings).
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| MajorDungeons | Conflict | The default boss `Azaroth` is a MajorDungeons creature, and that mod treats it as its own boss inside the Invasion arena too: a second health bar (its own, always full, because the boss's real health never drops) shows next to ours, and its arena logic may add health packs and a guard shield. If Azaroth really dies (for example by `/kill`), MajorDungeons gives its reward to every attacker, outside the Invasion's cap. On a normal ending the Invasion removes the boss, so that extra reward does not fire. | Remove `Azaroth` from `chefe.rodizio` in `config.json` and use bosses from another mod (the `Endgame_*` ones, for example) or `Construct_Ancient_Dark_Titan`, which is not a MajorDungeons boss. |
+| EssentialsPlus (economy) or another mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: the money reward stays with the staff. Nothing is ever paid twice. | Use ImperiumEssentials 1.4.2+ as the owner of `/money`, or point `premios.comandoDinheiro` to your economy's command under another name (runs once, never repeated). |
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` (1.4.3+) and `ImperiumInvasao-1.3.0.jar` in `mods/` (plus the mods that provide the creatures).

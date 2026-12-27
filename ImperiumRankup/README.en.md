@@ -222,6 +222,12 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 - **ImperiumDiscord** (rank role on Discord) · **ImperiumBanco** (per-rank limit) · a VaultUnlocked-compatible economy and LuckPerms, to
   use the full ladder.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| EssentialsPlus (economy) or any other mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: a rank-up whose rewards include a `money` command is refused (nothing is charged). Nothing is ever paid twice. | For money rewards, let ImperiumEssentials 1.4.2+ own `/money`; otherwise prefer item or key rewards. |
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` and `ImperiumRankup-1.5.1.jar` in `mods/`.

@@ -200,6 +200,13 @@ the file). The startup log says whether the mirror is on.
 **Recommended**
 - **ImperiumVotos** · **ImperiumRankup** · **ImperiumClas** (announces wars in the achievements channel).
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| EssentialsPlus | Conflict | Both register `/discord`; ImperiumDiscord does not turn off EssentialsPlus' one by itself. | Add `discord` to EssentialsPlus' `disabledCommands`. |
+| ImperiumLive (old) | Replaces | It became ImperiumDiscord's Live module; the separate jar gets no more updates. | Replaces — remove the old jar (same folder and config). |
+
 ## Installation
 1. Create an application and a bot in the Discord developer portal, enable the **Message Content Intent** (Bot › Privileged Gateway
    Intents) and invite the bot to your Discord server.

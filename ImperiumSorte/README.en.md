@@ -135,6 +135,12 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 - **ImperiumTesouros** and **ImperiumForja** — other reward systems that go well with the blocks.
 - **LuckPerms** — to give `imperiumsorte.admin` to staff.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| EssentialsPlus (economy) or another mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: the money reward is not paid (logged as not delivered). Nothing is ever paid twice. | Use ImperiumEssentials 1.4.2+ as the owner of `/money`, or point `comandoDinheiro` to your economy's command under another name (runs once, never repeated). |
+
 ## Installation
 1. Stop the server.
 2. Put the ImperiumCore (1.3.3+) jar and the ImperiumSorte jar in `mods/`.

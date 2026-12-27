@@ -203,6 +203,14 @@ CREATE TABLE IF NOT EXISTS portal_espelho (
 **Recommended**
 - ImperiumGuarda (region protection) · ImperiumTerreno · an NPC mod to populate the capital.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| EssentialsPlus | Conflict | Both register `/rtp`; the Portal does not turn off EssentialsPlus' one by itself. | Add `rtp` to EssentialsPlus' `disabledCommands`. The wait-reduction nodes (`essentialsplus.rtp.reduce.cooldown.*`) still work in the Portal. |
+| HiddenTeleporters | Replaces | The Portal reads its `warps_hidden.json` and returns the warps to the game file; while the mod is installed, `warps.json` is kept as a mirror. | Check with `/portaladm warps previa`, apply with `/portaladm warps aplicar` and remove HiddenTeleporters (the old file is kept as `.migrado`). |
+| ImperiumEspaco (old) | Replaces | It became the Portal's Space module; the separate jar gets no more updates. | Replaces — remove the old jar (the configuration still applies). |
+
 ## Installation
 
 1. Stop the server.

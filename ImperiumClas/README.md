@@ -241,8 +241,8 @@ conexão, senão desliga) e grava o valor no arquivo. Nada muda para quem já us
 **Exigências (obrigatório)**
 - Hytale `>=0.8.0 <0.9.0` (testado no servidor 0.8.3) · Java 25.
 - **ImperiumCore** `>=1.4.3`.
-- **SimpleClaims (Buuz135)** — exigido na prática: os clãs SÃO os grupos de terreno dele; sem ele o plugin liga, mas não há clãs nem
-  guerra.
+- **SimpleClaims (Buuz135)** — opcional desde a 1.4.0: com ele instalado, os terrenos e clãs continuam sendo os dele; sem ele, o Clas
+  usa o núcleo próprio. Para trocar, use o migrador (prévia primeiro) e depois remova o SimpleClaims.
 
 **Integra com (opcional — funciona sem)**
 - **ImperiumEssentials** (1.4.2+) — as telas aparecem no **Menu do Reino** (Correio e mensagens › Guerra de clãs; painel em Equipe) com
@@ -256,6 +256,14 @@ conexão, senão desliga) e grava o valor no arquivo. Nada muda para quem já us
 **Recomendados**
 - **ImperiumCompeticao**, **ImperiumInvasao** e **ImperiumHistoria** (somam prestígio pelo banco) · **ImperiumTerreno** (terrenos do
   SimpleClaims com tela).
+
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| SimpleClaims | Substitui | Desde a 1.4.0 o Clas tem clã e terreno próprios. Com o SimpleClaims instalado, o modo `auto` deixa o núcleo próprio desligado e a guerra usa os clãs dele (nada fica duplicado). | Para trocar: `/clas migrar simpleclaims simular` e depois `aplicar`; remova o SimpleClaims e reinicie (o núcleo próprio liga sozinho). |
+| WorldProtect | Substitui | O módulo Regiões faz o que ele fazia. Com o WorldProtect instalado, o modo `auto` deixa as Regiões desligadas (nunca duas proteções de região). | `/rg migrar simular` e `/rg migrar aplicar`; remova o WorldProtect e reinicie. |
+| PartyPro | Substitui | O Clas tem grupo temporário próprio (`/grupo`, HUD, chat e ping do grupo). Com o núcleo próprio ligado e o PartyPro instalado, ficam dois sistemas de grupo. | `/clas migrar partypro simular` e depois `aplicar` (senhas de grupo não são importadas); remova o PartyPro. |
 
 ## Instalação
 1. Pare o servidor.

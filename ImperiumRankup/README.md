@@ -222,6 +222,12 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 - **ImperiumDiscord** (cargo do rank no Discord) · **ImperiumBanco** (limite por rank) · uma economia compatível com VaultUnlocked e o
   LuckPerms, para usar a escada completa.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| EssentialsPlus (economia) ou outro mod dono do `/money` | Convive (automático) | O plugin confere quem é o dono do `/money`. Se não for o ImperiumEssentials 1.4.2+, ele não roda o `/money`: a subida de rank cujas recompensas têm um comando `money` é recusada (nada é cobrado). Nada é pago em dobro. | Para prêmios em dinheiro, use o ImperiumEssentials 1.4.2+ como dono do `/money`; senão, prefira prêmios em itens ou chaves. |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore` e `ImperiumRankup-1.5.1.jar` em `mods/`.

@@ -145,6 +145,10 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 - **ImperiumVip** — as relíquias foram pensadas como vantagem do Passe VIP.
 - **ImperiumForja** — outro sistema de itens especiais que combina com as relíquias.
 
+## Não use junto com
+
+Nenhum conflito conhecido com mods de terceiros até esta versão. Achou um? Abra uma issue no GitHub.
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque o jar do ImperiumCore (1.3.3+) e o do ImperiumReliquias em `mods/`.

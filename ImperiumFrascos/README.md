@@ -129,6 +129,10 @@ CREATE TABLE IF NOT EXISTS frascos_espelho (
 - **ImperiumForja** e **ImperiumRankup** — outras formas de progressão que combinam com o XP por habilidade.
 - **ImperiumVip** — para dar `imperiumfrascos.capacidade.vip` como vantagem do VIP.
 
+## Não use junto com
+
+Nenhum conflito conhecido com mods de terceiros até esta versão. Achou um? Abra uma issue no GitHub.
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque em `mods/` os jars do ImperiumCore (1.3.3+), do MMOSkillTree, do VaultUnlocked com um plugin de economia (se for cobrar) e do ImperiumFrascos.

@@ -201,6 +201,13 @@ log nem na tela.
 - MariaDB/MySQL em servidores grandes (pesquisa rápida e estatísticas).
 - Pode rodar ao lado do **CoreProtect** durante uma troca (comandos diferentes).
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| CoreProtect | Substitui | O Registro faz o registro de blocos, a pesquisa, o desfazer e as funções do CoreProtect que faltavam. Os dois podem rodar juntos durante uma troca (o Registro usa `/registro`, não `/co`), e cada um guarda o próprio histórico. | Use os dois só durante a troca e depois remova o CoreProtect. Não há migrador do histórico dele. |
+| ImperiumVigia (antigo) | Substitui | Vem dentro do Registro desde a 1.2.0. Se o jar antigo ficar, o módulo não sobe (nunca duas portas abertas). | Substitui — remova o jar antigo (mesma pasta e mesmas chaves). |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumRegistro-1.2.3.jar` em `mods/` (e, se quiser, o ImperiumCore e o ImperiumEssentials). Se você tinha o `ImperiumVigia-*.jar`, tire-o: o Vigia já vem dentro deste jar.

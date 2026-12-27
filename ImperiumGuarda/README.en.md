@@ -6,7 +6,7 @@
 
 # ImperiumGuarda — anticheat punishment ladder, no-fly zones and combat tag
 
-> Version 1.6.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.6.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumGuarda is a companion to HyAntiCheat. The anticheat detects and corrects cheating; the guard decides **what to do with the
@@ -174,6 +174,12 @@ blocks nothing.
 **Recommended**
 - HyAntiCheat + LuckPerms; ImperiumEssentials for a unified staff panel.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| HyAntiCheat | Replaces | Since 1.5.0 Guarda has its own anticheat, written from scratch (off by default in `anticheat.ligado`). Use a single anticheat: with both on, the same thing is watched twice. With Guarda's anticheat off, HyAntiCheat keeps calling the ladder (`/guarda punir`) as usual. | Use only one: turn on `anticheat.ligado` and remove HyAntiCheat, or keep HyAntiCheat with `anticheat.ligado = false` (default). |
+
 ## Installation
 1. Stop the server.
 2. Put ImperiumCore (1.3.1+), `ImperiumGuarda-1.2.1.jar` and HyAntiCheat in `mods/`.
@@ -226,6 +232,7 @@ deliver items or money. Each punishment also stays in the Guard's history and mo
   Avoid overlapping them.
 
 ## Version history
+- **1.6.2** (2026-12-27) — `rede.ipsDaPonte` ships with `127.0.0.1` only; each server adds its own relay IPs in `config.json`.
 - **1.6.1** (2026-12-27) — pardoning a ladder ban given by staff needs authority over who applied it; Essentials authority rechecked every 60 s; a ban swap that fails without restoring blocks the account from joining.
 - **1.6.0** (2026-12-27) — the ladder ban never replaces another staff member's ban; `perdoarban` with Essentials authority (OWNER > ADMIN > moderation); nick checked against the official profile service (duplicates refused); anticheat never bans on its own (locked in code); a failed ban swap restores the previous one; setback never goes back to before a teleport.
 - **1.5.0** (2026-12-27) — full anticheat (the rest of HyAntiCheat), never bans on its own.

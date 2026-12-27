@@ -159,6 +159,12 @@ CREATE TABLE IF NOT EXISTS geradores_espelho (
 - A shop that sells the generator blocks (e.g. **ImperiumMercador** or **BetterShopAuction**) — or hand them out with `/geradoresadm dar`.
 - **LuckPerms** with ranks (e.g. **ImperiumRankup**) — to give higher limits and caps per rank.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| Alec's Animal Husbandry | Coexists (automatic) | The generator's display creature is not an NPC (just a still model, no AI, never saved to the world), so this mod's Soul Lantern cannot capture it: no way to duplicate mobs. | Nothing; they can be used together. |
+
 ## Installation
 1. Stop the server.
 2. Put in `mods/` the jars of ImperiumCore (1.3.3+), ImperiumGeradores and, if you want, VaultUnlocked (with an economy plugin) and BetterShopAuction.

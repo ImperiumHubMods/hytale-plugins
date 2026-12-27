@@ -215,6 +215,15 @@ and dashboards. The file is still the source of truth: the game never depends on
 - **Recommended:** LuckPerms, to use the Permissions screen with "grant/remove".
 - It is a dependency of almost every Imperium plugin; each one states the minimum Core version in its own page.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| PlaceholderAPI | Coexists (automatic) | The Core has its own placeholders and publishes them to PlaceholderAPI. With PlaceholderAPI installed, `/papi` stays with it and the Core's move to `/imperium placeholders`. | Nothing: you can keep both. |
+| CheeInteracts | Replaces | The Core's Interactions module registers the same three interactions (`CI_PlaceBlockBypass`, `CI_PlaceFluidBypass`, `CI_ExactStatsCondition`) under the same names. With both, one overwrites the other; the Core registers again to keep them and warns in the log. | Remove CheeInteracts; blocks that use these interactions keep working through the Core. First check that no pack lists CheeInteracts as a dependency in its manifest. |
+| ImperiumFiltro (old) | Replaces | It became a Core module; the separate jar gets no more updates. | Replaces — remove the old jar (the configuration still applies). |
+| ImperiumIdioma (old) | Replaces | It became a Core module; the separate jar gets no more updates. | Replaces — remove the old jar (the configuration still applies). |
+
 ## Installation
 
 1. Stop the server.

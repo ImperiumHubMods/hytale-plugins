@@ -143,6 +143,12 @@ Para desligar o espelho: `"ligado": false` no `espelho.json` (ou apague o arquiv
 **Recomendados**
 - ImperiumSorte e ImperiumForja (economia de itens raros), Better LootBox (caixas das chaves).
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| EssentialsPlus (economia) ou outro mod dono do `/money` | Convive (automático) | O plugin confere quem é o dono do `/money`. Se não for o ImperiumEssentials 1.4.2+, ele não roda o `/money`: o tesouro em dinheiro não sai (fica registrado como não entregue). Nada é pago em dobro. | Use o ImperiumEssentials 1.4.2+ como dono do `/money`, ou troque `comandoDinheiro` pelo comando da sua economia com outro nome (roda uma vez, sem repetição). |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore` (1.4.3+) e `ImperiumTesouros-1.2.4.jar` em `mods/`.

@@ -175,6 +175,10 @@ was already filled in, off otherwise — and writes the value to `config.json`. 
 **Recommended**
 - **ImperiumRankup** (ranks that unlock higher limits) · **ImperiumVip**.
 
+## Do not use with
+
+No known conflicts with third-party mods as of this version. Found one? Open an issue on GitHub.
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` (1.4.3+) and `ImperiumBanco-1.2.5.jar` in `mods/`.

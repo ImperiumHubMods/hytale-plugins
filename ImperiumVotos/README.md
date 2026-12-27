@@ -164,6 +164,13 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 **Recomendados**
 - **ImperiumMissoes** (missões de voto) · qualquer economia para prêmios em dinheiro.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| JHS-Votifier | Conflito | Ele é o receptor dos votos e deve ficar instalado, mas tem recompensas, anúncio, lembrete, festa, sequência e voto offline próprios. Com eles ligados, o jogador recebe prêmio e aviso em dobro (a sequência dele chega a disparar o mesmo voto duas vezes). | Use o JHS-Votifier só como receptor: desligue nele as recompensas, o anúncio e o lembrete no chat, a festa, a sequência e os votos offline. |
+| EssentialsPlus (economia) ou outro mod dono do `/money` | Convive (automático) | O plugin confere quem é o dono do `/money`. Se não for o ImperiumEssentials 1.4.2+, ele não roda o `/money`: a parte em dinheiro da recompensa não é creditada (fica registrada no log); o resto da recompensa sai normalmente. Nada é pago em dobro. | Para prêmios em dinheiro, use o ImperiumEssentials 1.4.2+ como dono do `/money`; senão, prefira prêmios em itens ou chaves. |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore`, `JHS-Votifier` e `ImperiumVotos-1.3.3.jar` em `mods/`.

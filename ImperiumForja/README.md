@@ -150,6 +150,14 @@ CREATE TABLE IF NOT EXISTS forja_espelho (
 **Recomendados**
 - **ImperiumSorte** e **ImperiumTesouros** — mais motivos para minerar e explorar com a ferramenta que sobe de nível.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| LevelTools | Substitui | Faz a mesma coisa (ferramenta que sobe de nível com o uso). Os dois juntos dão nível e bônus à mesma ferramenta, com regras diferentes; no LevelTools, subir de nível repara a ferramenta inteira, o que a deixa praticamente eterna. Na nossa leitura, ele nem carregava no Hytale 0.8.3. | Remova o LevelTools. Não há migrador: os níveis dele não passam para a Forja. |
+| Socket Reforge | Conflito | O refino dele pode quebrar o item (30% de chance na configuração lida). Num servidor com a Forja, isso destrói uma ferramenta que levou muito tempo para subir de nível. | Configure o Socket Reforge para não quebrar o item no refino, ou avise os jogadores do risco. |
+| EssentialsPlus (economia) ou outro mod dono do `/money` | Convive (automático) | O plugin confere quem é o dono do `/money`. Se não for o ImperiumEssentials 1.4.2+, ele não roda o `/money`: os prêmios em dinheiro ficam guardados. Nada é pago em dobro. | Use o ImperiumEssentials 1.4.2+ como dono do `/money`, ou troque `comandoDinheiro` pelo comando da sua economia com outro nome (roda uma vez, sem repetição). |
+
 ## Instalação
 
 1. Pare o servidor.

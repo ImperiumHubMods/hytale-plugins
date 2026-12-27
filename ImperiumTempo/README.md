@@ -183,6 +183,12 @@ conexão, senão desliga) e grava o valor no arquivo. Nada muda para quem já us
 **Recomendados**
 - **ImperiumRankup** (requisito de tempo de jogo na escada) · **ImperiumAventura** e **ImperiumInvasao** (outros rankings semanais).
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| EssentialsPlus (economia) ou outro mod dono do `/money` | Convive (automático) | O plugin confere quem é o dono do `/money`. Se não for o ImperiumEssentials 1.4.2+, ele não roda o `/money`: os prêmios em dinheiro do pódio e da coroação ficam guardados. Nada é pago em dobro. | Para prêmios em dinheiro, use o ImperiumEssentials 1.4.2+ como dono do `/money`; senão, prefira prêmios em itens ou chaves. |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore` (1.4.3+) e `ImperiumTempo-1.3.0.jar` em `mods/`.

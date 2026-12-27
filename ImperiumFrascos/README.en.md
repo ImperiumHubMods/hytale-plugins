@@ -129,6 +129,10 @@ CREATE TABLE IF NOT EXISTS frascos_espelho (
 - **ImperiumForja** and **ImperiumRankup** — other progression systems that go well with per-skill XP.
 - **ImperiumVip** — to hand out `imperiumfrascos.capacidade.vip` as a VIP perk.
 
+## Do not use with
+
+No known conflicts with third-party mods as of this version. Found one? Open an issue on GitHub.
+
 ## Installation
 1. Stop the server.
 2. Put in `mods/` the jars of ImperiumCore (1.3.3+), MMOSkillTree, VaultUnlocked with an economy plugin (if you will charge) and ImperiumFrascos.

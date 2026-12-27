@@ -147,6 +147,12 @@ Without Core 1.4, edit `config.json` and run `/missoesadm recarregar`.
 **Recommended**
 - ImperiumTempo · ImperiumSorte · ImperiumRankup.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| EssentialsPlus (economy) or any other mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: the money prize stays pending for staff and is never retried on its own. Nothing is ever paid twice. | For money rewards, let ImperiumEssentials 1.4.2+ own `/money`; otherwise prefer item or key rewards. |
+
 ## Installation
 
 1. Stop the server.

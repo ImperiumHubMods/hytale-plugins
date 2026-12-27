@@ -230,6 +230,13 @@ connection, otherwise off) and writes the value to the file. Nothing changes for
 - **ImperiumTumulo** (nobody loses items outside the dungeon) · **PartyPro** (groups) · **ImperiumTempo** and **ImperiumInvasao** (other
   weekly rankings).
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| MajorDungeons | Conflict | The dungeon guardian `Cult_Knight_Miniboss` is a MajorDungeons creature, and that mod treats it as its own boss in any world: a second health bar (its own) shows up, its arena logic may drop health packs and, when the guardian dies, MajorDungeons hands out its own reward, outside Aventura's cap. | Replace the Cult guardians (`Cult_*`) in `masmorra.faixas[].guardioes` with creatures from another mod or the base game, or accept the extra bar and reward. |
+| EssentialsPlus (economy) or another mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: the money reward stays with the staff. Nothing is ever paid twice. | Use ImperiumEssentials 1.4.2+ as the owner of `/money`, or point `premios.comandoDinheiro` to your economy's command under another name (runs once, never repeated). |
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` (1.4.3+) and `ImperiumAventura-1.2.4.jar` in `mods/`.

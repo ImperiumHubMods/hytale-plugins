@@ -167,6 +167,10 @@ To turn it off: `"ligado": false` in `espelho.json` (or delete the file). The st
 - LuckPerms + PlaceholderAPI · a store that runs console commands to deliver the Pass automatically · ImperiumTumulo (home chest as a
   VIP perk).
 
+## Do not use with
+
+No known conflicts with third-party mods as of this version. Found one? Open an issue on GitHub.
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` (1.3.2+), LuckPerms and `ImperiumVip-1.2.3.jar` in `mods/` (PlaceholderAPI if you want the chat tag).

@@ -4,12 +4,12 @@
 
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
-# ImperiumTerreno — advanced options for clan claims (SimpleClaims)
+# ImperiumTerreno — advanced options for clan claims
 
 > Version 1.5.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
-Gives the owner of a **SimpleClaims** clan advanced options that apply to the clan's whole claim, all in one screen (`/terreno`):
+Gives the owner of a clan (from **ImperiumClas** or **SimpleClaims**) advanced options that apply to the clan's whole claim, all in one screen (`/terreno`):
 flight inside the claim, entry and exit messages and title, an alert when an outsider walks in, a claim closed to visitors, a block
 list and kicking, no natural mob spawning, mobs that deal no damage, no fall damage, health and stamina slowly coming back, and **its
 own time and weather** only for whoever is inside (the world stays the same for everyone else).
@@ -173,8 +173,9 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 
 **Requirements (mandatory)**
 - Hytale `>=0.8.0 <0.9.0` (tested on server 0.8.3) · Java 25.
-- **ImperiumCore** `>=1.3.3` (1.4+ for the settings panel).
-- **SimpleClaims** — claims and clans are its own.
+- **ImperiumCore** `>=1.5.5`.
+- **A source of claims and clans:** **ImperiumClas** `>=1.6.1` (recommended) **or** **SimpleClaims**. Without either,
+  there is no claim to configure and selling access is refused.
 
 **Integrates with (optional — works without them)**
 - **ImperiumEssentials** (1.4.2+) — shows up in the **Realm Menu** (Land and homes category; the admin panel under Staff) and screens
@@ -188,9 +189,13 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 **Recommended**
 - **ImperiumArmazem** (clan storage in the same claim) and **ImperiumEspaco**.
 
+## Do not use with
+
+No known conflict with third-party mods as of this version. Found one? Open an issue on GitHub.
+
 ## Installation
 1. Stop the server.
-2. Put `ImperiumCore`, `SimpleClaims` and `ImperiumTerreno-1.2.3.jar` in `mods/`. To sell access, also install VaultUnlocked and an
+2. Put `ImperiumCore`, `ImperiumClas` (or `SimpleClaims`) and `ImperiumTerreno` in `mods/`. To sell access, also install VaultUnlocked and an
    economy (ImperiumEssentials works).
 3. Start the server; `config.json` is created in `mods/ImperiumHub_ImperiumTerreno/`.
 4. Give the `imperiumterreno.opcao.*` permissions to the ranks that should have each option and `imperiumterreno.admin` to admins.
@@ -222,7 +227,7 @@ crash, startup checks pending items before accepting new purchases.
 **Safe mode:** if the audit journal stops writing, purchases and payouts wait (with a warning); options, subdivisions and screens keep
 working. **Technical log:** warnings and errors in `mods/ImperiumHub_ImperiumCore/logs/ImperiumTerreno/YYYY-MM-DD.jsonl`.
 
-Not recorded by this plugin: creating/deleting the claim and inviting/kicking clan members (those belong to SimpleClaims); applied
+Not recorded by this plugin: creating/deleting the claim and inviting/kicking clan members (those belong to ImperiumClas or SimpleClaims); applied
 time/weather, comfort health/stamina, blocked mobs and cancelled damage only show in the `/terrenoadm status` counters.
 
 ## FAQ
@@ -233,7 +238,7 @@ time/weather, comfort health/stamina, blocked mobs and cancelled damage only sho
 - **The access I bought is gone.** It expired (days) or the owner revoked it.
 - **Sales don't show up.** There is no economy (VaultUnlocked + economy) or `venda.ligada` is `false`.
 - **Amounts show as "R$".** In this version the currency symbol is fixed; amounts follow your server's economy.
-- **I'm uninstalling.** Sold access remains as allies in SimpleClaims until it expires or is revoked; revoke it first.
+- **I'm uninstalling.** Sold access remains as allies in the claim source (ImperiumClas or SimpleClaims) until it expires or is revoked; revoke it first.
 
 ## Version history
 - **1.5.1** (2026-12-27) — with the ImperiumClas core turned off, sold access is no longer erased without being revoked (the source answers "unknown"). Requires ImperiumClas 1.6.1+ as the source.

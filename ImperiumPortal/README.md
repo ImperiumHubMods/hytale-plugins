@@ -203,6 +203,14 @@ CREATE TABLE IF NOT EXISTS portal_espelho (
 **Recomendados**
 - ImperiumGuarda (proteção de regiões) · ImperiumTerreno · um mod de NPC para povoar a capital.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| EssentialsPlus | Conflito | Os dois registram `/rtp`; o Portal não desliga o do EssentialsPlus sozinho. | Ponha `rtp` no `disabledCommands` do EssentialsPlus. Os nós de redução de espera (`essentialsplus.rtp.reduce.cooldown.*`) continuam valendo no Portal. |
+| HiddenTeleporters | Substitui | O Portal lê o `warps_hidden.json` dele e devolve os warps ao arquivo do jogo; enquanto o mod estiver instalado, o `warps.json` fica como espelho. | Confira com `/portaladm warps previa`, aplique com `/portaladm warps aplicar` e remova o HiddenTeleporters (o arquivo antigo fica guardado como `.migrado`). |
+| ImperiumEspaco (antigo) | Substitui | Virou o módulo Espaço do Portal; o jar separado não recebe mais atualizações. | Substitui — remova o jar antigo (a configuração continua valendo). |
+
 ## Instalação
 
 1. Pare o servidor.

@@ -173,6 +173,13 @@ tabelas, o plugin avisa no log e só não espelha. A senha fica só no `config.j
 
 O conteúdo padrão cita itens, criaturas e mods específicos; em outro servidor, revise `historia.json` para os seus mods e o seu mapa.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| MajorDungeons | Conflito | A etapa "chefe derrotado" conta os chefes do MajorDungeons em qualquer mundo, não só nas masmorras dele. Com a ImperiumAventura junto, o guardião do Culto morto na Masmorra do Reino conta duas vezes (como chefe do MajorDungeons e como guardião). | Não use chefes do Culto (`md_Cult_*`) como alvo de etapa de chefe se os mesmos guardiões aparecem em outro conteúdo do servidor. |
+| EssentialsPlus (economia) ou outro mod dono do `/money` | Convive (automático) | O plugin confere quem é o dono do `/money`. Se não for o ImperiumEssentials 1.4.2+, ele não roda o `/money`: a parte em dinheiro fica adiada no arquivo do jogador (não se perde e não é repetida). Nada é pago em dobro. | Use o ImperiumEssentials 1.4.2+ como dono do `/money`, ou troque `comandoDinheiro` pelo comando da sua economia com outro nome (roda uma vez, sem repetição). |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque o ImperiumCore e `ImperiumHistoria-1.2.1.jar` em `mods/` (e os mods opcionais que quiser usar).

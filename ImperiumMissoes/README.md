@@ -147,6 +147,12 @@ Sem o Core 1.4, edita-se o `config.json` e usa-se `/missoesadm recarregar`.
 **Recomendados**
 - ImperiumTempo · ImperiumSorte · ImperiumRankup.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| EssentialsPlus (economia) ou outro mod dono do `/money` | Convive (automático) | O plugin confere quem é o dono do `/money`. Se não for o ImperiumEssentials 1.4.2+, ele não roda o `/money`: o prêmio em dinheiro fica pendente para a equipe, nunca repetido sozinho. Nada é pago em dobro. | Para prêmios em dinheiro, use o ImperiumEssentials 1.4.2+ como dono do `/money`; senão, prefira prêmios em itens ou chaves. |
+
 ## Instalação
 
 1. Pare o servidor.

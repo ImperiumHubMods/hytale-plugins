@@ -202,6 +202,10 @@ already a connection, off otherwise — and writes the value to `config.json`. N
 - **ImperiumBanco** · **ImperiumArmazem** · **ImperiumTerreno** or **SimpleClaims** (protect the ground under the chest) · an NPC mod
   (e.g. HyCitizens) that runs `/alfaiate` as the player on click.
 
+## Do not use with
+
+No known conflicts with third-party mods as of this version. Found one? Open an issue on GitHub.
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` (1.4.3+), VaultUnlocked (with an economy plugin), BetterShopAuction and `ImperiumMercador-1.3.4.jar` in `mods/`.

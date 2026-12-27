@@ -4,12 +4,12 @@
 
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
-# ImperiumTerreno — opções avançadas para o terreno do clã (SimpleClaims)
+# ImperiumTerreno — opções avançadas para o terreno do clã
 
 > Versão 1.5.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
-Dá ao dono de um clã do **SimpleClaims** opções avançadas que valem no terreno inteiro do clã, todas numa tela (`/terreno`): voar
+Dá ao dono de um clã (do **ImperiumClas** ou do **SimpleClaims**) opções avançadas que valem no terreno inteiro do clã, todas numa tela (`/terreno`): voar
 dentro do terreno, mensagens e título de entrada e saída, aviso quando alguém de fora entra, terreno fechado para visitantes, lista de
 bloqueados e expulsão, monstros que não nascem, monstro que não machuca, sem dano de queda, vida e vigor voltando aos poucos, e
 **hora e clima próprios** só para quem está dentro (o mundo segue igual para os outros).
@@ -173,8 +173,9 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 
 **Exigências (obrigatório)**
 - Hytale `>=0.8.0 <0.9.0` (testado no servidor 0.8.3) · Java 25.
-- **ImperiumCore** `>=1.3.3` (1.4+ para o painel de configurações).
-- **SimpleClaims** — os terrenos e clãs são os dele.
+- **ImperiumCore** `>=1.5.5`.
+- **Uma fonte de terrenos e clãs:** o **ImperiumClas** `>=1.6.1` (recomendado) **ou** o **SimpleClaims**. Sem nenhum dos dois,
+  não há terreno para configurar e a venda de acesso é recusada.
 
 **Integra com (opcional — funciona sem)**
 - **ImperiumEssentials** (1.4.2+) — aparece no **Menu do Reino** (categoria Terrenos e casas; o painel de ADM em Equipe) e a tela ganha
@@ -188,9 +189,13 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 **Recomendados**
 - **ImperiumArmazem** (estoque do clã no mesmo terreno) e **ImperiumEspaco**.
 
+## Não use junto com
+
+Nenhum conflito conhecido com mods de terceiros até esta versão. Achou um? Abra uma issue no GitHub.
+
 ## Instalação
 1. Pare o servidor.
-2. Coloque `ImperiumCore`, `SimpleClaims` e `ImperiumTerreno-1.2.3.jar` em `mods/`. Para vender acesso, instale também o VaultUnlocked
+2. Coloque `ImperiumCore`, o `ImperiumClas` (ou o `SimpleClaims`) e o `ImperiumTerreno` em `mods/`. Para vender acesso, instale também o VaultUnlocked
    e uma economia (o ImperiumEssentials serve).
 3. Suba o servidor; o `config.json` é criado em `mods/ImperiumHub_ImperiumTerreno/`.
 4. Dê as permissões `imperiumterreno.opcao.*` aos ranks que devem ter cada opção e `imperiumterreno.admin` à administração.
@@ -222,7 +227,7 @@ queda, a partida confere as pendências antes de aceitar compras novas.
 **Modo seguro:** se o diário da auditoria parar de gravar, compras e pagamentos esperam (com aviso); opções, subdivisões e telas
 continuam. **Log técnico:** avisos e erros em `mods/ImperiumHub_ImperiumCore/logs/ImperiumTerreno/AAAA-MM-DD.jsonl`.
 
-Não é registrado por este plugin: criar/apagar o terreno e convidar/expulsar membros do clã (são do SimpleClaims); hora/clima aplicados,
+Não é registrado por este plugin: criar/apagar o terreno e convidar/expulsar membros do clã (são do ImperiumClas ou do SimpleClaims); hora/clima aplicados,
 vida/vigor de conforto, monstros barrados e danos cancelados ficam só nos contadores do `/terrenoadm status`.
 
 ## Perguntas frequentes
@@ -233,7 +238,7 @@ vida/vigor de conforto, monstros barrados e danos cancelados ficam só nos conta
 - **O acesso que comprei sumiu.** Ele venceu (prazo em dias) ou o dono revogou.
 - **A venda não aparece.** Falta uma economia (VaultUnlocked + economia) ou `venda.ligada` está `false`.
 - **Os valores aparecem como "R$".** Nesta versão o símbolo da moeda é fixo; os valores seguem a economia do seu servidor.
-- **Vou desinstalar.** Acessos vendidos continuam como aliados no SimpleClaims até vencerem ou serem revogados; revogue antes.
+- **Vou desinstalar.** Acessos vendidos continuam como aliados na fonte de terrenos (ImperiumClas ou SimpleClaims) até vencerem ou serem revogados; revogue antes.
 
 ## Histórico de versões
 - **1.5.1** (27/12/2026) — com o núcleo do ImperiumClas desligado, o acesso vendido não é mais apagado sem ser revogado (a fonte responde "não sei"). Exige ImperiumClas 1.6.1+ como fonte.

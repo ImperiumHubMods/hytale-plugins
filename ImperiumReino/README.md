@@ -170,6 +170,10 @@ esses plugins usam banco, o Reino continua lendo pelo próprio plugin, sem conex
 - **ImperiumEssentials** (Menu do Reino), **ImperiumRankup** e **ImperiumTempo** para os hologramas completos · **ImperiumHistoria**
   (botão "Começar a história" da Carta do Rei) · **ImperiumPortal** (o Portal da Capital).
 
+## Não use junto com
+
+Nenhum conflito conhecido com mods de terceiros até esta versão. Achou um? Abra uma issue no GitHub.
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore` e `ImperiumReino-1.1.0.jar` em `mods/`.

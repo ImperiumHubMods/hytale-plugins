@@ -231,6 +231,13 @@ conexão, senão desliga) e grava o valor no arquivo. Nada muda para quem já us
 - **ImperiumTumulo** (ninguém perde itens fora da masmorra) · **PartyPro** (grupo) · **ImperiumTempo** e **ImperiumInvasao** (outros
   rankings semanais).
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| MajorDungeons | Conflito | O guardião `Cult_Knight_Miniboss` da masmorra é uma criatura do MajorDungeons, que o trata como chefe dele em qualquer mundo: aparece uma segunda barra de vida (a dele), a arena dele pode pôr pacotes de vida e, quando o guardião morre, o MajorDungeons entrega o prêmio próprio, fora do teto da Aventura. | Troque os guardiões do Culto (`Cult_*`) em `masmorra.faixas[].guardioes` por criaturas de outro mod ou do jogo base, ou aceite a barra e o prêmio extras. |
+| EssentialsPlus (economia) ou outro mod dono do `/money` | Convive (automático) | O plugin confere quem é o dono do `/money`. Se não for o ImperiumEssentials 1.4.2+, ele não roda o `/money`: o prêmio em dinheiro fica com a equipe. Nada é pago em dobro. | Use o ImperiumEssentials 1.4.2+ como dono do `/money`, ou troque `premios.comandoDinheiro` pelo comando da sua economia com outro nome (roda uma vez, sem repetição). |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore` (1.4.3+) e `ImperiumAventura-1.2.4.jar` em `mods/`.

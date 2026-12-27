@@ -215,6 +215,15 @@ O arquivo continua sendo a fonte da verdade: o jogo nunca depende do banco.
 - **Recomendados:** LuckPerms, para usar a tela de Permissões com "dar/tirar".
 - É dependência de quase todos os plugins Imperium; cada um diz no próprio manual a versão mínima do Core.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| PlaceholderAPI | Convive (automático) | O Core tem placeholders próprios e publica os dele no PlaceholderAPI. Com o PlaceholderAPI instalado, o `/papi` fica com ele e os do Core ficam em `/imperium placeholders`. | Nada: pode manter os dois. |
+| CheeInteracts | Substitui | O módulo Interações do Core registra as mesmas três interações (`CI_PlaceBlockBypass`, `CI_PlaceFluidBypass`, `CI_ExactStatsCondition`) com os mesmos nomes. Com os dois, um sobrescreve o outro; o Core registra de novo para ficar com elas e avisa no log. | Remova o CheeInteracts; os blocos que usam essas interações continuam funcionando pelo Core. Antes, confira se algum pacote exige o CheeInteracts como dependência no manifesto. |
+| ImperiumFiltro (antigo) | Substitui | Virou módulo do Core; o jar separado não recebe mais atualizações. | Substitui — remova o jar antigo (a configuração continua valendo). |
+| ImperiumIdioma (antigo) | Substitui | Virou módulo do Core; o jar separado não recebe mais atualizações. | Substitui — remova o jar antigo (a configuração continua valendo). |
+
 ## Instalação
 
 1. Pare o servidor.

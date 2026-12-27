@@ -210,6 +210,13 @@ conexão, senão desliga) e grava o valor no arquivo. Nada muda para quem já us
 - Um plugin de proteção de área para a arena (sem bloquear criaturas nem dano) · **ImperiumClas** (pontos de invasão no prestígio do
   clã) · **ImperiumTempo** e **ImperiumAventura** (outros rankings semanais).
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| MajorDungeons | Conflito | O chefe padrão `Azaroth` é uma criatura do MajorDungeons, que o trata como chefe dele também na arena da Invasão: aparece uma segunda barra de vida (a dele, sempre cheia, porque a vida real do chefe nunca cai) junto com as nossas, e a arena dele pode pôr pacotes de vida e escudo de guardas. Se o Azaroth morrer de verdade (por exemplo, por `/kill`), o MajorDungeons entrega o prêmio dele a cada atacante, fora do teto da Invasão. No fim normal a Invasão remove o chefe, então esse prêmio extra não sai. | Tire o `Azaroth` de `chefe.rodizio` no `config.json` e use chefes de outro mod (os `Endgame_*`, por exemplo) ou o `Construct_Ancient_Dark_Titan`, que não é chefe do MajorDungeons. |
+| EssentialsPlus (economia) ou outro mod dono do `/money` | Convive (automático) | O plugin confere quem é o dono do `/money`. Se não for o ImperiumEssentials 1.4.2+, ele não roda o `/money`: o prêmio em dinheiro fica com a equipe. Nada é pago em dobro. | Use o ImperiumEssentials 1.4.2+ como dono do `/money`, ou troque `premios.comandoDinheiro` pelo comando da sua economia com outro nome (roda uma vez, sem repetição). |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore` (1.4.3+) e `ImperiumInvasao-1.3.0.jar` em `mods/` (e os mods que fornecem as criaturas).

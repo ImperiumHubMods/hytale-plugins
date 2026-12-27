@@ -394,6 +394,14 @@ preenchida, senão desliga — e grava o valor no arquivo. Nada muda para quem j
   · **ImperiumGuarda** (painel da Guarda na categoria Equipe) · um mod de evolução do personagem (MMOSkillTree ou RPGLeveling) para
   preencher a categoria Personagem.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| EssentialsPlus | Convive (automático) | O Essentials lê o `disabledCommands` do EssentialsPlus e só registra os comandos que ele liberou (`/msg`, `/r`, `/mail`, `/mute` e `/unmute` só os cinco juntos). A economia do Essentials não liga enquanto a do EssentialsPlus estiver ligada (nunca duas economias). `/spawn` e `/tp` são sempre do Essentials. | Pode manter. Para trocar de vez: `/essmigrar simular` e `/essmigrar aplicar` (casas, warps, spawns, kits, saldos, silêncios, bans temporários e mais) e depois remova o EssentialsPlus. |
+| AdminUI | Substitui | O Essentials tem o índice da equipe em `/admin` (com os apelidos do AdminUI), ban, whitelist, silêncio, backup e o bastão do ADM. Os dois usam o comando `/admin`, e cada um tem o próprio silêncio, que não conversam. | Rode `/essmigrar aplicar` (traz os silêncios e as escolhas do bastão) e remova o AdminUI. |
+| BetterModlist | Substitui | O Essentials tem `/modlist` (`/mods`) com busca e filtro; os dois usam o comando `/modlist`. | Remova o BetterModlist (não há dados a migrar). |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore` (1.4.3+) e `ImperiumEssentials-1.4.6.jar` em `mods/`.

@@ -184,8 +184,8 @@ connection, otherwise off) and writes the value to the file. Nothing changes for
 **Requirements (mandatory)**
 - Hytale `>=0.8.0 <0.9.0` (tested on server 0.8.3) · Java 25.
 - **ImperiumCore** `>=1.4.3`.
-- **SimpleClaims (Buuz135)** — required in practice: clans ARE its claim groups; without it the plugin starts, but there are no clans
-  or wars.
+- **SimpleClaims (Buuz135)** — optional since 1.4.0: while installed, claims and clans stay its own; without it, Clas uses its own
+  core. To switch, run the migrator (preview first) and then remove SimpleClaims.
 
 **Integrates with (optional — works without)**
 - **ImperiumEssentials** (1.4.2+) — the screens show up in the **Realm Menu** (Mail and messages › Clan wars; panel under Staff) with
@@ -199,6 +199,14 @@ connection, otherwise off) and writes the value to the file. Nothing changes for
 **Recommended**
 - **ImperiumCompeticao**, **ImperiumInvasao** and **ImperiumHistoria** (add prestige through the database) · **ImperiumTerreno**
   (SimpleClaims claims with a screen).
+
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| SimpleClaims | Replaces | Since 1.4.0 Clas has its own clans and land. With SimpleClaims installed, `auto` mode keeps its own core off and wars use SimpleClaims' clans (nothing is duplicated). | To switch: `/clas migrar simpleclaims simular`, then `aplicar`; remove SimpleClaims and restart (the own core turns on by itself). |
+| WorldProtect | Replaces | The Regions module does what it did. With WorldProtect installed, `auto` mode keeps Regions off (never two region protections). | `/rg migrar simular` and `/rg migrar aplicar`; remove WorldProtect and restart. |
+| PartyPro | Replaces | Clas has its own temporary party (`/grupo`, HUD, party chat and ping). With the own core on and PartyPro installed, you get two party systems. | `/clas migrar partypro simular`, then `aplicar` (party passwords are not imported); remove PartyPro. |
 
 ## Installation
 1. Stop the server.

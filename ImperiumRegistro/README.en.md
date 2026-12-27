@@ -203,6 +203,13 @@ only in the server's `config.json` — never in the log or on screen.
 - MariaDB/MySQL on large servers (fast lookups and statistics).
 - Can run alongside **CoreProtect** during a switch (different commands).
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| CoreProtect | Replaces | Registro does block logging, lookup, rollback and the CoreProtect features that were missing. Both can run together during a switch (Registro uses `/registro`, not `/co`), and each one keeps its own history. | Run both only during the switch, then remove CoreProtect. There is no importer for its history. |
+| ImperiumVigia (old) | Replaces | It ships inside Registro since 1.2.0. If the old jar stays, the module does not start (never two open ports). | Replaces — remove the old jar (same folder and same keys). |
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumRegistro-1.2.3.jar` in `mods/` (and, if you want, ImperiumCore and ImperiumEssentials). If you had `ImperiumVigia-*.jar`, remove it: Vigia already comes inside this jar.

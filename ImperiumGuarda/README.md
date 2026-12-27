@@ -6,7 +6,7 @@
 
 # ImperiumGuarda — escada de punições do anticheat, áreas sem voo e marca de combate
 
-> Versão 1.6.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.6.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumGuarda é um complemento do HyAntiCheat. O anticheat detecta e corrige trapaças; a guarda decide **o que fazer com o jogador**,
@@ -173,6 +173,12 @@ bloqueia nada.
 **Recomendados**
 - HyAntiCheat + LuckPerms; ImperiumEssentials para o painel da equipe unificado.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| HyAntiCheat | Substitui | Desde a 1.5.0 a Guarda tem anticheat próprio, escrito do zero (vem desligado em `anticheat.ligado`). Use um anticheat só: os dois ligados vigiam a mesma coisa em dobro. Com o anticheat da Guarda desligado, o HyAntiCheat continua chamando a escada (`/guarda punir`) normalmente. | Use um só: ligue `anticheat.ligado` e remova o HyAntiCheat, ou mantenha o HyAntiCheat com `anticheat.ligado = false` (padrão). |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque o ImperiumCore (1.3.1+), `ImperiumGuarda-1.2.1.jar` e o HyAntiCheat em `mods/`.
@@ -225,6 +231,7 @@ dinheiro. Cada punição continua também no histórico e no diário mensal da G
   sobrepor essas áreas.
 
 ## Histórico de versões
+- **1.6.2** (2026-12-27) — a lista `rede.ipsDaPonte` vem só com `127.0.0.1`; cada servidor põe os IPs do próprio repasse no `config.json`.
 - **1.6.1** (27/12/2026) — perdão do ban da escada dado pela equipe exige autoridade sobre quem aplicou; autoridade do Essentials reconferida a cada 60 s; troca de ban que falha sem restaurar barra a conta na entrada.
 - **1.6.0** (27/12/2026) — ban da escada nunca troca ban de outra pessoa da equipe; `perdoarban` com a autoridade do Essentials (DONO > ADM > moderação); nick conferido no serviço oficial (repetido = recusa); anticheat nunca bane sozinho (travado no código); troca de ban que falha devolve o anterior; recuo nunca volta para antes de um teleporte.
 - **1.5.0** (27/12/2026) — anticheat completo (o resto do HyAntiCheat), nunca bane sozinho.

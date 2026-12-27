@@ -165,6 +165,12 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 - **ImperiumVip** (or any VIP group) for the home chest · **ImperiumClas** (clan wars) · **BetterMap** (the grave marker coexists with
   its own) · **EssentialsPlus** (`/back` takes you near the grave).
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| Gravestones | Replaces | Does the same thing (a grave holding your items on death). Both act on the same death; Gravestones declares no order relative to the game's drop and keeps items inside a world block, which explosions, rollbacks or breaking can wipe. | Remove Gravestones. There is no migrator: before removing it, let players collect their open graves from it. |
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` and `ImperiumTumulo-1.2.3.jar` in `mods/`.

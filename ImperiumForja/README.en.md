@@ -150,6 +150,14 @@ CREATE TABLE IF NOT EXISTS forja_espelho (
 **Recommended**
 - **ImperiumSorte** and **ImperiumTesouros** — more reasons to mine and explore with a tool that levels up.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| LevelTools | Replaces | Does the same thing (tools that level up with use). Together, both add levels and bonuses to the same tool under different rules; in LevelTools, levelling up fully repairs the tool, which makes it practically everlasting. In our review it did not even load on Hytale 0.8.3. | Remove LevelTools. There is no migrator: its levels do not carry over to Forja. |
+| Socket Reforge | Conflict | Its reforge can break the item (30% chance in the configuration we reviewed). On a server with Forja, that destroys a tool that took a long time to level up. | Set Socket Reforge not to break items on reforge, or warn players about the risk. |
+| EssentialsPlus (economy) or another mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: money rewards stay stored. Nothing is ever paid twice. | Use ImperiumEssentials 1.4.2+ as the owner of `/money`, or point `comandoDinheiro` to your economy's command under another name (runs once, never repeated). |
+
 ## Installation
 
 1. Stop the server.

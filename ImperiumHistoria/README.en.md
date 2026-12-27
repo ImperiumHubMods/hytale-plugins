@@ -173,6 +173,13 @@ database. Without the tables, the plugin warns in the log and just doesn't mirro
 
 The default content references specific items, creatures and mods; on another server, review `historia.json` for your mods and map.
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| MajorDungeons | Conflict | The "boss defeated" step counts MajorDungeons bosses in any world, not only inside its dungeons. With ImperiumAventura installed too, a Cult guardian killed in the Kingdom Dungeon counts twice (as a MajorDungeons boss and as a guardian). | Do not use Cult bosses (`md_Cult_*`) as boss-step targets if the same guardians appear in other content on your server. |
+| EssentialsPlus (economy) or another mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: the money part stays postponed in the player's file (never lost, never repeated). Nothing is ever paid twice. | Use ImperiumEssentials 1.4.2+ as the owner of `/money`, or point `comandoDinheiro` to your economy's command under another name (runs once, never repeated). |
+
 ## Installation
 1. Stop the server.
 2. Put ImperiumCore and `ImperiumHistoria-1.2.1.jar` in `mods/` (and the optional mods you want to use).

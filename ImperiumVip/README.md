@@ -166,6 +166,10 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 - LuckPerms + PlaceholderAPI · uma loja que rode comandos de console para entregar o Passe automaticamente · ImperiumTumulo (baú de
   casa como vantagem VIP).
 
+## Não use junto com
+
+Nenhum conflito conhecido com mods de terceiros até esta versão. Achou um? Abra uma issue no GitHub.
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore` (1.3.2+), LuckPerms e `ImperiumVip-1.2.3.jar` em `mods/` (PlaceholderAPI se quiser a tag no chat).

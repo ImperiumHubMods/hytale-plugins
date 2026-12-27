@@ -135,6 +135,12 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 - **ImperiumTesouros** e **ImperiumForja** — outros sistemas de recompensa que combinam com os blocos.
 - **LuckPerms** — para dar `imperiumsorte.admin` à equipe.
 
+## Não use junto com
+
+| Mod | Tipo | O que acontece | O que fazer |
+|---|---|---|---|
+| EssentialsPlus (economia) ou outro mod dono do `/money` | Convive (automático) | O plugin confere quem é o dono do `/money`. Se não for o ImperiumEssentials 1.4.2+, ele não roda o `/money`: o prêmio em dinheiro não é pago (fica registrado como não entregue). Nada é pago em dobro. | Use o ImperiumEssentials 1.4.2+ como dono do `/money`, ou troque `comandoDinheiro` pelo comando da sua economia com outro nome (roda uma vez, sem repetição). |
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque o jar do ImperiumCore (1.3.3+) e o do ImperiumSorte em `mods/`.

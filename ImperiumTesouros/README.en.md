@@ -143,6 +143,12 @@ To disable the mirror: `"ligado": false` in `espelho.json` (or delete the file).
 **Recommended**
 - ImperiumSorte and ImperiumForja (rare item economy), Better LootBox (key crates).
 
+## Do not use with
+
+| Mod | Type | What happens | What to do |
+|---|---|---|---|
+| EssentialsPlus (economy) or another mod that owns `/money` | Coexists (automatic) | The plugin checks who owns `/money`. If it is not ImperiumEssentials 1.4.2+, it does not run `/money`: the money treasure is not paid (logged as not delivered). Nothing is ever paid twice. | Use ImperiumEssentials 1.4.2+ as the owner of `/money`, or point `comandoDinheiro` to your economy's command under another name (runs once, never repeated). |
+
 ## Installation
 1. Stop the server.
 2. Put `ImperiumCore` (1.4.3+) and `ImperiumTesouros-1.2.4.jar` in `mods/`.

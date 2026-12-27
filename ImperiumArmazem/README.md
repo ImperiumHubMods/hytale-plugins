@@ -167,6 +167,10 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 **Recomendados**
 - **ImperiumTerreno** (opções avançadas do mesmo terreno) · **ImperiumMercador**.
 
+## Não use junto com
+
+Nenhum conflito conhecido com mods de terceiros até esta versão. Achou um? Abra uma issue no GitHub.
+
 ## Instalação
 1. Pare o servidor.
 2. Coloque `ImperiumCore`, `SimpleClaims` e `ImperiumArmazem-1.2.3.jar` em `mods/`.
