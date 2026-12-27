@@ -59,6 +59,10 @@ Cada pasta tem o manual completo do plugin: comandos, permissões e configuraç�
 2. Coloque os arquivos `.jar` na pasta `mods/` do servidor.
 3. Inicie o servidor. As configurações ficam em `mods/ImperiumHub_<Plugin>/`.
 
+## Compatibilidade
+
+O que cada plugin exige, o que ele recomenda e com o que não deve ser usado junto, por plugin e por mod: [COMPATIBILIDADE.md](COMPATIBILIDADE.md).
+
 ## Licença
 
 Uso grátis em qualquer servidor. Proibido revender ou redistribuir, original ou modificado. Veja [LICENSE](LICENSE).
