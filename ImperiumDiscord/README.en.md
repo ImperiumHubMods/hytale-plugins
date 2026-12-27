@@ -6,7 +6,7 @@
 
 # ImperiumDiscord — a complete bridge between your server and Discord
 
-> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.3.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumDiscord connects your server to a Discord server through **your own bot**, with no heavy library (Discord REST API and Gateway
@@ -102,6 +102,8 @@ default `token.txt`), never in `config.json`: protect it and never publish it. R
 | `convite` | empty | Invite link shown by `/discord convite` |
 | `permitirTestes` | `false` | Enables `/discordadm testepresente` (keep `false` in production) |
 | `canais.chat` / `conquistas` / `status` / `console` / `online` / `registro` | empty | Channel IDs (empty = feature off) |
+| `canais.alertas` | empty | Staff alert channel (moderation, anticheat, permission watcher, translation off). Notice only, never a ban, no IP. Empty = alerts only in the log. Stays quiet if ImperiumCore already uses the `alertaDiscordWebhook` webhook |
+| `modulos.live.ligado` | `true` | Turns on the Live module (live camera) inside this jar; applies on the next restart |
 | `cargos.vinculado` | empty | Role for linked players |
 | `cargos.ranks` / `cargos.grupos` | `{}` | Rank → role and permission group → role |
 | `cargos.apelidoIgualAoNick` | `true` | Sets the Discord nickname to the in-game name |
@@ -109,7 +111,7 @@ default `token.txt`), never in `config.json`: protect it and never publish it. R
 | `chat.jogoParaDiscord` / `discordParaJogo` | `true` / `true` | Chat directions |
 | `chat.soVinculadoFala` | `true` | Only linked accounts talk from Discord to the game (keep it on) |
 | `chat.maxCaracteres` | `256` | Maximum length of a Discord message in game (16–1000) |
-| `chat.aceitarCanceladoPeloEssentials` | `true` | Sends to Discord messages reformatted by EssentialsPlus (except muted players) |
+| `chat.aceitarCanceladoPeloEssentials` | `true` | No effect since 1.3.2: a cancelled message (clan, party, /mute) never goes to Discord |
 | `avisos.entrada` / `saida` / `primeiraVez` / `morte` | `true` | Presence notices |
 | `avisos.ligou` / `desligou` / `statusNoChat` | `true` | Server started/stopped (also in the chat channel) |
 | `avisos.rankup` | `false` | Own rank announcement (off so it doesn't double up with the Rankup commands) |
@@ -183,7 +185,7 @@ the file). The startup log says whether the mirror is on.
 
 **Requirements (mandatory)**
 - Hytale `>=0.8.0 <0.9.0` (tested on server 0.8.3) · Java 25.
-- **ImperiumCore** `>=1.3.3` (1.4+ for the settings panel).
+- **ImperiumCore** `>=1.5.5`.
 - Your own Discord bot, with the **Message Content Intent** enabled in the developer portal. Without it, Discord → game chat and console
   commands are off; everything else (notices, counter, roles, DM linking) works.
 
@@ -202,7 +204,7 @@ the file). The startup log says whether the mirror is on.
 1. Create an application and a bot in the Discord developer portal, enable the **Message Content Intent** (Bot › Privileged Gateway
    Intents) and invite the bot to your Discord server.
 2. Stop the game server.
-3. Put `ImperiumCore` and `ImperiumDiscord-1.2.2.jar` in `mods/`.
+3. Put `ImperiumCore` (1.5.5+) and `ImperiumDiscord-1.3.3.jar` in `mods/`. If you used `ImperiumLive` separately, remove its jar: Live is already inside (same folder and config).
 4. Start the server; `config.json` is created in `mods/ImperiumHub_ImperiumDiscord/`.
 5. Save the bot token in `mods/ImperiumHub_ImperiumDiscord/token.txt` (restricted access) and fill in `servidor`, `convite`, the channel
    IDs and the role IDs, from the Settings screen (Core 1.4+) or in `config.json`.
@@ -254,6 +256,10 @@ overwritten, until you fix it and run `/discordadm recarregar`.
 - **Can someone get the link gift twice?** No: it's unique per game account and per Discord account.
 
 ## Version history
+- **1.3.3** (2026-12-27) — a vote from an unknown player is announced without the name while any vanished player is still unknown by nick; staff alerts also limited per alert (3/min), so a player in a loop does not silence another; a log line when the Kingdom chat is off; no disk work on the game thread.
+- **1.3.2** (2026-12-27) — vanished players also left out of death notices (a vanished killer is not named), rank-ups (roles keep syncing) and votes (online or offline). A cancelled message (clan/party chat, /mute) never goes to Discord. Requires ImperiumCore 1.5.5+.
+- **1.3.1** (2026-12-26) — only **General chat** goes to Discord, by the channel ImperiumEssentials 1.6.0+ marks (Trade does not leak; one player's /ignore does not silence another; without Essentials game chat does not go). Vanished players left out of notices; group dungeon = one notice. No IP ever reaches Discord (not with a color code inside, not typed in chat). Limit of 5 public notices and 20 alerts per minute. Alert channel follows the Core webhook without reloading. Live 1.1.1: `/live` answers "module off" when the module is down.
+- **1.3.0** (2026-12-26) — **Live is now a module of this jar** (one jar less; Live folder, commands, permissions and texts unchanged; `modulos.live.ligado` turns it on/off; with the old Live jar installed the module stays off until you remove it). Only the **general chat** goes to Discord (party, clan, staff or trade chat never). **Staff alert channel** (`canais.alertas`): moderation, anticheat, permission watcher and translation turned off — notice only, never a ban, no IP; if ImperiumCore already sends alerts through its webhook this channel stays quiet (no double alert). **Boss and dungeon announcements from ImperiumCore events**, with the world. Network down: the wait grows up to 15 min (no hammering Discord or the log). Vanish read from ImperiumCore. All permissions show in the LuckPerms autocomplete from boot. Public API `AvisosDiscord.publico` for other plugins to send a notice (e.g. Realm Rift). Requires ImperiumCore 1.5.2+.
 - **1.2.3** (2026-12-23) — admin status (reason the bot is off) and `/discordadm testar` samples in both languages.
 - **1.2.2** (23/12/2026) — neutral default texts and values, without the original server's name (yours goes in the config and `idiomas/`).
 - **1.2.1** — options editable in the ImperiumCore 1.4+ settings panel.
@@ -274,7 +280,7 @@ Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale se
 |---|---|---|
 | <img src="../ImperiumAventura/icone.png" alt="" width="32"> | [ImperiumAventura](../ImperiumAventura/README.en.md) | Endless dungeon and elite creature hunts. |
 | <img src="../ImperiumClas/icone.png" alt="" width="32"> | [ImperiumClas](../ImperiumClas/README.en.md) | Clan wars. |
-| <img src="../ImperiumLive/icone.png" alt="" width="32"> | [ImperiumLive](../ImperiumLive/README.en.md) | Automatic camera for live streams. |
+| <img src="../ImperiumLive/icone.png" alt="" width="32"> | [ImperiumLive](../ImperiumLive/README.en.md) | Migrated: now ships inside ImperiumDiscord. |
 | <img src="../ImperiumRankup/icone.png" alt="" width="32"> | [ImperiumRankup](../ImperiumRankup/README.en.md) | Ranks and prestiges with configurable requirements. |
-| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Secure API for staff AI agents. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Migrated: now ships inside ImperiumRegistro. |
 | <img src="../ImperiumVotos/icone.png" alt="" width="32"> | [ImperiumVotos](../ImperiumVotos/README.en.md) | Rewards for server list votes. |

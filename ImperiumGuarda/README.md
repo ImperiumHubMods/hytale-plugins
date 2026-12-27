@@ -6,7 +6,7 @@
 
 # ImperiumGuarda — escada de punições do anticheat, áreas sem voo e marca de combate
 
-> Versão 1.2.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.6.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumGuarda é um complemento do HyAntiCheat. O anticheat detecta e corrige trapaças; a guarda decide **o que fazer com o jogador**,
@@ -56,6 +56,7 @@ Nenhum. A guarda é ferramenta da equipe.
 | recarregar | `/guarda recarregar` | Relê config, idiomas e a arena da Invasão | `imperiumguarda.admin` | Chat |
 | areas | `/guarda areas` | Lista as áreas sem voo | `imperiumguarda.admin` | Chat |
 | combate | `/guarda combate` | Quem está marcado em combate agora | `imperiumguarda.admin` | Chat |
+| anticheat | `/guarda anticheat` | Estado do anticheat nosso (jogadores acompanhados, violações, pedidos, pacotes descartados) | `imperiumguarda.admin` | Chat |
 | historico | `/guarda historico <nick>` | Histórico de infrações do jogador | `imperiumguarda.admin` | Chat |
 | perdoar | `/guarda perdoar <nick>` | Tira o ban que a guarda deu e ainda vale | `imperiumguarda.admin` | Chat |
 | perdoarban | `/guarda perdoarban <nick>` | Tira qualquer ban do jogador | `imperiumguarda.admin` | Chat |
@@ -67,15 +68,17 @@ Nenhum. A guarda é ferramenta da equipe.
 O console pode usar todos os comandos. Sugestão de nicks ao digitar (Tab).
 
 ## Permissões
-| Nó | Quem deve ter | O que libera |
-|---|---|---|
-| `imperiumguarda.admin` | Equipe | Comando `/guarda`, a tela e todos os subcomandos |
-| `imperiumguarda.punir` | Administração (e console) | `/guarda punir` e punir pela tela |
-| `imperiumguarda.punir.equipe` | Administração | Punir também quem é da equipe (sem ela, `/guarda punir` recusa alvo da equipe; console e anticheat sempre podem) |
-| `imperiumguarda.avisos` (configurável em `permissaoAvisos`) | Equipe | Recebe os avisos da guarda no chat |
-| `imperiumguarda.isento` (configurável em `punicao.permissaoIsento`) | Equipe | Nunca é punido automaticamente |
-| `imperiumguarda.voo.liberar` (configurável em `voo.permissaoLiberar`) | Equipe | Voa dentro das áreas sem voo |
-| `imperium.ver-invisiveis` | Equipe | Ver jogadores invisíveis nas listas de escolha e nas sugestões de nick (nó comum aos plugins Imperium) |
+| Nó | Quem deve ter | O que libera | Pacote |
+|---|---|---|---|
+| `imperiumguarda.admin` | Equipe | Comando `/guarda`, a tela e todos os subcomandos | moderador |
+| `imperiumguarda.punir` | Administração (e console) | `/guarda punir` e punir pela tela | admin |
+| `imperiumguarda.punir.equipe` | Administração | Punir também quem é da equipe (sem ela, `/guarda punir` recusa alvo da equipe; console e anticheat sempre podem) | admin |
+| `imperiumguarda.avisos` (configurável em `permissaoAvisos`) | Equipe | Recebe os avisos da guarda no chat | moderador |
+| `imperiumguarda.isento` (configurável em `punicao.permissaoIsento`) | Equipe | Nunca é punido automaticamente | moderador |
+| `imperiumguarda.voo.liberar` (configurável em `voo.permissaoLiberar`) | Equipe | Voa dentro das áreas sem voo | moderador |
+| `imperiumguarda.anticheat.isento` (configurável em `anticheat.permissaoIsento`) | Equipe | O anticheat não verifica | moderador |
+| `imperiumguarda.anticheat.alertas` (configurável em `anticheat.permissaoAlertas`) | Equipe | Recebe a linha detalhada de cada violação do anticheat | moderador |
+| `imperium.ver-invisiveis` | Equipe | Ver jogadores invisíveis nas listas de escolha e nas sugestões de nick (nó comum aos plugins Imperium) | moderador |
 
 ## Configuração
 Arquivo: `mods/ImperiumHub_ImperiumGuarda/config.json`. Recarregar: `/guarda recarregar`.
@@ -106,6 +109,14 @@ Arquivo: `mods/ImperiumHub_ImperiumGuarda/config.json`. Recarregar: `/guarda rec
 | `combate.ligado` | `true` | Liga a marca de combate |
 | `combate.segundosMarca` | `15` | Duração da marca (3–120) |
 | `combate.avisarFuga` | `true` | Avisa a equipe de quem sai marcado |
+| `anticheat.ligado` | `false` | Liga o anticheat nosso (nasce desligado) |
+| `anticheat.soRegistrar` | `false` | Só registra, sem pedir punição (para calibrar) |
+| `anticheat.velocidade` / `voo` / `puloAlto` / `limiteMovimento` / `timer` / `pacoteRuim` | ver config | Cada verificação: `ligada`, `limiar` (violações até o pedido) e `parametro` (blocos/s, ms no ar, blocos, pacotes/s) |
+| `anticheat.isentarMontaria` / `isentarPlanador` / `isentarNadando` / `isentarEscalando` | `true` | Isenções pelo estado do SERVIDOR (nunca pelo que o cliente diz) |
+| `anticheat.pulosExtrasMaximos` | `0` | Pulos extras no ar permitidos (mod de pulo duplo: aumente) |
+| `anticheat.msAposTeleporte` / `msAposImpulso` | `3000` / `2000` | Isenção depois de teleporte/impulso nativo |
+| `anticheat.decaimentoPorSegundo` / `decaimentoLentoPorSegundo` | `0.5` / `0.02` | Quanto as violações caem por segundo |
+| `anticheat.segundosEntrePedidos` | `60` | Entre dois pedidos da mesma verificação para o mesmo jogador |
 
 Cada área tem `nome`, `tipo`, `mundo`, `x`, `y`, `z`, `x2`, `y2`, `z2`, `raio`, `altura` e `nota`. Tipos: `mundo` (mundo inteiro), `prefixo`
 (todo mundo cujo nome começa com `mundo`, ex.: `instance-`), `caixa` (de x,y,z a x2,y2,z2), `cilindro` (centro, raio e altura) e `invasao`
@@ -214,6 +225,12 @@ dinheiro. Cada punição continua também no histórico e no diário mensal da G
   sobrepor essas áreas.
 
 ## Histórico de versões
+- **1.6.1** (27/12/2026) — perdão do ban da escada dado pela equipe exige autoridade sobre quem aplicou; autoridade do Essentials reconferida a cada 60 s; troca de ban que falha sem restaurar barra a conta na entrada.
+- **1.6.0** (27/12/2026) — ban da escada nunca troca ban de outra pessoa da equipe; `perdoarban` com a autoridade do Essentials (DONO > ADM > moderação); nick conferido no serviço oficial (repetido = recusa); anticheat nunca bane sozinho (travado no código); troca de ban que falha devolve o anterior; recuo nunca volta para antes de um teleporte.
+- **1.5.0** (27/12/2026) — anticheat completo (o resto do HyAntiCheat), nunca bane sozinho.
+- **1.4.1** (26/12/2026) — "na água"/"na escada" pelo bloco lido pelo servidor; planador só com planador na mão e descendo (quem finge planar é apontado; quem plana de verdade, não).
+- **1.4.0** (26/12/2026) — anticheat nosso (substitui o HyAntiCheat; nasce desligado; isenções só pelo estado do servidor; nada por IP; violação vira alerta, nunca ban sozinho); expulsão/ban da equipe logo após um alerta automático não é mais agrupado.
+- **1.3.0** (26/12/2026) — pedido automático (anticheat/console) de expulsão ou ban vira alerta à equipe, nada aplicado sozinho (`punicao.automaticoSoAlerta`); nada por IP atrás de ponte (`rede.atrasDePonte`); permissões no autocompletar do LuckPerms.
 - **1.2.2** (23/12/2026) — moeda do ImperiumCore 1.4.4; status do ADM e descrição das áreas sem voo nos dois idiomas; de fábrica só a
   área `masmorras` e motivo/rodapé de ban neutros.
 - **1.2.1** (23/12/2026) — opções editáveis no painel de configurações do ImperiumCore 1.4+; permissões no catálogo `/permissoes` e no
@@ -234,4 +251,4 @@ Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qual
 | <img src="../ImperiumClas/icone.png" alt="" width="32"> | [ImperiumClas](../ImperiumClas/README.md) | Guerra de clãs. |
 | <img src="../ImperiumInvasao/icone.png" alt="" width="32"> | [ImperiumInvasao](../ImperiumInvasao/README.md) | Chefe cooperativo em hora marcada. |
 | <img src="../ImperiumRegistro/icone.png" alt="" width="32"> | [ImperiumRegistro](../ImperiumRegistro/README.md) | Registro de blocos e baús, com desfazer. |
-| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.md) | API segura para agentes de IA da equipe. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.md) | Migrado: agora vem dentro do ImperiumRegistro. |

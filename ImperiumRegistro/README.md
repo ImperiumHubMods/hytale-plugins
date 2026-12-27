@@ -6,7 +6,7 @@
 
 # ImperiumRegistro — registro de blocos, baús e itens com inspetor, pesquisa, desfazer com prévia e backup de inventário
 
-> Versão 1.1.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Saiba quem quebrou, colocou, tirou do baú ou matou — e desfaça com prévia. O Registro anota o que acontece no servidor num **diário
@@ -35,9 +35,14 @@ funcionam desde a instalação; o dono do servidor liga o resto de propósito, n
 - **Backup de inventário** por jogador e motivo, item a item: devolver tudo, devolver só alguns slots ou entregar num baú.
 - **Sem duplicação:** cada devolução/rollback é uma operação única gravada antes de entregar; repetir, clicar duas vezes, dois admins
   ou reiniciar no meio nunca entregam duas vezes. Backup consumido por slot; depois de devolver um backup, os anteriores do mesmo
-  jogador ficam bloqueados (linhagem). Itens entregues levam uma marca invisível de origem.
+  jogador ficam bloqueados (linhagem). Slot devolvido nunca volta a ficar livre. A origem de cada item entregue fica registrada.
 - **Modo seguro:** se o disco falhar ou um arquivo de estado estiver danificado, desfazer e devolver ficam bloqueados (o registro
   continua) e a equipe online é avisada.
+- **Vigia embutido (desde a 1.2.0):** o ImperiumVigia agora vem dentro deste jar como módulo (`/vigia`, mesma pasta e mesmas chaves). Tire o `ImperiumVigia-*.jar` antigo; se ele ficar, o módulo não sobe, para nunca haver duas portas abertas.
+- **Lixeira:** o que um plugin de lixeira apaga fica guardado. O jogador desfaz os últimos 10 itens por 10 minutos; a equipe recupera por 30 dias. Cada item sai uma vez só.
+- **Sentinela de permissões:** registra quem ganhou ou perdeu permissão e de onde veio (plugin, comando ou mudança feita por fora do jogo) e avisa a equipe quando é permissão crítica (`*`, grupos de equipe, `.admin`). Só observa: nunca dá nem tira permissão.
+- **Funções que faltavam do CoreProtect**, cada uma com seu interruptor: fluidos em seções marcadas, vida de criaturas, item que sumiu do chão (o que expirou vai para a Lixeira de quem jogou), movimento, texto de placa, `#contar`, `#somar`, `#silencioso`, `#detalhado`, seleção por área e expurgo manual com confirmação dupla.
+- **Desfazer grande sem travar o mundo:** anda em lotes; 10.000 blocos foram desfeitos em 53 s com o mundo rodando normal.
 - Convive com o CoreProtect (usa `/registro`, não `/co`).
 - Telas no molde Imperium, em pt-BR e en-US, e todas as opções do `config.json` editáveis dentro do jogo com o ImperiumCore 1.4+.
 
@@ -71,7 +76,9 @@ Ficam fora da tela só o toque do inspetor no bloco e a entrega num baú escolhi
 | inventario backup | `/registro inventario backup <nick>` | Faz um backup agora | `imperiumregistro.inventario.devolver` | Chat |
 | inventario devolver | `/registro inventario devolver <id> [slots]` | Devolve o backup (tudo ou só os slots) | `imperiumregistro.inventario.devolver` | Chat |
 | inventario bau | `/registro inventario bau <id> <mundo x y z> [slots]` | Entrega o backup num baú para conferir | `imperiumregistro.inventario.devolver` | Chat |
-| … forcar | `… devolver/bau <id> [slots] forcar [ignorar-linhagem] <motivo>` | Devolução fora da regra (fica registrada como possível duplicação) | `imperiumregistro.inventario.redevolver` | Chat |
+| … forcar | `… devolver/bau <id> [slots] forcar <motivo>` | Devolve um backup que a regra não deixa (jogador vivo, morte, túmulo), uma vez por slot; fica registrada como possível duplicação | `imperiumregistro.inventario.redevolver` | Chat |
+| lixeira | `/registro lixeira <nick>` · `ver <id>` · `recuperar <id> [slots]` · `bau <id> <mundo x y z> [slots]` | O que a lixeira apagou · recuperar (cada item uma vez só) | `imperiumregistro.lixeira.ver` (recuperar: `.lixeira.recuperar`) | Chat e aba Lixeira |
+| area | `/registro area 1\|2\|ver\|limpar` | Marca os cantos de uma área (use `#area` no filtro) | `imperiumregistro.pesquisar` | Chat |
 
 **Filtro:** `u:jogador t:10m|2h|3d r:raio|#global a:colocar,quebrar,ambiente,bau,tirar,por,item,usar,morte,sessao,chat,comando
 b:bloco/item m:mundo x: y: z:`. No jogo, o centro do raio é a sua posição. Raio sem centro ou acima de `rollback.raioMaximo` é
@@ -85,9 +92,12 @@ recusado (nunca vira "servidor inteiro"); desfazer sem área só com `r:#global`
 | conferir (`verify`) | `/registroadm conferir` | Confere a corrente de hashes do diário e buracos no banco | `imperiumregistro.admin` | Chat |
 | operacoes | `/registroadm operacoes` | Operações pendentes e recentes | `imperiumregistro.admin` | Chat |
 | operacao | `/registroadm operacao <id> concluida\|desfeita <motivo>` | Decide uma operação inconclusiva | `imperiumregistro.admin.decidir` | Chat |
-| reabrir | `/registroadm reabrir <backup> tudo\|slots <motivo>` | Libera slots já usados de um backup (aviso de duplicação) | `imperiumregistro.inventario.redevolver` | Chat |
 | idioma | `/registroadm idioma exportar\|conferir <codigo>` | Traduções | `imperiumregistro.admin` | Chat |
 | recarregar | `/registroadm recarregar` | Relê `config.json` e idiomas | `imperiumregistro.admin` | Chat |
+| sentinela | `/registroadm sentinela` · `sentinela conferir` | Estado da sentinela de permissões · conferir agora | `imperiumregistro.admin` | Chat |
+| fluidos | `/registroadm fluidos marcar\|desmarcar [raio]\|limpar\|lista\|estado` | Seções onde os fluidos são registrados | `imperiumregistro.admin` | Chat |
+| expurgar | `/registroadm expurgar <AAAA-MM-DD\|90d> [#otimizar]` → `expurgar confirmar <código>` (duas vezes) | Apaga o diário antigo antes da data, com prévia e dois códigos | `imperiumregistro.admin.decidir` | Chat |
+| /vigia | `/vigia status` · `/vigia conectar` | Módulo Vigia: estado e como conectar um programa externo | permissões do Vigia | Chat |
 
 O console do servidor pode usar todos os comandos.
 
@@ -101,9 +111,11 @@ O console do servidor pode usar todos os comandos.
 | `imperiumregistro.desfazer.global` | Administração | Desfazer no servidor inteiro (sem raio) |
 | `imperiumregistro.inventario` | Moderação | Ver os backups de inventário dos jogadores |
 | `imperiumregistro.inventario.devolver` | Moderação | Devolver um backup de inventário ao jogador |
-| `imperiumregistro.inventario.redevolver` | Administração | Reabrir e devolver de novo um backup já usado; devolver "forçando" |
+| `imperiumregistro.inventario.redevolver` | Administração | Devolver "forçando" um backup que a regra bloqueia (uma vez por slot; slot usado nunca volta) |
 | `imperiumregistro.admin` | Administração | Estado, conferência, recarregar e a tela de Configuração do plugin |
 | `imperiumregistro.admin.decidir` | Administração | Decidir uma operação que ficou inconclusiva (concluir ou desfazer) |
+| `imperiumregistro.lixeira.ver` | Moderação | Ver o que a lixeira apagou (aba Lixeira e `/registro lixeira`) |
+| `imperiumregistro.lixeira.recuperar` | Administração | Recuperar um item da lixeira (até 30 dias; cada item uma vez só) |
 
 ## Configuração
 Arquivo: `mods/ImperiumHub_ImperiumRegistro/config.json`. Recarregar: `/registroadm recarregar`.
@@ -191,7 +203,7 @@ log nem na tela.
 
 ## Instalação
 1. Pare o servidor.
-2. Coloque `ImperiumRegistro-1.1.0.jar` em `mods/` (e, se quiser, o ImperiumCore e o ImperiumEssentials).
+2. Coloque `ImperiumRegistro-1.2.3.jar` em `mods/` (e, se quiser, o ImperiumCore e o ImperiumEssentials). Se você tinha o `ImperiumVigia-*.jar`, tire-o: o Vigia já vem dentro deste jar.
 3. Suba o servidor; o `config.json` é criado em `mods/ImperiumHub_ImperiumRegistro/` e o registro começa na hora.
 4. Troque `servidor` pelo nome do seu servidor.
 5. Dê as permissões à equipe (veja a tabela).
@@ -235,6 +247,10 @@ ou atirou a bomba também não é informado pelo jogo.
 - **Posso usar junto com o CoreProtect?** Sim: o Registro usa `/registro`, não `/co`.
 
 ## Histórico de versões
+- **1.2.3** (26/12/2026) — se a ligação com o barramento do ImperiumCore falhar no meio, nada fica ligado pela metade (sem gravar em dobro depois de recarregar); textos que chegam pelo barramento entram cortados em 200 caracteres; o Vigia avisa no log quando o nó de alertas do config é inválido.
+- **1.2.2** (26/12/2026) — com o ImperiumCore, eventos de chefe, masmorra, onda, missão, compra e alerta da equipe entram no diário (`tipo:core`); licença "só junto do mod".
+- **1.2.1** (26/12/2026) — todas as permissões do Registro e do Vigia aparecem no autocompletar do LuckPerms desde o boot, com ou sem o ImperiumCore.
+- **1.2.0** (26/12/2026) — Vigia embutido como módulo; Lixeira; sentinela de permissões; funções do CoreProtect que faltavam; desfazer em lotes; não existem mais `/registroadm reabrir` nem `forcar ignorar-linhagem` (cada slot sai uma vez só); `/vigia conectar` e porta do Vigia só na rede interna.
 - **1.1.1** (23/12/2026) — recarregar e alertas do banco no `/registroadm estado` nos dois idiomas; `servidor` = `principal` de fábrica.
 - **1.1.0** (23/12/2026) — desfazer/refazer e devolução de inventário com as garantias contra duplicação: prévia refeita e comparada
   antes de executar (`rollback.validadePrevia`), rollback que só mexe em bloco sem criar item (baú e bloco quebrado vão para a equipe;
@@ -252,7 +268,7 @@ Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qual
 | | Plugin | |
 |---|---|---|
 | <img src="../ImperiumCompeticao/icone.png" alt="" width="32"> | [ImperiumCompeticao](../ImperiumCompeticao/README.md) | Coliseu PvP 1x1, temporadas e gincanas. |
-| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.md) | Tira do console os avisos repetidos e inofensivos. |
+| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.md) | Migrado: agora vem dentro do ImperiumCore. |
 | <img src="../ImperiumGuarda/icone.png" alt="" width="32"> | [ImperiumGuarda](../ImperiumGuarda/README.md) | Punições em escada, áreas sem voo e marca de combate. |
 | <img src="../ImperiumTumulo/icone.png" alt="" width="32"> | [ImperiumTumulo](../ImperiumTumulo/README.md) | Túmulo com os itens ao morrer. |
-| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.md) | API segura para agentes de IA da equipe. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.md) | Migrado: agora vem dentro do ImperiumRegistro. |

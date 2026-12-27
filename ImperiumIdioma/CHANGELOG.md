@@ -1,5 +1,23 @@
 # Changelog — ImperiumIdioma
 
+## 1.1.5 — Português
+- Jogo em português de Portugal (e pt-AO, pt-MZ, pt-GW, pt-CV, pt-ST, pt-TL) recebe o pt-BR em vez do inglês.
+- Frase pt-BR com marcador diferente do inglês fica em inglês sozinha (nunca mensagem quebrada); se a tradução inteira falhar, tudo volta ao inglês, o servidor segue e o aviso vai ao log e à auditoria.
+- `correcoes.lang` na pasta do Idioma: suas correções por cima das de fábrica (linha com marcador errado ou chave inexistente é recusada com aviso).
+- `/imperiumidioma status|auditar|recarregar` (permissão `imperiumidioma.admin`) e tela Tradução; o auditor grava `auditoria-ingles.txt`.
+
+## 1.1.5 — English
+- Game in Portuguese from Portugal (and pt-AO, pt-MZ, pt-GW, pt-CV, pt-ST, pt-TL) gets pt-BR instead of English.
+- A pt-BR phrase with a placeholder different from the English stays in English on its own (never a broken message); if the whole translation fails, everything goes back to English, the server keeps running and the warning goes to the log and the audit log.
+- `correcoes.lang` in the Idioma folder: your corrections on top of the factory ones (a line with a wrong placeholder or a missing key is refused with a warning).
+- `/imperiumidioma status|auditar|recarregar` (`imperiumidioma.admin` permission) and the Tradução screen; the auditor writes `auditoria-ingles.txt`.
+
+## 1.1.4 — Português
+- Agora é um módulo do ImperiumCore 1.5.0 (não é mais um jar separado). O comportamento não mudou.
+
+## 1.1.4 — English
+- Now a module of ImperiumCore 1.5.0 (no longer a separate jar). Behaviour unchanged.
+
 ## 1.1.3 — Português
 - Primeira versão pública.
 - Console do servidor em português: o pt-BR do jogo e dos mods é aplicado por cima do inglês do console, só em memória.

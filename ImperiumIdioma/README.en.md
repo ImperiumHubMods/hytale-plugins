@@ -1,12 +1,17 @@
 ![](banner.png)
 
-**[⬇️ Download (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumIdioma-1.1.3)** · **[⬇️ Download on CurseForge](https://www.curseforge.com/hytale/mods/imperiumidioma)** · [💬 Help on Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+**[⬇️ Download on CurseForge](https://www.curseforge.com/hytale/mods/imperiumidioma)** · [💬 Help on Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
 
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumIdioma — server console and fixed messages in Portuguese
 
-> Version 1.1.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> ⚠️ **This plugin is now part of ImperiumCore.** Everything described here ships inside **ImperiumCore 1.5.8** (or newer) and
+> this separate jar no longer gets updates. Install only ImperiumCore and remove `ImperiumIdioma` from the `mods/` folder — your configuration keeps working.
+
+> Version 1.1.5 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+>
+> **Since 1.1.4 ImperiumIdioma comes inside ImperiumCore 1.5.0** as a module. There is no separate jar anymore: install only the Core.
 
 ## What it does
 
@@ -23,43 +28,59 @@ It also translates the server's **fixed text** that does not go through the lang
 - Table of 62 translated fixed server phrases (command help, examples, argument errors), in console and chat.
 - Fixes known wrong official translations (e.g. argument type "Double" translated as "Dobro" → "Decimal").
 - Imperium plugins that already ship real English (`imperium…` keys whose en-US differs from pt-BR) are not overwritten: players with an English client see those command descriptions in English (in the console, those descriptions stay in English).
-- Nothing is written to disk; removing the jar undoes everything. On shutdown, the fixed-text replacements are reverted.
+- Players with the game in Portuguese from Portugal (and Angola, Mozambique etc.) get pt-BR. Before they fell back to English, because the game has no pt-PT.
+- A broken translation never reaches the player: if a phrase's pt-BR has a different placeholder than the English (`{name}`, `%s`…), that phrase stays in English. If the whole translation fails, everything goes back to English and the server keeps running; the warning goes to the log and the audit log.
+- Your own corrections on top of the factory ones, in the `correcoes.lang` file, without touching the jar.
+- `/imperiumidioma auditar` lists what still has no pt-BR, what is the same as the English and wrong placeholders.
+- Translation is done in memory: no game file is changed. On shutdown, the fixed-text replacements are reverted.
 - Never translates technical log lines (asset warnings, plugin loading, "Booted").
 
 ## Screens
 
-None. The plugin acts on its own at startup.
+**Tradução** (`/imperiumidioma` with no argument): translation state and buttons to audit and reload.
 
 ## Commands
 
-None, neither for players nor for administration. The result shows in the log ("Console em português: N textos trocados…").
+| Command | What it does | Permission |
+|---|---|---|
+| `/imperiumidioma status` | How many texts were replaced, how many have no pt-BR and whether the fallback was used | `imperiumidioma.admin` |
+| `/imperiumidioma auditar` | Lists what is left to translate and wrong placeholders; writes `auditoria-ingles.txt` | `imperiumidioma.admin` |
+| `/imperiumidioma recarregar` | Re-reads `correcoes.lang` and applies again | `imperiumidioma.admin` |
+
+The console can use all of them.
 
 ## Permissions
 
-None.
+| Node | Who should have it | What it unlocks |
+|---|---|---|
+| `imperiumidioma.admin` | Admins | `/imperiumidioma` and the Tradução screen |
 
 ## Configuration
 
-There is no configuration file. The fixed-phrase table ships inside the jar (`textos-fixos.tsv`, format `english<TAB>portuguese`). The source language is fixed to pt-BR and the console language to en-US (the one the Hytale server uses).
+Folder `mods/ImperiumHub_ImperiumIdioma/`:
+- `correcoes.lang` — your corrections, one per line: `key = text`. They go on top of the factory corrections. A line with a placeholder different from the English or a key that doesn't exist is refused with a warning in the log.
+- `auditoria-ingles.txt` — written by `/imperiumidioma auditar`.
+
+The fixed-phrase table is still inside the jar (`textos-fixos.tsv`). To turn off only the translation: `modulos.idioma.ligado: false` in ImperiumCore's `config.json` (takes effect on the next restart).
 
 ## Settings panel (ImperiumCore 1.4+)
 
-Not applicable: ImperiumIdioma has no options and no permissions, so it does not appear in the ImperiumCore settings panel nor in the permission catalog. It works the same with or without the Core.
+The `imperiumidioma.admin` permission shows in the Core's permission catalog. The module on/off switch is in the Core's `config.json` (`modulos.idioma.ligado`).
 
 ## Database (optional)
 
-It uses no database and no files: everything happens in memory. There is no "with database" mode — the behavior is the same on any server.
+It uses no database. Translation happens in memory; the only files are your `correcoes.lang` and the auditor report.
 
 ## Compatibility and recommendations
 
 **Requirements (mandatory)**
 - Hytale 0.8.x (`ServerVersion` >=0.8.0 <0.9.0), tested on 0.8.3 · Java 25.
-- No dependencies: works on its own, without ImperiumCore.
+- ImperiumCore 1.5.0 or newer (Idioma comes inside it).
 - Uses internal fields of the server's language module; a Hytale update may require a new version. If the fields are not found, the plugin only warns in the log and the console stays in English (nothing breaks).
 
 **Integrates with (optional — works without them)**
 - **Any mod with a pt-BR translation** — those mods' messages also show in Portuguese in the console.
-- **ImperiumFiltro** — both hook the console output in a chained way (each one passes to the previous one); they can run together without conflict.
+- **ImperiumFiltro** — also a Core module; both hook the console output in a chained way and run together without conflict.
 
 **Recommended**
 - **ImperiumFiltro** — hides repeated, harmless warnings from the console; together with ImperiumIdioma, the console is clean and in Portuguese.
@@ -68,7 +89,8 @@ It uses no database and no files: everything happens in memory. There is no "wit
 ## Installation
 
 1. Stop the server.
-2. Copy `ImperiumIdioma-1.1.2.jar` into the `mods/` folder.
+2. Copy `ImperiumCore-1.5.0.jar` (or newer) into the `mods/` folder. Idioma already comes inside it.
+   - **Coming from 1.1.3 or older:** remove `ImperiumIdioma-*.jar` from `mods/`. If it stays, the module waits turned off; `/imperiumcore status` shows the state.
 3. Start the server and check the log for the lines "Console em português" and "Texto fixo do servidor em português".
 
 ## How to translate
@@ -81,17 +103,19 @@ The plugin performs no player actions, so it writes no audit entries. In the ser
 
 ## FAQ
 
-**Does it change game files?** No. Everything is done in memory; to undo it, just remove the jar.
+**Does it change game files?** No. Everything is done in memory; to undo it, turn off the module (`modulos.idioma.ligado: false`) and restart.
 
 **Will players with an English client see Portuguese?** Yes, in the messages the server sends from base-game keys and from mods without their own English. It is an accepted side effect: the plugin is made for Brazilian servers. Bilingual Imperium plugins stay in English for those players.
 
 **Some messages are still in English.** They are texts without a pt-BR translation (the log says how many), technical log lines (intentionally not translated) or bilingual plugin descriptions kept in English.
 
-**Do I need ImperiumCore?** No. This plugin depends on nothing.
+**Do I need ImperiumCore?** Yes, since 1.1.4: Idioma comes inside Core 1.5.0.
 
 **Can I put the console in another language (Spanish, for example)?** Not in this version: the source is fixed to pt-BR.
 
 ## Version history
+- **1.1.5** (2026-12-26) — pt-PT and variants get pt-BR; a phrase with a wrong placeholder stays in English and, if everything fails, it goes back to English without stopping the server; `correcoes.lang`; `/imperiumidioma status|auditar|recarregar` and the Tradução screen.
+- **1.1.4** (2026-12-26) — becomes a module of ImperiumCore 1.5.0; same behavior.
 - **1.1.3** (2026-12-23) — rebuilt with the licence notice (`LICENSE.txt`) inside the jar; same code as 1.1.2.
 
 - **1.1.2** (12/23/2026) — plugin description revised; nothing changes in how it works.
@@ -106,6 +130,6 @@ Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale se
 
 | | Plugin | |
 |---|---|---|
-| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.en.md) | Removes repeated harmless warnings from the console. |
+| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.en.md) | Migrated: now ships inside ImperiumCore. |
 | <img src="../ImperiumReino/icone.png" alt="" width="32"> | [ImperiumReino](../ImperiumReino/README.en.md) | Live-data holograms and server guide. |
-| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Secure API for staff AI agents. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Migrated: now ships inside ImperiumRegistro. |

@@ -6,7 +6,7 @@
 
 # ImperiumGuarda — anticheat punishment ladder, no-fly zones and combat tag
 
-> Version 1.2.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.6.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumGuarda is a companion to HyAntiCheat. The anticheat detects and corrects cheating; the guard decides **what to do with the
@@ -57,6 +57,7 @@ None. The guard is a staff tool.
 | recarregar | `/guarda recarregar` | Reloads config, languages and the Invasion arena | `imperiumguarda.admin` | Chat |
 | areas | `/guarda areas` | Lists the no-fly zones | `imperiumguarda.admin` | Chat |
 | combate | `/guarda combate` | Who is combat-tagged now | `imperiumguarda.admin` | Chat |
+| anticheat | `/guarda anticheat` | Our anticheat status (tracked players, violations, requests, dropped packets) | `imperiumguarda.admin` | Chat |
 | historico | `/guarda historico <nick>` | The player's infraction history | `imperiumguarda.admin` | Chat |
 | perdoar | `/guarda perdoar <nick>` | Lifts the still-active ban the guard gave | `imperiumguarda.admin` | Chat |
 | perdoarban | `/guarda perdoarban <nick>` | Lifts any ban on the player | `imperiumguarda.admin` | Chat |
@@ -68,15 +69,17 @@ None. The guard is a staff tool.
 The console can use every command. Nick suggestions while typing (Tab).
 
 ## Permissions
-| Node | Who should have it | What it unlocks |
-|---|---|---|
-| `imperiumguarda.admin` | Staff | The `/guarda` command, the screen and all subcommands |
-| `imperiumguarda.punir` | Administration (and console) | `/guarda punir` and punishing from the screen |
-| `imperiumguarda.punir.equipe` | Administration | Also punish staff members (without it, `/guarda punir` refuses a staff target; console and anticheat always can) |
-| `imperiumguarda.avisos` (configurable in `permissaoAvisos`) | Staff | Receives the guard's chat alerts |
-| `imperiumguarda.isento` (configurable in `punicao.permissaoIsento`) | Staff | Never punished automatically |
-| `imperiumguarda.voo.liberar` (configurable in `voo.permissaoLiberar`) | Staff | Flies inside no-fly zones |
-| `imperium.ver-invisiveis` | Staff | See invisible players in pick lists and nick suggestions (node shared by Imperium plugins) |
+| Node | Who should have it | What it unlocks | Package |
+|---|---|---|---|
+| `imperiumguarda.admin` | Staff | The `/guarda` command, the screen and all subcommands | moderador |
+| `imperiumguarda.punir` | Administration (and console) | `/guarda punir` and punishing from the screen | admin |
+| `imperiumguarda.punir.equipe` | Administration | Also punish staff members (without it, `/guarda punir` refuses a staff target; console and anticheat always can) | admin |
+| `imperiumguarda.avisos` (configurable in `permissaoAvisos`) | Staff | Receives the guard's chat alerts | moderador |
+| `imperiumguarda.isento` (configurable in `punicao.permissaoIsento`) | Staff | Never punished automatically | moderador |
+| `imperiumguarda.voo.liberar` (configurable in `voo.permissaoLiberar`) | Staff | Flies inside no-fly zones | moderador |
+| `imperiumguarda.anticheat.isento` (configurable in `anticheat.permissaoIsento`) | Staff | Not checked by the anticheat | moderador |
+| `imperiumguarda.anticheat.alertas` (configurable in `anticheat.permissaoAlertas`) | Staff | Receives the detailed line of every anticheat violation | moderador |
+| `imperium.ver-invisiveis` | Staff | See invisible players in pick lists and nick suggestions (node shared by Imperium plugins) | moderador |
 
 ## Configuration
 File: `mods/ImperiumHub_ImperiumGuarda/config.json`. Reload: `/guarda recarregar`.
@@ -107,6 +110,14 @@ File: `mods/ImperiumHub_ImperiumGuarda/config.json`. Reload: `/guarda recarregar
 | `combate.ligado` | `true` | Turns the combat tag on |
 | `combate.segundosMarca` | `15` | Tag duration (3–120) |
 | `combate.avisarFuga` | `true` | Alerts staff when a tagged player logs out |
+| `anticheat.ligado` | `false` | Turns our anticheat on (ships off) |
+| `anticheat.soRegistrar` | `false` | Only logs, never asks for punishment (for tuning) |
+| `anticheat.velocidade` / `voo` / `puloAlto` / `limiteMovimento` / `timer` / `pacoteRuim` | see config | Each check: `ligada`, `limiar` (violations before a request) and `parametro` (blocks/s, ms airborne, blocks, packets/s) |
+| `anticheat.isentarMontaria` / `isentarPlanador` / `isentarNadando` / `isentarEscalando` | `true` | Exemptions from the SERVER state (never from what the client says) |
+| `anticheat.pulosExtrasMaximos` | `0` | Extra air jumps allowed (double-jump mod: raise it) |
+| `anticheat.msAposTeleporte` / `msAposImpulso` | `3000` / `2000` | Exemption after a native teleport/impulse |
+| `anticheat.decaimentoPorSegundo` / `decaimentoLentoPorSegundo` | `0.5` / `0.02` | How fast violations decay per second |
+| `anticheat.segundosEntrePedidos` | `60` | Between two requests of the same check for the same player |
 
 Each zone has `nome`, `tipo`, `mundo`, `x`, `y`, `z`, `x2`, `y2`, `z2`, `raio`, `altura` and `nota`. Types: `mundo` (whole world), `prefixo`
 (every world whose name starts with `mundo`, e.g. `instance-`), `caixa` (from x,y,z to x2,y2,z2), `cilindro` (centre, radius and height) and
@@ -215,6 +226,12 @@ deliver items or money. Each punishment also stays in the Guard's history and mo
   Avoid overlapping them.
 
 ## Version history
+- **1.6.1** (2026-12-27) — pardoning a ladder ban given by staff needs authority over who applied it; Essentials authority rechecked every 60 s; a ban swap that fails without restoring blocks the account from joining.
+- **1.6.0** (2026-12-27) — the ladder ban never replaces another staff member's ban; `perdoarban` with Essentials authority (OWNER > ADMIN > moderation); nick checked against the official profile service (duplicates refused); anticheat never bans on its own (locked in code); a failed ban swap restores the previous one; setback never goes back to before a teleport.
+- **1.5.0** (2026-12-27) — full anticheat (the rest of HyAntiCheat), never bans on its own.
+- **1.4.1** (2026-12-26) — "in water"/"on a ladder" from the block read by the server; glider only with a real glider in hand while descending (faked glides are flagged; real ones aren't).
+- **1.4.0** (2026-12-26) — our own anticheat (replaces HyAntiCheat; ships off; exemptions only from server state; nothing by IP; violations become alerts, never a ban on their own); a staff kick/ban right after an automatic alert is no longer grouped.
+- **1.3.0** (2026-12-26) — automatic (anticheat/console) kick or ban request becomes a staff alert, nothing applied on its own (`punicao.automaticoSoAlerta`); nothing by IP behind a bridge (`rede.atrasDePonte`); permissions in LuckPerms autocomplete.
 - **1.2.2** (2026-12-23) — ImperiumCore 1.4.4 currency; admin status and no-fly zone descriptions in both languages; factory default only
   the `masmorras` zone and neutral ban reason/footer.
 - **1.2.1** (2026-12-23) — options editable in the ImperiumCore 1.4+ settings panel; permissions in the `/permissoes` catalogue and in
@@ -234,4 +251,4 @@ Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale se
 | <img src="../ImperiumClas/icone.png" alt="" width="32"> | [ImperiumClas](../ImperiumClas/README.en.md) | Clan wars. |
 | <img src="../ImperiumInvasao/icone.png" alt="" width="32"> | [ImperiumInvasao](../ImperiumInvasao/README.en.md) | Scheduled cooperative boss fight. |
 | <img src="../ImperiumRegistro/icone.png" alt="" width="32"> | [ImperiumRegistro](../ImperiumRegistro/README.en.md) | Block and chest logging with rollback. |
-| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Secure API for staff AI agents. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Migrated: now ships inside ImperiumRegistro. |

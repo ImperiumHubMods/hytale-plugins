@@ -1,12 +1,15 @@
 ![](banner.png)
 
-**[⬇️ Baixar (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumLive-1.0.4)** · **[⬇️ Baixar no CurseForge](https://www.curseforge.com/hytale/mods/imperiumlive)** · [💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+**[⬇️ Baixar no CurseForge](https://www.curseforge.com/hytale/mods/imperiumlive)** · [💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
 
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumLive — câmera automática para transmissões ao vivo
 
-> Versão 1.0.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> ⚠️ **Este plugin agora faz parte do ImperiumDiscord.** Tudo o que está descrito aqui vem dentro do **ImperiumDiscord 1.3.3** (ou mais novo) e
+> este jar separado não recebe mais atualizações. Instale só o ImperiumDiscord e remova o `ImperiumLive` da pasta `mods/` — a configuração continua valendo.
+
+> Versão 1.1.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumLive transforma uma conta da equipe numa câmera de transmissão. Ao ligar, a conta entra no modo espectador nativo do Hytale (o mesmo do `/spectate`), fica invisível para os jogadores e passa a acompanhar, em terceira pessoa, um jogador sorteado. A cada intervalo (60 s por padrão) a câmera troca para outro jogador, se houver.
@@ -53,11 +56,11 @@ O ImperiumLive não tem tela própria nem entrada no Menu do Reino: tudo é feit
 Pelo console, `/live` mostra o resumo do estado.
 
 ## Permissões
-| Nó | Quem deve ter | O que libera |
-|---|---|---|
-| `imperiumlive.usar` | Equipe / conta da câmera | Ligar, desligar, próximo, parar, status |
-| `imperiumlive.admin` | Administração | Seguir jogador, pontos do passeio, recarregar |
-| `imperiumlive.oculto` | Equipe e conta da câmera | Nunca aparecer na live (o nome do nó pode ser trocado em `permissaoOculto`) |
+| Nó | Quem deve ter | O que libera | Pacote |
+|---|---|---|---|
+| `imperiumlive.usar` | Equipe / conta da câmera | Ligar, desligar, próximo, parar, status | moderador |
+| `imperiumlive.admin` | Administração | Seguir jogador, pontos do passeio, recarregar | admin |
+| `imperiumlive.oculto` | Equipe e conta da câmera | Nunca aparecer na live (o nome do nó pode ser trocado em `permissaoOculto`) | moderador |
 
 `/live` (explicação) e `/live privacidade` são livres para todos.
 
@@ -161,6 +164,8 @@ Para desligar: `"ligado": false` no `espelho.json` (ou apague o arquivo). O log 
 **Tirei o plugin com a live ligada e a conta ficou em espectador.** Desligue a live antes de remover o plugin; se já removeu, saia do modo espectador com o `/spectate` do próprio jogo.
 
 ## Histórico de versões
+- **1.1.1** (26/12/2026) — com o módulo desligado ou com erro, o `/live` responde "módulo desligado"; jar antigo conferido antes do setup. Vem no ImperiumDiscord 1.3.1.
+- **1.1.0** (26/12/2026) — o Live agora vem **dentro do ImperiumDiscord 1.3.0** (módulo; não instale jar separado). Mesma pasta (`mods/ImperiumHub_ImperiumLive/`), mesmo config, comandos, permissões e textos; liga/desliga em `modulos.live.ligado` no config do ImperiumDiscord. Com o jar antigo instalado, o módulo espera você tirá-lo.
 - **1.0.4** (23/12/2026) — centro do passeio vazio de fábrica (`passeio.x/y/z` = `null` → spawn do mundo do passeio); textos de status, recarregar e pontos no idioma de quem vê; `en-US.lang` traduzido de verdade.
 - **1.0.3** (23/12/2026) — subtítulo da câmera (`hud.sub`) neutro de fábrica: "Transmissão ao vivo" (o nome do seu servidor vai em `idiomas/`).
 - **1.0.2** (23/12/2026) — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.

@@ -1,10 +1,13 @@
 ![](banner.png)
 
-**[⬇️ Baixar (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumVigia-1.0.2)** · **[⬇️ Baixar no CurseForge](https://www.curseforge.com/hytale/mods/imperiumvigia)** · [💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+**[⬇️ Baixar no CurseForge](https://www.curseforge.com/hytale/mods/imperiumvigia)** · [💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
 
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumVigia — agentes de IA da equipe ligados ao servidor, com segurança e aprovação humana
+
+> ⚠️ **Este plugin agora faz parte do ImperiumRegistro.** Tudo o que está descrito aqui vem dentro do **ImperiumRegistro 1.2.3** (ou mais novo) e
+> este jar separado não recebe mais atualizações. Instale só o ImperiumRegistro e remova o `ImperiumVigia` da pasta `mods/` — a configuração continua valendo.
 
 > Versão 1.0.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
@@ -234,7 +237,7 @@ Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qual
 | | Plugin | |
 |---|---|---|
 | <img src="../ImperiumDiscord/icone.png" alt="" width="32"> | [ImperiumDiscord](../ImperiumDiscord/README.md) | Chat e avisos entre o servidor e o Discord. |
-| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.md) | Tira do console os avisos repetidos e inofensivos. |
+| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.md) | Migrado: agora vem dentro do ImperiumCore. |
 | <img src="../ImperiumGuarda/icone.png" alt="" width="32"> | [ImperiumGuarda](../ImperiumGuarda/README.md) | Punições em escada, áreas sem voo e marca de combate. |
-| <img src="../ImperiumIdioma/icone.png" alt="" width="32"> | [ImperiumIdioma](../ImperiumIdioma/README.md) | Console do servidor em português. |
+| <img src="../ImperiumIdioma/icone.png" alt="" width="32"> | [ImperiumIdioma](../ImperiumIdioma/README.md) | Migrado: agora vem dentro do ImperiumCore. |
 | <img src="../ImperiumRegistro/icone.png" alt="" width="32"> | [ImperiumRegistro](../ImperiumRegistro/README.md) | Registro de blocos e baús, com desfazer. |

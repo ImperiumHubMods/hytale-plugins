@@ -6,7 +6,7 @@
 
 # ImperiumTerreno — advanced options for clan claims (SimpleClaims)
 
-> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.5.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Gives the owner of a **SimpleClaims** clan advanced options that apply to the clan's whole claim, all in one screen (`/terreno`):
@@ -83,24 +83,24 @@ default). Permissions are the same as the chat commands — a screen never grant
 | teste | `/terrenoadm teste <action> <args>` | Client-less tests (only with `permitirTestes` on) | `imperiumterreno.admin` | Chat |
 
 ## Permissions
-| Node | Who should have it | What it grants |
-|---|---|---|
-| `imperiumterreno.opcao.voo` | Chosen ranks | Owner flight in the claim |
-| `imperiumterreno.opcao.voomembros` | Chosen ranks | Clan and allies fly in the claim |
-| `imperiumterreno.opcao.mensagens` | Chosen ranks | Entry/exit messages |
-| `imperiumterreno.opcao.titulo` | Chosen ranks | Entry title |
-| `imperiumterreno.opcao.avisar` | Chosen ranks | Owner alert when an outsider enters |
-| `imperiumterreno.opcao.visitantes` | Chosen ranks | Closed claim, block and kick |
-| `imperiumterreno.opcao.criaturas` | Chosen ranks | No mob spawning |
-| `imperiumterreno.opcao.semdanomonstro` | Chosen ranks | Mobs deal no damage |
-| `imperiumterreno.opcao.semqueda` | Chosen ranks | No fall damage |
-| `imperiumterreno.opcao.regeneracao` | Chosen ranks | Health slowly comes back |
-| `imperiumterreno.opcao.vigor` | Chosen ranks | Stamina slowly comes back |
-| `imperiumterreno.opcao.horaclima` | Chosen ranks | Own time and weather |
-| `imperiumterreno.opcao.construtor` | VIP | Builder pack |
-| `imperiumterreno.opcao.subdivisoes` | Chosen ranks | Create subdivisions |
-| `imperiumterreno.opcao.vender` | Chosen ranks | Sell/rent access |
-| `imperiumterreno.admin` | Administrators | `/terrenoadm`, Admin tab and editing any clan |
+| Node | Package | Who should have it | What it grants |
+|---|---|---|---|
+| `imperiumterreno.opcao.voo` | jogador | Chosen ranks | Owner flight in the claim |
+| `imperiumterreno.opcao.voomembros` | jogador | Chosen ranks | Clan and allies fly in the claim |
+| `imperiumterreno.opcao.mensagens` | jogador | Chosen ranks | Entry/exit messages |
+| `imperiumterreno.opcao.titulo` | jogador | Chosen ranks | Entry title |
+| `imperiumterreno.opcao.avisar` | jogador | Chosen ranks | Owner alert when an outsider enters |
+| `imperiumterreno.opcao.visitantes` | jogador | Chosen ranks | Closed claim, block and kick |
+| `imperiumterreno.opcao.criaturas` | jogador | Chosen ranks | No mob spawning |
+| `imperiumterreno.opcao.semdanomonstro` | jogador | Chosen ranks | Mobs deal no damage |
+| `imperiumterreno.opcao.semqueda` | jogador | Chosen ranks | No fall damage |
+| `imperiumterreno.opcao.regeneracao` | jogador | Chosen ranks | Health slowly comes back |
+| `imperiumterreno.opcao.vigor` | jogador | Chosen ranks | Stamina slowly comes back |
+| `imperiumterreno.opcao.horaclima` | jogador | Chosen ranks | Own time and weather |
+| `imperiumterreno.opcao.construtor` | vip | VIP | Builder pack |
+| `imperiumterreno.opcao.subdivisoes` | jogador | Chosen ranks | Create subdivisions |
+| `imperiumterreno.opcao.vender` | jogador | Chosen ranks | Sell/rent access |
+| `imperiumterreno.admin` | admin | Administrators | `/terrenoadm`, Admin tab and editing any clan |
 
 Each option's node can be changed in `permissoes` (empty = free for every clan owner).
 
@@ -236,6 +236,10 @@ time/weather, comfort health/stamina, blocked mobs and cancelled damage only sho
 - **I'm uninstalling.** Sold access remains as allies in SimpleClaims until it expires or is revoked; revoke it first.
 
 ## Version history
+- **1.5.1** (2026-12-27) — with the ImperiumClas core turned off, sold access is no longer erased without being revoked (the source answers "unknown"). Requires ImperiumClas 1.6.1+ as the source.
+- **1.5.0** (2026-12-27) — sold access survives the SimpleClaims import (`sc-<id>`) and is cleared only when the source confirms; charges through ImperiumCore safe economy (whole price, shown = charged); permissions registered at boot and Package column. Requires ImperiumCore 1.5.5+.
+- **1.4.0** (2026-12-27) — becomes a module of the ImperiumClas system: SimpleClaims is no longer required (with ImperiumClas 1.4.0 land, clans and sold access come from its own core; with SimpleClaims installed nothing changes).
+- **1.3.0** (26/12/2026) — access sale price always whole; the amount shown is the amount charged.
 - **1.2.4** (23/12/2026) — server currency through ImperiumCore 1.4.4+ (previously a fixed "R$", also in the access sale price); requirement texts without the origin server's classes.
 - **1.2.3** (2026-12-23) — release build (no behaviour change).
 - **1.2.2** — staff `status`, `recarregar` and `/terrenoadm ver` in the language of whoever asks (pt-BR/en-US).

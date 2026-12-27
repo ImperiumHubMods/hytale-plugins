@@ -1,12 +1,12 @@
 ![](banner.png)
 
-**[⬇️ Download (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumPortal-1.2.4)** · **[⬇️ Download on CurseForge](https://www.curseforge.com/hytale/mods/imperiumportal)** · [💬 Help on Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+**[⬇️ Download (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumPortal-1.2.6)** · **[⬇️ Download on CurseForge](https://www.curseforge.com/hytale/mods/imperiumportal)** · [💬 Help on Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
 
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumPortal — safe level-based random travel and a protected capital
 
-> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 2.4.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 
@@ -52,6 +52,8 @@ All screens follow the standard Imperium screen template: path at the top, **Bac
 | `/rtp ir` | `/rtp ir` | Travels now to a safe spot in your level's zone | same |
 | `/rtp zona` | `/rtp zona <number>` | Travels to the chosen zone (equal to or below yours) | same |
 | `/rtp zonas` | `/rtp zonas` | Opens the same zones screen | free |
+| `/portais destinos` | `/portais destinos` | Lists the destinations you can pick: your portals and those of players linked to you (never others') | free |
+| `/portais destino` | `/portais destino <your portal> <destination>` | Points one of your portals to a destination from the list (0 = none) — replaces the game screen | free |
 
 ### Administration
 
@@ -74,15 +76,26 @@ All screens follow the standard Imperium screen template: path at the top, **Bac
 
 ## Permissions
 
-| Node | Who should have it | What it grants |
-|---|---|---|
-| `essentialsplus.rtp` | Everyone (default) | Use `/rtp` (node configurable in `rtp.permissaoUsar`) |
-| `essentialsplus.rtp.reduce.cooldown.infinite` / `.9m` / `.7m` / `.5m` / `.3m` | Ranks/VIP | Reduces the cooldown (the best one wins; "infinite" becomes the `esperaMinima` floor) |
-| `imperiumportal.semespera` | Staff | No cooldown at all |
-| `imperiumportal.qualquerzona` | Staff | Pick a zone above your level |
-| `imperiumportal.construir` | Staff/builders | Build and use blocks in the capital |
-| `imperiumportal.admin` | Administrators | All of `/portaladm` and the staff panel |
-| `imperium.ver-invisiveis` | Staff | See invisible players (EssentialsPlus /vanish) in nick suggestions (node shared by all Imperium plugins) |
+| Node | Who should have it | What it grants | Package |
+|---|---|---|---|
+| `essentialsplus.rtp` | Everyone (default) | Use `/rtp` (node configurable in `rtp.permissaoUsar`) | jogador |
+| `essentialsplus.rtp.reduce.cooldown.infinite` / `.9m` / `.7m` / `.5m` / `.3m` | Ranks/VIP | Reduces the cooldown (the best one wins; "infinite" becomes the `esperaMinima` floor) | jogador |
+| `imperiumportal.semespera` | Staff | No cooldown at all | moderador |
+| `imperiumportal.qualquerzona` | Staff | Pick a zone above your level | moderador |
+| `imperiumportal.construir` | Staff/builders | Build and use blocks in the capital | moderador |
+| `imperiumportal.admin` | Administrators | All of `/portaladm` and the staff panel | admin |
+| `imperiumportal.limite.<n>` | By rank/VIP | How many teleporters the player may have (highest wins; none = 4) | jogador |
+| `imperiumportal.limite.ilimitado` | Staff | No teleporter limit | admin |
+| `imperium.ver-invisiveis` | Staff | See invisible players (EssentialsPlus /vanish) in nick suggestions (node shared by all Imperium plugins) | moderador |
+| `imperiumportal.elevador` | Everyone (config default) | Use and create elevators (node in `elevador.permissaoUsar`) | jogador |
+| `imperiumportal.classificar` | Staff | `/classificarportal`: fix whether another mod's portal counts toward the limit | admin |
+| `imperiumportal.fenda` | Staff | `/fenda abrir` and `/fenda fechar` (testing) | admin |
+| `imperiumportal.semcusto` | Staff/VIP | Free trip when the Core charge is on (node in `rtp.permissaoSemCusto`) | moderador |
+| `imperiumespaco.usar` | VIP | Own a Private Space (Space module) | jogador |
+| `imperiumespaco.menu` | Everyone | Space option in the Kingdom Menu | jogador |
+| `imperiumespaco.admin` | Staff | `/espacoadm` and bypass island protection | admin |
+| `imperiummultiversos.admin` | Administrators | `/mundos`: rules, border, pre-generation and trim | admin |
+| `imperiummultiversos.ignorar.borda` | Staff | Go past the world border (2.4.0: was `imperiummultiversos.borda.ignorar`) | moderador |
 
 ## Configuration
 
@@ -94,6 +107,7 @@ File: `mods/ImperiumHub_ImperiumPortal/config.json`. Reload: `/portaladm recarre
 | `permitirTestes` | `false` | Enables `provas` and `templo` (testing only; keep `false`) |
 | `prefixo` | `&#7FD4FF[Portal do Reino] &r` | Chat prefix |
 | `mundoDestino` | `default` | Open world RTP takes players to |
+| `portalJogador.telaDoJogo` | `false` | 2.4.0: `false` = outside staff nobody opens the game's teleporter screen (it lists EVERY portal in the world); pick the destination with `/portais destino`. `true` = game screen as before (leaks names) |
 | `mundoCapital` | `reino` | Capital world — **set your capital's world name** |
 | `rtp.ligado` | `true` | Turns RTP on |
 | `rtp.centroX` / `centroZ` | `null` / `null` | Center for the radii — empty = spawn of `mundoDestino`; for another center, set both |
@@ -175,7 +189,7 @@ CREATE TABLE IF NOT EXISTS portal_espelho (
 
 **Requirements (mandatory)**
 - Hytale `>=0.8.0 <0.9.0` (tested on 0.8.3) · Java 25.
-- **ImperiumCore 1.3.3+** (1.4+ for the settings panel).
+- **ImperiumCore 1.5.5+** (party/clan link and unified protection for the player portal).
 - **SimpleClaims** for `/rtp` with the default `rtp.exigirTerrenos = true` (without it RTP refuses everything; set `false` if your server has no claims).
 
 **Integrates with (optional — works without them)**
@@ -192,7 +206,7 @@ CREATE TABLE IF NOT EXISTS portal_espelho (
 ## Installation
 
 1. Stop the server.
-2. Put `ImperiumCore` and `ImperiumPortal-1.2.3.jar` in `mods/`; install SimpleClaims (and RPGLeveling if you want level zones).
+2. Put `ImperiumCore` and `ImperiumPortal-2.4.2.jar` in `mods/`; install SimpleClaims (and RPGLeveling if you want level zones).
 3. Disable EssentialsPlus `/rtp` if it is installed.
 4. Start the server and follow **Adapting it to your map** (center, forbidden areas, capital and portal).
 5. `/portaladm recarregar` and `/portaladm testar 1 5`.
@@ -229,6 +243,14 @@ With ImperiumCore 1.3.3+, every effect of the plugin goes to the **central audit
 **I have no capital.** Set `capital.proteger = false` and `portais = []`; `/rtp` works the same.
 
 ## Version history
+- **2.4.2** (2026-12-27) — player portal: the check now covers your whole body height (from the block below up to your head) and, if it cannot check everything, the trip is cancelled; another mod's portal with "teleporter" in its name works again.
+- **2.4.1** (2026-12-27) — player portal: only the game teleporter opens the gate, and with two under your feet you must be allowed to use both; RTP: `exigirTerrenos` only via SimpleClaims or ImperiumClas land; spaces world with the old jar opens only if it is enabled right now; charge also refunded when the world fails before the trip.
+- **2.4.0** (2026-12-26) — fix batch from the independent review: the player portal never stays open without the target block; single use lets you pick the same destination again after it is cleared; teleporter screen replaced by `/portais destinos`; migrated warps checked after reload; elevator, border and Rift only take you to a safe spot; elevator and Rift are no combat escape; charge refunded automatically if the trip does not happen; RTP respects unified-protection claims; spaces world locked while the module is down; trim stops if the world opens and checks disk space. Requires ImperiumCore 1.5.5.
+- **2.3.0** (2026-12-26) — Space and Multiverses become modules of this jar; Space protected on every action; Multiverses (per-world rules, border, pre-generation, trim with double confirmation and copy); elevator; other mods' portals in the limit; Kingdom Rift; arrival without bouncing.
+- **2.2.0** (2026-12-26) — random travel with a safe destination (fluid in column and neighbours, head room, loaded piece); zones up to level 175; dismount before changing worlds; optional charge (shown = charged).
+- **2.1.0** (2026-12-26) — portal only for owner, party and clan (checked on use); single use that survives restarts (`/portais`); breaking rule; map with your own portals and party ones with another icon; limit security fixes.
+- **2.0.0** (2026-12-26) — HiddenTeleporters warps migrated without loss (`/portaladm warps`); player portal with a per-unit limit (default 4, `imperiumportal.limite.<n>`); permissions in LuckPerms autocomplete.
+
 - **1.2.4** (2026-12-23) — neutral factory defaults: `rtp.centroX/centroZ` empty (= spawn of the destination world), `areasProibidas` and `portais` empty; the temple test returns to the world spawn.
 
 - **1.2.3** (2026-12-23) — release build (no behaviour change).
@@ -247,7 +269,7 @@ Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale se
 
 | | Plugin | |
 |---|---|---|
-| <img src="../ImperiumEspaco/icone.png" alt="" width="32"> | [ImperiumEspaco](../ImperiumEspaco/README.en.md) | Private island for each player. |
+| <img src="../ImperiumEspaco/icone.png" alt="" width="32"> | [ImperiumEspaco](../ImperiumEspaco/README.en.md) | Migrated: now ships inside ImperiumPortal. |
 | <img src="../ImperiumReino/icone.png" alt="" width="32"> | [ImperiumReino](../ImperiumReino/README.en.md) | Live-data holograms and server guide. |
 | <img src="../ImperiumTerreno/icone.png" alt="" width="32"> | [ImperiumTerreno](../ImperiumTerreno/README.en.md) | Extra options for claims (SimpleClaims). |
 | <img src="../ImperiumTumulo/icone.png" alt="" width="32"> | [ImperiumTumulo](../ImperiumTumulo/README.en.md) | Grave that keeps your items on death. |

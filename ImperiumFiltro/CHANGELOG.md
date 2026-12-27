@@ -1,5 +1,29 @@
 # Changelog — ImperiumFiltro
 
+## 1.0.7 — Português
+- O antispam não guarda mais para sempre quem já falou: a cada minuto saem do histórico as contas sem mensagem nos últimos 30 segundos. O antispam funciona igual (sair e entrar continua não zerando nada). Vem no ImperiumCore 1.5.7.
+
+## 1.0.7 — English
+- The anti-spam no longer keeps everyone who ever talked forever: every minute, accounts with no message in the last 30 seconds leave the history. The anti-spam works the same (leaving and rejoining still resets nothing). Ships with ImperiumCore 1.5.7.
+
+## 1.0.6 — Português
+- O antispam passa a valer pelo filtro de chat do ImperiumCore 1.5.5 (`Texto.filtrarChat`): qualquer plugin de chat (clã, grupo, Reino) pergunta ao Core, com um histórico só para todos os canais. Sem este módulo, o Core ainda tira cores e links da mensagem — nunca passa o texto cru.
+
+## 1.0.6 — English
+- The anti-spam now works through the ImperiumCore 1.5.5 chat filter (`Texto.filtrarChat`): any chat plugin (clan, party, kingdom) asks the Core, with a single history for every channel. Without this module the Core still strips colours and links — raw text never goes through.
+
+## 1.0.5 — Português
+- O antispam único do servidor passou a morar neste módulo (vem no ImperiumCore 1.5.1). Ainda não está ligado em canal de chat: entra com o chat do ImperiumEssentials.
+
+## 1.0.5 — English
+- The server's single anti-spam now lives in this module (shipped in ImperiumCore 1.5.1). It is not wired to a chat channel yet: that comes with the ImperiumEssentials chat.
+
+## 1.0.4 — Português
+- Agora é um módulo do ImperiumCore 1.5.0 (não é mais um jar separado). Mesma pasta, config, `/filtro` e permissão `imperiumfiltro.admin`.
+
+## 1.0.4 — English
+- Now a module of ImperiumCore 1.5.0 (no longer a separate jar). Same folder, config, `/filtro` and `imperiumfiltro.admin` permission.
+
 ## 1.0.3 — Português
 - Primeira versão pública.
 - Esconde do console e do arquivo de log só os avisos conhecidos e inofensivos, com contagem por regra.

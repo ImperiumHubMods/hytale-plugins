@@ -6,7 +6,7 @@
 
 # ImperiumEssentials — economia, chat, teleportes, kits, Menu do Reino e painel da equipe
 
-> Versão 1.4.7 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.9.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumEssentials reúne num só plugin o que um servidor usa todo dia: **dinheiro**, **chat com canais**, **teleportes** (casas,
@@ -156,54 +156,93 @@ economia só existem com a economia ligada (veja Configuração). Os nós `essen
 Ações do `/kitadm` pelo console: `lista`, `ver`, `criar`, `item`, `limpar`, `espera`, `rank`, `permissao`, `titulo`, `dinheiro`,
 `chave`, `apagar` (`/kitadm apagar <kit> confirmar`).
 
+### Teleporte, Servidor e Equipe (1.7.0)
+| Comando | Sintaxe | O que faz | Permissão | Tela ou chat |
+|---|---|---|---|---|
+| /spawn | `/spawn` ou `/spawn <nick>` | Vai ao spawn (grupo → mundo → principal); com nick, manda outro jogador | aberto · outro: `imperiumessentials.spawn.outro` | Chat |
+| /setspawn | `/setspawn <principal\|primeira\|mundo\|grupo> [nome]` | Marca um spawn aqui | `imperiumessentials.spawn.admin` | Chat |
+| /delspawn | `/delspawn <tipo> [nome]` | Apaga um spawn | `imperiumessentials.spawn.admin` | Chat |
+| /spawns | `/spawns` | Lista os spawns | `imperiumessentials.spawn.admin` | Chat |
+| /tp | `/tp <nick>`, `/tp <nick> <nick>`, `/tp <x> <y> <z>` | Teleporte da equipe (sempre registrado) | `imperiumessentials.tp` | Chat |
+| /tphere (`/trazer`) | `/tphere <nick>` | Traz um jogador | `imperiumessentials.tp` | Chat |
+| /tpall (`/trazertodos`) | `/tpall` e `/tpall confirmar` | Traz todos (pede confirmação) | `imperiumessentials.tp.todos` | Chat |
+| /back <tipo> | `/back death\|home\|spawn\|teleport\|tpa\|warp\|world` | Volta ao último lugar daquele tipo | por tipo (veja Permissões) | Chat |
+| /essmigrar | `/essmigrar detectar\|simular\|aplicar\|forcar` | Migra o EssentialsPlus e o AdminUI | `imperiumessentials.admin` ou console | Chat |
+| /regras (`/rules`) | `/regras` | Regras do servidor | aberto | Chat |
+| /discord | `/discord` | Texto do Discord do servidor | aberto | Chat |
+| /motd | `/motd` | Mensagem de boas-vindas | aberto | Chat |
+| /modlist (`/mods`) | `/modlist` · `/modlist esconder\|mostrar <nome>` | Mods do servidor; o ADM esconde itens | aberto · ADM: `imperiumessentials.modlist.admin` | Tela ou Chat |
+| /admin | `/admin` ou `/admin <apelido>` | Índice das telas da equipe (apelidos do AdminUI valem) | `imperiumessentials.equipe` | Tela ou Chat |
+
 ## Permissões
-| Nó | Quem deve ter | O que libera |
-|---|---|---|
-| `imperiumessentials.admin` | Administradores | Painel, `/god`, `/fly`, `/clearchat`, `/whois`, kit para outro, sem espera de teleporte/cura, ignora limites e todos os nós `essentialsplus.*` |
-| `imperiumessentials.mapa.vertodos` | Equipe | Vê todos os jogadores no mapa e na bússola mesmo com a opção desligada |
-| `imperiumessentials.eco.admin` | Administradores | `/money add/remove/set/razao` |
-| `imperiumessentials.eco.ver` | Equipe | `/money ver` e saldo no `/whois` |
-| `imperiumessentials.chat.equipe` | Equipe | Canal Equipe (`/eq`, `#msg`) e ver invisíveis na lista |
-| `imperiumessentials.chat.anunciar` | Equipe | `/anunciar` |
-| `imperiumessentials.espiao` | Moderação | `/socialspy` e ver invisíveis no `/msg` |
-| `imperiumessentials.silenciar` | Moderação | `/mute`, `/unmute` |
-| `imperiumessentials.punir` | Moderação | `/tempban`, `/untempban`, `/expulsar`, `/historico` |
-| `imperiumessentials.warp.admin` | Administradores | `/setwarp`, `/delwarp` |
-| `imperiumessentials.warp.usar.<nome>` | Jogadores | Usar a warp (se `warpsAbertos = false`) |
-| `imperiumessentials.warp.usar.*` | Jogadores | Usar todas as warps (se `warpsAbertos = false`) |
-| `imperiumessentials.tpa.todos` | Equipe | `/tpahereall` |
-| `imperiumessentials.kit.<kit>` | Jogadores | Pegar o kit |
-| `imperiumessentials.kits.admin` | Administradores | Editor de kits `/kitadm` (cada clique da tela confere de novo) |
-| `imperiumessentials.rank.<id>` | Por rank | Kits com rank mínimo (o grupo de cada rank recebe o seu; os de cima herdam) |
-| `imperiumessentials.nick` | Jogadores/VIP | `/nick` |
-| `imperiumessentials.fora` | Equipe | Fica fora do `/money top` |
-| `imperiumessentials.vip` | VIP | Vantagens do VIP (`vantagens.json`) |
-| `imperiumessentials.nivel.<nível>` | Por rank | Vantagens do nível (`vantagens.json`) |
-| `essentialsplus.msg` | Jogadores | `/msg` e `/r` (mesmo nó do EssentialsPlus) |
-| `essentialsplus.mail` | Jogadores | `/mail` |
-| `essentialsplus.mail.send` | Jogadores | `/mail enviar` |
-| `essentialsplus.home.self` | Jogadores | `/home` |
-| `essentialsplus.homes` | Jogadores | `/homes` |
-| `essentialsplus.sethome` | Jogadores | `/sethome` |
-| `essentialsplus.sethome.limit.<N>` | Jogadores/VIP | Número de casas (`.infinite` = sem limite) |
-| `essentialsplus.delhome` | Jogadores | `/delhome` |
-| `essentialsplus.warps` | Jogadores | `/warps` |
-| `essentialsplus.warp.self` | Jogadores | `/warp` |
-| `essentialsplus.warp.<nome>` | Jogadores | Usar a warp (igual a `imperiumessentials.warp.usar.<nome>`) |
-| `essentialsplus.back.self` | Jogadores | `/back` |
-| `essentialsplus.back.self.<tipo>` | Jogadores | `/back` por tipo: `home`, `warp`, `tpa`, `teleport`, `death` |
-| `essentialsplus.tpa` | Jogadores | `/tpa`, `/tpatoggle` |
-| `essentialsplus.tpahere` | Jogadores | `/tpahere` |
-| `essentialsplus.tpaaccept` | Jogadores | `/tpaaccept` |
-| `essentialsplus.tpadeny` | Jogadores | `/tpadeny` |
-| `essentialsplus.kit.self` | Jogadores | `/kitlist`, `/kitver` |
-| `essentialsplus.kit.<kit>` | Jogadores | Pegar o kit (igual a `imperiumessentials.kit.<kit>`) |
-| `essentialsplus.nick.self` | Jogadores | `/nick` |
-| `essentialsplus.realname` | Jogadores | `/realname` |
-| `essentialsplus.seen` | Jogadores | `/seen` |
-| `essentialsplus.near` | Jogadores | `/near` |
-| `essentialsplus.heal.self` | Jogadores | `/heal` |
-| `essentialsplus.afk.self` | Jogadores | `/afk` |
+| Nó | Quem deve ter | O que libera | Pacote |
+|---|---|---|---|
+| `imperiumessentials.admin` | Administradores | Painel, `/god`, `/fly`, `/clearchat`, `/whois`, kit para outro, sem espera de teleporte/cura, ignora limites e todos os nós `essentialsplus.*` | admin |
+| `imperiumessentials.mapa.vertodos` | Equipe | Vê todos os jogadores no mapa e na bússola mesmo com a opção desligada | moderador |
+| `imperiumessentials.eco.admin` | Administradores | `/money add/remove/set/razao` | admin |
+| `imperiumessentials.eco.ver` | Equipe | `/money ver` e saldo no `/whois` | moderador |
+| `imperiumessentials.chat.equipe` | Equipe | Canal Equipe (`/eq`, `#msg`) e ver invisíveis na lista | moderador |
+| `imperiumessentials.chat.anunciar` | Equipe | `/anunciar` | moderador |
+| `imperiumessentials.espiao` | Moderação | `/socialspy` e ver invisíveis no `/msg` | moderador |
+| `imperiumessentials.silenciar` | Moderação | `/mute`, `/unmute` | moderador |
+| `imperiumessentials.punir` | Moderação | `/tempban`, `/untempban`, `/expulsar`, `/historico` | moderador |
+| `imperiumessentials.warp.admin` | Administradores | `/setwarp`, `/delwarp` | admin |
+| `imperiumessentials.warp.usar.<nome>` | Jogadores | Usar a warp (se `warpsAbertos = false`) | jogador |
+| `imperiumessentials.warp.usar.*` | Jogadores | Usar todas as warps (se `warpsAbertos = false`) | jogador |
+| `imperiumessentials.tpa.todos` | Equipe | `/tpahereall` | moderador |
+| `imperiumessentials.spawn.admin` | Administradores | `/setspawn`, `/delspawn`, `/spawns` | admin |
+| `imperiumessentials.spawn.outro` | Equipe | `/spawn <nick>` | moderador |
+| `imperiumessentials.tp` | Equipe | `/tp`, `/tphere` | moderador |
+| `imperiumessentials.tp.todos` | Administradores | `/tpall` | admin |
+| `imperiumessentials.voltar.morte` | VIP | `/back death` (voltar ao lugar da morte) | jogador |
+| `imperiumessentials.voltar.<tipo>` | Jogadores | `/back <tipo>` (home, spawn, teleport, tpa, warp, world; o nó do EP `essentialsplus.back.self.<tipo>` também vale) | jogador |
+| `imperiumessentials.teleporte.gratis` | VIP/Equipe | Não paga teleporte quando a cobrança (`teleporte.cobrar` do Core) está ligada | jogador |
+| `imperiumessentials.migrar` | Administradores | `/essmigrar` (também exige `imperiumessentials.admin`) | admin |
+| `imperiumessentials.equipe` | Equipe | `/admin` (cada tela confere a sua própria permissão) | moderador |
+| `imperiumessentials.modlist.admin` | Administradores | `/modlist esconder\|mostrar` | admin |
+| `imperiumessentials.afk.isento` | Equipe/VIP | Não vira "ausente" sozinho (não existe expulsão por AFK) | jogador |
+| `imperiumessentials.equipe.ban` | Moderador | `/equipe ban|tempban|unban|bans` — ban NATIVO pelo nome (conta, nunca IP); desfazer só o próprio ou de autor fora da equipe | moderador |
+| `imperiumessentials.equipe.whitelist` | Moderador | `/equipe whitelist add|remover|lista` (ligar/desligar só ADM) | moderador |
+| `imperiumessentials.equipe.backup` | ADM | `/equipe backup` e `criar` (apagar, frequência e retenção só ADM) | admin |
+| `imperiumessentials.equipe.estatisticas` | Equipe | `/equipe tps` — CPU, memória, tempo ligado, TPS/MSPT por mundo | moderador |
+| `imperiumessentials.equipe.matar` · `.matartodos` | Moderador · ADM | Matar um jogador · matar todos (com confirmação) | moderador · admin |
+| `imperiumessentials.equipe.modo` · `.modelo` | ADM | Modo de jogo · modelo/skin de um jogador | admin |
+| `imperiumessentials.equipe.inventario` · `.inventario.mexer` | Moderador · ADM | Ver o inventário (só leitura) · mexer nele | moderador · admin |
+| `imperiumessentials.equipe.invisivel` · `.invisivel.outro` | Equipe · ADM | Invisível (P22 do Core) em si · em outro | moderador · admin |
+| `imperiumessentials.equipe.bastao` | Equipe | `/bastao` e os cliques do Bastão do ADM (conferido a cada clique) | moderador |
+| `imperiumessentials.botao.<nome>` · `.botoes.admin` · `.botoes.servidor` | Quem o dono escolher · ADM · dono | Apertar um botão do ADM · todos · a parte "como servidor" (se o dono liberou) | jogador · admin · admin |
+| `imperiumessentials.kit.<kit>` | Jogadores | Pegar o kit | jogador |
+| `imperiumessentials.kits.admin` | Administradores | Editor de kits `/kitadm` (cada clique da tela confere de novo) | admin |
+| `imperiumessentials.rank.<id>` | Por rank | Kits com rank mínimo (o grupo de cada rank recebe o seu; os de cima herdam) | jogador |
+| `imperiumessentials.nick` | Jogadores/VIP | `/nick` | jogador |
+| `imperiumessentials.fora` | Equipe | Fica fora do `/money top` | moderador |
+| `imperiumessentials.vip` | VIP | Vantagens do VIP (`vantagens.json`) | jogador |
+| `imperiumessentials.nivel.<nível>` | Por rank | Vantagens do nível (`vantagens.json`) | jogador |
+| `essentialsplus.msg` | Jogadores | `/msg` e `/r` (mesmo nó do EssentialsPlus) | jogador |
+| `essentialsplus.mail` | Jogadores | `/mail` | jogador |
+| `essentialsplus.mail.send` | Jogadores | `/mail enviar` | jogador |
+| `essentialsplus.home.self` | Jogadores | `/home` | jogador |
+| `essentialsplus.homes` | Jogadores | `/homes` | jogador |
+| `essentialsplus.sethome` | Jogadores | `/sethome` | jogador |
+| `essentialsplus.sethome.limit.<N>` | Jogadores/VIP | Número de casas (`.infinite` = sem limite) | jogador |
+| `essentialsplus.delhome` | Jogadores | `/delhome` | jogador |
+| `essentialsplus.warps` | Jogadores | `/warps` | jogador |
+| `essentialsplus.warp.self` | Jogadores | `/warp` | jogador |
+| `essentialsplus.warp.<nome>` | Jogadores | Usar a warp (igual a `imperiumessentials.warp.usar.<nome>`) | jogador |
+| `essentialsplus.back.self` | Jogadores | `/back` | jogador |
+| `essentialsplus.back.self.<tipo>` | Jogadores | `/back` por tipo: `home`, `warp`, `tpa`, `teleport`, `death` | jogador |
+| `essentialsplus.tpa` | Jogadores | `/tpa`, `/tpatoggle` | jogador |
+| `essentialsplus.tpahere` | Jogadores | `/tpahere` | jogador |
+| `essentialsplus.tpaaccept` | Jogadores | `/tpaaccept` | jogador |
+| `essentialsplus.tpadeny` | Jogadores | `/tpadeny` | jogador |
+| `essentialsplus.kit.self` | Jogadores | `/kitlist`, `/kitver` | jogador |
+| `essentialsplus.kit.<kit>` | Jogadores | Pegar o kit (igual a `imperiumessentials.kit.<kit>`) | jogador |
+| `essentialsplus.nick.self` | Jogadores | `/nick` | jogador |
+| `essentialsplus.realname` | Jogadores | `/realname` | jogador |
+| `essentialsplus.seen` | Jogadores | `/seen` | jogador |
+| `essentialsplus.near` | Jogadores | `/near` | jogador |
+| `essentialsplus.heal.self` | Jogadores | `/heal` | jogador |
+| `essentialsplus.afk.self` | Jogadores | `/afk` | jogador |
 
 **Acesso a um kit:** `essentialsplus.kit.<kit>` ou `imperiumessentials.kit.<kit>`, **ou** o rank mínimo do kit
 (`imperiumessentials.rank.<id>`), **ou** a permissão extra definida no editor. Kit novo nasce só para a equipe até ganhar rank ou
@@ -362,7 +401,8 @@ preenchida, senão desliga — e grava o valor no arquivo. Nada muda para quem j
 4. Se usar o EssentialsPlus: desligue a economia dele (`economy.enabled = false`) e ponha em `disabledCommands` os comandos que este
    plugin deve assumir.
 5. Suba o servidor; `config.json` e `vantagens.json` são criados em `mods/ImperiumHub_ImperiumEssentials/`.
-6. Dê os nós `essentialsplus.*` aos jogadores e os nós `imperiumessentials.*` à equipe.
+6. Dê os nós `essentialsplus.*` aos jogadores e à equipe os nós `imperiumessentials.<nó>` um a um (tabela acima) — **sem curinga**
+   (`*` ou `imperiumessentials.*`). O nível DONO vem só dos grupos em `gruposDono` (vazio = ninguém acima dos ADMs).
 7. Ajuste `vantagens.json`, `teleporte.mundosSoPortal` e `teleporte.mundosFechados` ao seu servidor, pela tela de Configurações ou no
    arquivo + `/essadm recarregar`.
 
@@ -431,6 +471,12 @@ registro, banco, operações pendentes e últimos avisos/erros (detalhes só com
 - **Como mudo a tecla da lista?** Nas configurações de controle do jogo; o padrão é F6.
 
 ## Histórico de versões
+- **1.9.1** (27/12/2026) — DONO só pelos grupos de `gruposDono` (nunca por permissão/curinga); invisível não vaza no `/tphere`, `/spawn <nick>` e `/tp a b`; modo seguro também ao desligar a whitelist; troca de ban que falha sem restaurar barra a conta na entrada.
+- **1.9.0** (27/12/2026) — hierarquia DONO > ADM > moderação (`imperiumessentials.dono`); troca de ban nunca deixa sem ban; teleporte da equipe respeita mundo fechado, portal, combate e invisível; `/tp x y z` com chão seguro; modo seguro nas ações de ADM; silêncio com erro = barrado; migrador credita só confirmado (o `--forcar` refaz) e copia os kits; chat com o texto limpo do filtro do Core.
+- **1.8.0** (27/12/2026) — `/equipe` (ban/whitelist nativos pelo nome, backup, TPS por mundo, ações sobre jogador, invisível, botões) e `/bastao`.
+- **1.7.0** (26/12/2026) — `/spawn` e `/tp` do Essentials (spawn em camadas, primeira entrada); `/back <tipo>` (morte só VIP; nunca para mundo fechado); cobrança de teleporte opcional (mostrado = cobrado); migrador do EssentialsPlus e do AdminUI (`/essmigrar`); MOTD, regras, anúncios com público, AFK sem expulsão; `/modlist`; índice `/admin`; bans e silêncios continuam valendo mesmo se um módulo cair.
+- **1.6.0** (26/12/2026) — módulos isolados (erro num módulo desliga só ele; a economia nunca cai); só valores inteiros, mostrado = debitado; canal do chat para outros plugins (`ApiEssentials.canalDoChat`); permissões por kit/warp/rank no autocompletar.
+- **1.5.0** (26/12/2026) — saldo no placar e nos textos sem o PlaceholderAPI (motor do ImperiumCore + registro do BetterScoreBoard); antispam único do Filtro em todo o chat, pela conta; permissões no autocompletar do LuckPerms. Exige ImperiumCore 1.5.2+.
 - **1.4.7** (23/12/2026) — moeda configurável: valores com o `economia.simbolo` do config (fábrica `$`, nome `Moeda`/`Moedas`) e os separadores do ImperiumCore 1.4.4+; `/essadm status` e `recarregar` no idioma de quem pede; níveis, prefixo e `mundosSoPortal` de fábrica genéricos.
 - **1.4.6** (23/12/2026) — banco de dados opcional de verdade: `banco.ligado` (padrão `false`; config antigo decide sozinho e mantém o
   que já usava); exige ImperiumCore 1.4.3+; funciona num servidor sem o VaultUnlocked.

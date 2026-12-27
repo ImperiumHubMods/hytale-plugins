@@ -6,7 +6,7 @@
 
 # ImperiumTerreno — opções avançadas para o terreno do clã (SimpleClaims)
 
-> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.5.1 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 Dá ao dono de um clã do **SimpleClaims** opções avançadas que valem no terreno inteiro do clã, todas numa tela (`/terreno`): voar
@@ -83,24 +83,24 @@ As permissões são as mesmas dos comandos de chat — a tela nunca libera mais.
 | teste | `/terrenoadm teste <acao> <args>` | Testes sem cliente (só com `permitirTestes` ligado) | `imperiumterreno.admin` | Chat |
 
 ## Permissões
-| Nó | Quem deve ter | O que libera |
-|---|---|---|
-| `imperiumterreno.opcao.voo` | Ranks escolhidos | Voo do dono no terreno |
-| `imperiumterreno.opcao.voomembros` | Ranks escolhidos | Clã e aliados voam no terreno |
-| `imperiumterreno.opcao.mensagens` | Ranks escolhidos | Mensagens de entrada/saída |
-| `imperiumterreno.opcao.titulo` | Ranks escolhidos | Título de entrada |
-| `imperiumterreno.opcao.avisar` | Ranks escolhidos | Aviso ao dono quando alguém de fora entra |
-| `imperiumterreno.opcao.visitantes` | Ranks escolhidos | Terreno fechado, bloquear e expulsar |
-| `imperiumterreno.opcao.criaturas` | Ranks escolhidos | Sem monstros nascendo |
-| `imperiumterreno.opcao.semdanomonstro` | Ranks escolhidos | Monstro não machuca |
-| `imperiumterreno.opcao.semqueda` | Ranks escolhidos | Sem dano de queda |
-| `imperiumterreno.opcao.regeneracao` | Ranks escolhidos | Vida voltando aos poucos |
-| `imperiumterreno.opcao.vigor` | Ranks escolhidos | Vigor voltando aos poucos |
-| `imperiumterreno.opcao.horaclima` | Ranks escolhidos | Hora e clima próprios |
-| `imperiumterreno.opcao.construtor` | VIP | Pacote do construtor |
-| `imperiumterreno.opcao.subdivisoes` | Ranks escolhidos | Criar subdivisões |
-| `imperiumterreno.opcao.vender` | Ranks escolhidos | Vender/alugar acesso |
-| `imperiumterreno.admin` | Administradores | `/terrenoadm`, aba Admin e editar qualquer clã |
+| Nó | Pacote | Quem deve ter | O que libera |
+|---|---|---|---|
+| `imperiumterreno.opcao.voo` | jogador | Ranks escolhidos | Voo do dono no terreno |
+| `imperiumterreno.opcao.voomembros` | jogador | Ranks escolhidos | Clã e aliados voam no terreno |
+| `imperiumterreno.opcao.mensagens` | jogador | Ranks escolhidos | Mensagens de entrada/saída |
+| `imperiumterreno.opcao.titulo` | jogador | Ranks escolhidos | Título de entrada |
+| `imperiumterreno.opcao.avisar` | jogador | Ranks escolhidos | Aviso ao dono quando alguém de fora entra |
+| `imperiumterreno.opcao.visitantes` | jogador | Ranks escolhidos | Terreno fechado, bloquear e expulsar |
+| `imperiumterreno.opcao.criaturas` | jogador | Ranks escolhidos | Sem monstros nascendo |
+| `imperiumterreno.opcao.semdanomonstro` | jogador | Ranks escolhidos | Monstro não machuca |
+| `imperiumterreno.opcao.semqueda` | jogador | Ranks escolhidos | Sem dano de queda |
+| `imperiumterreno.opcao.regeneracao` | jogador | Ranks escolhidos | Vida voltando aos poucos |
+| `imperiumterreno.opcao.vigor` | jogador | Ranks escolhidos | Vigor voltando aos poucos |
+| `imperiumterreno.opcao.horaclima` | jogador | Ranks escolhidos | Hora e clima próprios |
+| `imperiumterreno.opcao.construtor` | vip | VIP | Pacote do construtor |
+| `imperiumterreno.opcao.subdivisoes` | jogador | Ranks escolhidos | Criar subdivisões |
+| `imperiumterreno.opcao.vender` | jogador | Ranks escolhidos | Vender/alugar acesso |
+| `imperiumterreno.admin` | admin | Administradores | `/terrenoadm`, aba Admin e editar qualquer clã |
 
 Os nós de cada opção são configuráveis em `permissoes` (vazio = livre para todo dono de clã).
 
@@ -236,6 +236,10 @@ vida/vigor de conforto, monstros barrados e danos cancelados ficam só nos conta
 - **Vou desinstalar.** Acessos vendidos continuam como aliados no SimpleClaims até vencerem ou serem revogados; revogue antes.
 
 ## Histórico de versões
+- **1.5.1** (27/12/2026) — com o núcleo do ImperiumClas desligado, o acesso vendido não é mais apagado sem ser revogado (a fonte responde "não sei"). Exige ImperiumClas 1.6.1+ como fonte.
+- **1.5.0** (27/12/2026) — acesso vendido atravessa a migração do SimpleClaims (id `sc-<id>`) e só é limpo com a fonte confirmando; cobrança pela economia segura do ImperiumCore (preço inteiro, mostrado = cobrado); permissões registradas no boot e coluna Pacote. Exige ImperiumCore 1.5.5+.
+- **1.4.0** (27/12/2026) — vira módulo do sistema ImperiumClas: o SimpleClaims deixa de ser obrigatório (com o ImperiumClas 1.4.0 o terreno, os clãs e o acesso vendido vêm do núcleo próprio dele; com o SimpleClaims instalado tudo continua igual).
+- **1.3.0** (26/12/2026) — preço da venda de acesso sempre inteiro; o valor mostrado é o cobrado.
 - **1.2.4** (23/12/2026) — moeda do servidor pelo ImperiumCore 1.4.4+ (antes "R$" fixo, também no preço da venda de acesso); textos de requisito sem as classes do servidor de origem.
 - **1.2.3** (23/12/2026) — versão de publicação (sem mudança de funcionamento).
 - **1.2.2** — `status`, `recarregar` e `/terrenoadm ver` da equipe no idioma de quem pede (pt-BR/en-US).

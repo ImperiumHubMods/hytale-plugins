@@ -1,12 +1,12 @@
 ![](banner.png)
 
-**[⬇️ Baixar (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumPortal-1.2.4)** · **[⬇️ Baixar no CurseForge](https://www.curseforge.com/hytale/mods/imperiumportal)** · [💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+**[⬇️ Baixar (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumPortal-1.2.6)** · **[⬇️ Baixar no CurseForge](https://www.curseforge.com/hytale/mods/imperiumportal)** · [💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
 
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumPortal — viagem aleatória segura por nível e capital protegida
 
-> Versão 1.2.4 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 2.4.2 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 
@@ -52,6 +52,8 @@ Todas as telas seguem o molde padrão das telas Imperium: caminho no topo, **Vol
 | `/rtp ir` | `/rtp ir` | Viaja já para um lugar seguro na zona do seu nível | idem |
 | `/rtp zona` | `/rtp zona <numero>` | Viaja para a zona escolhida (igual ou abaixo da sua) | idem |
 | `/rtp zonas` | `/rtp zonas` | Abre a mesma tela das zonas | livre |
+| `/portais destinos` | `/portais destinos` | Lista os destinos que você pode escolher: seus portais e os de quem tem vínculo com você (nunca os de outros) | livre |
+| `/portais destino` | `/portais destino <seu portal> <destino>` | Aponta um portal seu para um destino da lista (0 = sem destino) — substitui a tela do jogo | livre |
 
 ### Administração
 
@@ -74,15 +76,26 @@ Todas as telas seguem o molde padrão das telas Imperium: caminho no topo, **Vol
 
 ## Permissões
 
-| Nó | Quem deve ter | O que libera |
-|---|---|---|
-| `essentialsplus.rtp` | Todos (padrão) | Usar `/rtp` (nó configurável em `rtp.permissaoUsar`) |
-| `essentialsplus.rtp.reduce.cooldown.infinite` / `.9m` / `.7m` / `.5m` / `.3m` | Ranks/VIP | Reduz a espera (vale a maior; "infinite" vira o piso `esperaMinima`) |
-| `imperiumportal.semespera` | Equipe | Sem espera nenhuma |
-| `imperiumportal.qualquerzona` | Equipe | Escolher zona acima do nível |
-| `imperiumportal.construir` | Equipe/construtores | Construir e usar blocos na capital |
-| `imperiumportal.admin` | Administradores | Todo o `/portaladm` e o painel da equipe |
-| `imperium.ver-invisiveis` | Equipe | Ver jogadores invisíveis (/vanish do EssentialsPlus) nas sugestões de nick (nó comum a todos os plugins Imperium) |
+| Nó | Quem deve ter | O que libera | Pacote |
+|---|---|---|---|
+| `essentialsplus.rtp` | Todos (padrão) | Usar `/rtp` (nó configurável em `rtp.permissaoUsar`) | jogador |
+| `essentialsplus.rtp.reduce.cooldown.infinite` / `.9m` / `.7m` / `.5m` / `.3m` | Ranks/VIP | Reduz a espera (vale a maior; "infinite" vira o piso `esperaMinima`) | jogador |
+| `imperiumportal.semespera` | Equipe | Sem espera nenhuma | moderador |
+| `imperiumportal.qualquerzona` | Equipe | Escolher zona acima do nível | moderador |
+| `imperiumportal.construir` | Equipe/construtores | Construir e usar blocos na capital | moderador |
+| `imperiumportal.admin` | Administradores | Todo o `/portaladm` e o painel da equipe | admin |
+| `imperiumportal.limite.<n>` | Por rank/VIP | Quantos teleportadores a pessoa pode ter (vale o maior; sem nenhum = 4) | jogador |
+| `imperiumportal.limite.ilimitado` | Equipe | Sem limite de teleportadores | admin |
+| `imperium.ver-invisiveis` | Equipe | Ver jogadores invisíveis (/vanish do EssentialsPlus) nas sugestões de nick (nó comum a todos os plugins Imperium) | moderador |
+| `imperiumportal.elevador` | Todos (padrão da config) | Usar e criar elevador (nó em `elevador.permissaoUsar`) | jogador |
+| `imperiumportal.classificar` | Equipe | `/classificarportal`: corrigir se um portal de outro mod conta no limite | admin |
+| `imperiumportal.fenda` | Equipe | `/fenda abrir` e `/fenda fechar` (teste) | admin |
+| `imperiumportal.semcusto` | Equipe/VIP | Viagem sem custo quando a cobrança do Core estiver ligada (nó em `rtp.permissaoSemCusto`) | moderador |
+| `imperiumespaco.usar` | VIP | Ter um Espaço Privado (módulo Espaço) | jogador |
+| `imperiumespaco.menu` | Todos | Opção do Espaço no Menu do Reino | jogador |
+| `imperiumespaco.admin` | Equipe | `/espacoadm` e passar pela proteção das ilhas | admin |
+| `imperiummultiversos.admin` | Administradores | `/mundos`: regras, borda, pré-geração e trim | admin |
+| `imperiummultiversos.ignorar.borda` | Equipe | Passar da borda do mundo (2.4.0: era `imperiummultiversos.borda.ignorar`) | moderador |
 
 ## Configuração
 
@@ -94,6 +107,7 @@ Arquivo: `mods/ImperiumHub_ImperiumPortal/config.json`. Recarregar: `/portaladm 
 | `permitirTestes` | `false` | Libera `provas` e `templo` (só para testar; deixe `false`) |
 | `prefixo` | `&#7FD4FF[Portal do Reino] &r` | Prefixo do chat |
 | `mundoDestino` | `default` | Mundo aberto para onde o RTP leva |
+| `portalJogador.telaDoJogo` | `false` | 2.4.0: `false` = fora da equipe ninguém abre a tela do teleportador do jogo (ela lista os portais de TODO o mundo); o destino é escolhido por `/portais destino`. `true` = tela do jogo como antes (vaza nomes) |
 | `mundoCapital` | `reino` | Mundo da capital — **troque pelo nome do mundo da sua capital** |
 | `rtp.ligado` | `true` | Liga o RTP |
 | `rtp.centroX` / `centroZ` | `null` / `null` | Centro para os raios — vazio = spawn do `mundoDestino`; para outro centro, grave os dois |
@@ -175,7 +189,7 @@ CREATE TABLE IF NOT EXISTS portal_espelho (
 
 **Exigências (obrigatório)**
 - Hytale `>=0.8.0 <0.9.0` (testado na 0.8.3) · Java 25.
-- **ImperiumCore 1.3.3+** (1.4+ para o painel de configurações).
+- **ImperiumCore 1.5.5+** (vínculo grupo/clã e proteção única do portal de jogador).
 - **SimpleClaims** para o `/rtp` com o padrão `rtp.exigirTerrenos = true` (sem ele o RTP recusa tudo; ponha `false` se o seu servidor não usa terrenos).
 
 **Integra com (opcional — funciona sem)**
@@ -192,7 +206,7 @@ CREATE TABLE IF NOT EXISTS portal_espelho (
 ## Instalação
 
 1. Pare o servidor.
-2. Coloque o `ImperiumCore` e o `ImperiumPortal-1.2.3.jar` em `mods/`; instale o SimpleClaims (e o RPGLeveling, se quiser zonas por nível).
+2. Coloque o `ImperiumCore` e o `ImperiumPortal-2.4.2.jar` em `mods/`; instale o SimpleClaims (e o RPGLeveling, se quiser zonas por nível).
 3. Desligue o `/rtp` do EssentialsPlus, se ele estiver instalado.
 4. Suba o servidor e siga **Como adaptar ao seu mapa** (centro, áreas proibidas, capital e portal).
 5. `/portaladm recarregar` e `/portaladm testar 1 5`.
@@ -229,6 +243,14 @@ Com o ImperiumCore 1.3.3+, todo efeito do plugin vai para a **auditoria central*
 **Não tenho capital.** Ponha `capital.proteger = false` e `portais = []`; o `/rtp` funciona igual.
 
 ## Histórico de versões
+- **2.4.2** (27/12/2026) — portal de jogador: a conferência agora olha a altura inteira do corpo (do bloco de baixo até a cabeça) e, se não der para olhar tudo, a viagem é cancelada; o portal de outro mod com "teleporter" no nome volta a funcionar.
+- **2.4.1** (27/12/2026) — portal de jogador: só o teleportador do jogo abre o portão, e com dois sob os pés é preciso poder usar os dois; RTP: `exigirTerrenos` só pelo SimpleClaims ou pelo terreno do ImperiumClas; mundo dos espaços com o jar antigo só abre se ele estiver ligado na hora; cobrança devolvida também quando o mundo falha antes da viagem.
+- **2.4.0** (26/12/2026) — lote de correções da revisão independente: portal de jogador nunca fica aberto sem o bloco-alvo; uso único deixa escolher o mesmo destino depois de limpar; tela do teleportador trocada por `/portais destinos`; warps migrados conferidos depois de reler; elevador, borda e Fenda só levam a lugar seguro; elevador e Fenda sem fuga de combate; cobrança devolvida sozinha se a viagem não acontecer; RTP respeita os terrenos da proteção única; mundo dos espaços travado com o módulo fora do ar; trim para se o mundo abrir e confere o disco. Exige ImperiumCore 1.5.5.
+- **2.3.0** (26/12/2026) — Espaço e Multiversos viram módulos deste jar; Espaço protegido em todas as portas; Multiversos (regras por mundo, borda, pré-geração, trim com confirmação dupla e cópia); elevador; portais de outros mods no limite; Fenda do Reino; chegada sem ricochete.
+- **2.2.0** (26/12/2026) — viagem aleatória com destino seguro (fluido na coluna e nos vizinhos, espaço para a cabeça, pedaço carregado); zonas até o nível 175; desmonta antes de trocar de mundo; cobrança opcional (mostrado = cobrado).
+- **2.1.0** (26/12/2026) — portal só do dono, do grupo e do clã (conferido no uso); uso único que sobrevive ao reinício (`/portais`); regra de quebra; mapa com os próprios portais e os do grupo em outro ícone; correções de segurança do limite.
+- **2.0.0** (26/12/2026) — warps do HiddenTeleporters migrados sem perda (`/portaladm warps`); portal de jogador com limite por unidade (padrão 4, `imperiumportal.limite.<n>`); permissões no autocompletar do LuckPerms.
+
 - **1.2.4** (23/12/2026) — padrões neutros de fábrica: `rtp.centroX/centroZ` vazios (= spawn do mundo de destino), `areasProibidas` e `portais` vazios; o teste do templo volta ao spawn do mundo.
 
 - **1.2.3** (23/12/2026) — versão de publicação (sem mudança de funcionamento).
@@ -247,7 +269,7 @@ Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qual
 
 | | Plugin | |
 |---|---|---|
-| <img src="../ImperiumEspaco/icone.png" alt="" width="32"> | [ImperiumEspaco](../ImperiumEspaco/README.md) | Ilha privada para cada jogador. |
+| <img src="../ImperiumEspaco/icone.png" alt="" width="32"> | [ImperiumEspaco](../ImperiumEspaco/README.md) | Migrado: agora vem dentro do ImperiumPortal. |
 | <img src="../ImperiumReino/icone.png" alt="" width="32"> | [ImperiumReino](../ImperiumReino/README.md) | Hologramas com dados ao vivo e guia do servidor. |
 | <img src="../ImperiumTerreno/icone.png" alt="" width="32"> | [ImperiumTerreno](../ImperiumTerreno/README.md) | Opções extras para terrenos (SimpleClaims). |
 | <img src="../ImperiumTumulo/icone.png" alt="" width="32"> | [ImperiumTumulo](../ImperiumTumulo/README.md) | Túmulo com os itens ao morrer. |

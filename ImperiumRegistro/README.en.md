@@ -6,7 +6,7 @@
 
 # ImperiumRegistro — block, container and item logging with inspector, lookup, previewed rollback and inventory backups
 
-> Version 1.1.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 Find out who broke, placed, took from a chest or killed — and undo it with a preview. ImperiumRegistro logs what happens on the server
@@ -35,9 +35,14 @@ from install; the server owner turns the rest on on purpose, in `config.json` or
 - **Inventory backups** per player and reason, item by item: return everything, return only some slots, or deliver into a chest.
 - **No duplication:** every return/rollback is a single-use operation recorded before delivery; repeating, double-clicking, two admins or
   a restart midway never deliver twice. Backups are consumed per slot; after a backup is returned, the player's earlier backups are
-  blocked (lineage). Delivered items carry an invisible origin mark.
+  blocked (lineage). A returned slot never becomes free again. The origin of every delivered item is logged.
 - **Safe mode:** if the disk fails or a state file is damaged, rollback and returns are blocked (logging continues) and online staff are
   warned.
+- **Built-in Vigia (since 1.2.0):** ImperiumVigia now comes inside this jar as a module (`/vigia`, same folder and same keys). Remove the old `ImperiumVigia-*.jar`; if it stays, the module doesn't start, so there are never two open ports.
+- **Trash:** what a trash plugin deletes is kept. The player undoes the last 10 items for 10 minutes; staff recover for 30 days. Each item comes out only once.
+- **Permission sentinel:** logs who gained or lost a permission and where it came from (plugin, command or a change made outside the game) and warns staff when it is a critical permission (`*`, staff groups, `.admin`). It only watches: it never grants or removes permissions.
+- **The missing CoreProtect functions**, each with its own switch: fluids in marked sections, creature life, items gone from the ground (expired ones go to the thrower's Trash), movement, sign text, `#contar`, `#somar`, `#silencioso`, `#detalhado`, area selection and a manual purge with double confirmation.
+- **Large undo without freezing the world:** it runs in batches; 10,000 blocks were undone in 53 s with the world running normally.
 - Coexists with CoreProtect (uses `/registro`, not `/co`).
 - Imperium-style screens in pt-BR and en-US, and every `config.json` option editable in game with ImperiumCore 1.4+.
 
@@ -71,7 +76,9 @@ inspector's block touch and delivering into a chest chosen by coordinates stay o
 | inventario backup | `/registro inventario backup <nick>` | Makes a backup now | `imperiumregistro.inventario.devolver` | Chat |
 | inventario devolver | `/registro inventario devolver <id> [slots]` | Returns the backup (all or just the slots) | `imperiumregistro.inventario.devolver` | Chat |
 | inventario bau | `/registro inventario bau <id> <world x y z> [slots]` | Delivers the backup into a chest for checking | `imperiumregistro.inventario.devolver` | Chat |
-| … forcar | `… devolver/bau <id> [slots] forcar [ignorar-linhagem] <reason>` | Out-of-rule return (logged as a possible duplication) | `imperiumregistro.inventario.redevolver` | Chat |
+| … forcar | `… devolver/bau <id> [slots] forcar <reason>` | Returns a backup the rule blocks (live player, death, grave), once per slot; logged as a possible duplication | `imperiumregistro.inventario.redevolver` | Chat |
+| lixeira | `/registro lixeira <nick>` · `ver <id>` · `recuperar <id> [slots]` · `bau <id> <world x y z> [slots]` | What the trash deleted · recover (each item only once) | `imperiumregistro.lixeira.ver` (recover: `.lixeira.recuperar`) | Chat and Trash tab |
+| area | `/registro area 1\|2\|ver\|limpar` | Marks the corners of an area (use `#area` in the filter) | `imperiumregistro.pesquisar` | Chat |
 
 **Filter:** `u:player t:10m|2h|3d r:radius|#global a:colocar,quebrar,ambiente,bau,tirar,por,item,usar,morte,sessao,chat,comando
 b:block/item m:world x: y: z:`. In game, the radius centre is your position. A radius without a centre or above `rollback.raioMaximo`
@@ -86,9 +93,12 @@ permission.
 | conferir (`verify`) | `/registroadm conferir` | Verifies the journal hash chain and gaps in the database | `imperiumregistro.admin` | Chat |
 | operacoes | `/registroadm operacoes` | Pending and recent operations | `imperiumregistro.admin` | Chat |
 | operacao | `/registroadm operacao <id> concluida\|desfeita <reason>` | Decides an inconclusive operation | `imperiumregistro.admin.decidir` | Chat |
-| reabrir | `/registroadm reabrir <backup> tudo\|slots <reason>` | Frees already-used slots of a backup (duplication warning) | `imperiumregistro.inventario.redevolver` | Chat |
 | idioma | `/registroadm idioma exportar\|conferir <code>` | Translations | `imperiumregistro.admin` | Chat |
 | recarregar | `/registroadm recarregar` | Reloads `config.json` and languages | `imperiumregistro.admin` | Chat |
+| sentinela | `/registroadm sentinela` · `sentinela conferir` | Permission sentinel state · check now | `imperiumregistro.admin` | Chat |
+| fluidos | `/registroadm fluidos marcar\|desmarcar [radius]\|limpar\|lista\|estado` | Sections where fluids are logged | `imperiumregistro.admin` | Chat |
+| expurgar | `/registroadm expurgar <YYYY-MM-DD\|90d> [#otimizar]` → `expurgar confirmar <code>` (twice) | Deletes the old journal before the date, with preview and two codes | `imperiumregistro.admin.decidir` | Chat |
+| /vigia | `/vigia status` · `/vigia conectar` | Vigia module: state and how to connect an external program | Vigia permissions | Chat |
 
 The server console can use every command.
 
@@ -102,9 +112,11 @@ The server console can use every command.
 | `imperiumregistro.desfazer.global` | Administration | Roll back on the whole server (no radius) |
 | `imperiumregistro.inventario` | Moderation | View players' inventory backups |
 | `imperiumregistro.inventario.devolver` | Moderation | Return an inventory backup to the player |
-| `imperiumregistro.inventario.redevolver` | Administration | Reopen and return an already-used backup again; "forced" returns |
+| `imperiumregistro.inventario.redevolver` | Administration | "Forced" return of a backup the rule blocks (once per slot; a used slot never comes back) |
 | `imperiumregistro.admin` | Administration | Status, verification, reload and the plugin's Configuration screen |
 | `imperiumregistro.admin.decidir` | Administration | Decide an operation left inconclusive (finish or undo) |
+| `imperiumregistro.lixeira.ver` | Moderation | See what the trash can deleted (Trash tab and `/registro lixeira`) |
+| `imperiumregistro.lixeira.recuperar` | Administration | Recover an item from the trash (up to 30 days; each item only once) |
 
 ## Configuration
 File: `mods/ImperiumHub_ImperiumRegistro/config.json`. Reload: `/registroadm recarregar`.
@@ -193,7 +205,7 @@ only in the server's `config.json` — never in the log or on screen.
 
 ## Installation
 1. Stop the server.
-2. Put `ImperiumRegistro-1.1.0.jar` in `mods/` (and, if you want, ImperiumCore and ImperiumEssentials).
+2. Put `ImperiumRegistro-1.2.3.jar` in `mods/` (and, if you want, ImperiumCore and ImperiumEssentials). If you had `ImperiumVigia-*.jar`, remove it: Vigia already comes inside this jar.
 3. Start the server; `config.json` is created in `mods/ImperiumHub_ImperiumRegistro/` and logging starts right away.
 4. Change `servidor` to your server's name.
 5. Give staff the permissions (see the table).
@@ -237,6 +249,10 @@ or threw a bomb.
 - **Can I use it together with CoreProtect?** Yes: ImperiumRegistro uses `/registro`, not `/co`.
 
 ## Version history
+- **1.2.3** (2026-12-26) — if hooking into the ImperiumCore event bus fails halfway, nothing stays half-hooked (no double logging after a reload); text arriving through the bus is cut to 200 characters; Vigia warns in the log when the alerts permission node in the config is invalid.
+- **1.2.2** (2026-12-26) — with ImperiumCore, boss, dungeon, wave, quest, purchase and staff-alert events go into the log (`tipo:core`); "only with the mod" license.
+- **1.2.1** (2026-12-26) — every Registro and Vigia permission shows in LuckPerms tab completion from boot, with or without ImperiumCore.
+- **1.2.0** (2026-12-26) — Vigia built in as a module; Trash; permission sentinel; the missing CoreProtect functions; batched undo; `/registroadm reabrir` and `forcar ignorar-linhagem` no longer exist (each slot comes out only once); `/vigia conectar` and the Vigia port only on the internal network.
 - **1.1.1** (2026-12-23) — reload and database alerts in `/registroadm estado` in both languages; `servidor` = `principal` by default.
 - **1.1.0** (2026-12-23) — undo/redo and inventory returns with the anti-duplication guarantees: preview rebuilt and compared before
   running (`rollback.validadePrevia`), rollback that only touches blocks without creating items (chests and broken blocks go to staff;
@@ -254,7 +270,7 @@ Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale se
 | | Plugin | |
 |---|---|---|
 | <img src="../ImperiumCompeticao/icone.png" alt="" width="32"> | [ImperiumCompeticao](../ImperiumCompeticao/README.en.md) | 1v1 PvP colosseum, seasons and events. |
-| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.en.md) | Removes repeated harmless warnings from the console. |
+| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.en.md) | Migrated: now ships inside ImperiumCore. |
 | <img src="../ImperiumGuarda/icone.png" alt="" width="32"> | [ImperiumGuarda](../ImperiumGuarda/README.en.md) | Escalating punishments, no-fly zones and combat tag. |
 | <img src="../ImperiumTumulo/icone.png" alt="" width="32"> | [ImperiumTumulo](../ImperiumTumulo/README.en.md) | Grave that keeps your items on death. |
-| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Secure API for staff AI agents. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Migrated: now ships inside ImperiumRegistro. |

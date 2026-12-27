@@ -1,10 +1,13 @@
 ![](banner.png)
 
-**[⬇️ Download (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumVigia-1.0.2)** · **[⬇️ Download on CurseForge](https://www.curseforge.com/hytale/mods/imperiumvigia)** · [💬 Help on Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+**[⬇️ Download on CurseForge](https://www.curseforge.com/hytale/mods/imperiumvigia)** · [💬 Help on Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
 
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumVigia — staff AI agents connected to the server, safely and with human approval
+
+> ⚠️ **This plugin is now part of ImperiumRegistro.** Everything described here ships inside **ImperiumRegistro 1.2.3** (or newer) and
+> this separate jar no longer gets updates. Install only ImperiumRegistro and remove `ImperiumVigia` from the `mods/` folder — your configuration keeps working.
 
 > Version 1.0.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
@@ -232,7 +235,7 @@ Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale se
 | | Plugin | |
 |---|---|---|
 | <img src="../ImperiumDiscord/icone.png" alt="" width="32"> | [ImperiumDiscord](../ImperiumDiscord/README.en.md) | Chat and announcements between server and Discord. |
-| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.en.md) | Removes repeated harmless warnings from the console. |
+| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.en.md) | Migrated: now ships inside ImperiumCore. |
 | <img src="../ImperiumGuarda/icone.png" alt="" width="32"> | [ImperiumGuarda](../ImperiumGuarda/README.en.md) | Escalating punishments, no-fly zones and combat tag. |
-| <img src="../ImperiumIdioma/icone.png" alt="" width="32"> | [ImperiumIdioma](../ImperiumIdioma/README.en.md) | Server console in Portuguese. |
+| <img src="../ImperiumIdioma/icone.png" alt="" width="32"> | [ImperiumIdioma](../ImperiumIdioma/README.en.md) | Migrated: now ships inside ImperiumCore. |
 | <img src="../ImperiumRegistro/icone.png" alt="" width="32"> | [ImperiumRegistro](../ImperiumRegistro/README.en.md) | Block and chest logging with rollback. |

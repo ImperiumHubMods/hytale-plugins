@@ -1,12 +1,15 @@
 ![](banner.png)
 
-**[⬇️ Download (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumEspaco-1.2.3)** · **[⬇️ Download on CurseForge](https://www.curseforge.com/hytale/mods/imperiumespaco)** · [💬 Help on Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+**[⬇️ Download on CurseForge](https://www.curseforge.com/hytale/mods/imperiumespaco)** · [💬 Help on Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
 
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumEspaco — a private island for each player, in a separate world
 
-> Version 1.2.3 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> ⚠️ **This plugin is now part of ImperiumPortal.** Everything described here ships inside **ImperiumPortal 2.4.2** (or newer) and
+> this separate jar no longer gets updates. Install only ImperiumPortal and remove `ImperiumEspaco` from the `mods/` folder — your configuration keeps working.
+
+> Version 1.3.0 (module of ImperiumPortal 2.3.0) · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 
@@ -184,6 +187,7 @@ The plugin writes to the **ImperiumCore central audit** (browse with `/auditoria
 **I deleted a player's space. Does the island disappear?** No: only the record is deleted. If they create it again, a new island is made.
 
 ## Version history
+- **1.3.0** (2026-12-26) — becomes a module of ImperiumPortal 2.3.0; island also protected against buckets, harvesting, rotating, mounting, pushing and explosions.
 - **1.2.3** (2026-12-23) — ImperiumCore 1.4.4 currency (no hard-coded "R$").
 
 - **1.2.2** (12/23/2026) — license notice (`LICENSE.txt`, pt/en) inside the jar; nothing changes in game.

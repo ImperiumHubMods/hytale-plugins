@@ -6,7 +6,7 @@
 
 # ImperiumEssentials — economy, chat, teleports, kits, Realm Menu and staff panel
 
-> Version 1.4.7 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.9.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumEssentials bundles in one plugin what a server uses every day: **money**, **chat with channels**, **teleports** (homes, warps,
@@ -153,54 +153,93 @@ economy on (see Configuration). `essentialsplus.*` nodes are also granted by `im
 `/kitadm` console actions: `lista`, `ver`, `criar`, `item`, `limpar`, `espera`, `rank`, `permissao`, `titulo`, `dinheiro`, `chave`,
 `apagar` (`/kitadm apagar <kit> confirmar`).
 
+### Teleport, Server and Staff (1.7.0)
+| Command | Syntax | What it does | Permission | Screen or chat |
+|---|---|---|---|---|
+| /spawn | `/spawn` or `/spawn <name>` | Go to spawn (group → world → main); with a name, send another player | open · other: `imperiumessentials.spawn.outro` | Chat |
+| /setspawn | `/setspawn <principal\|primeira\|mundo\|grupo> [name]` | Set a spawn here | `imperiumessentials.spawn.admin` | Chat |
+| /delspawn | `/delspawn <type> [name]` | Delete a spawn | `imperiumessentials.spawn.admin` | Chat |
+| /spawns | `/spawns` | List spawns | `imperiumessentials.spawn.admin` | Chat |
+| /tp | `/tp <name>`, `/tp <name> <name>`, `/tp <x> <y> <z>` | Staff teleport (always logged) | `imperiumessentials.tp` | Chat |
+| /tphere (`/trazer`) | `/tphere <name>` | Bring a player | `imperiumessentials.tp` | Chat |
+| /tpall (`/trazertodos`) | `/tpall` and `/tpall confirmar` | Bring everyone (asks for confirmation) | `imperiumessentials.tp.todos` | Chat |
+| /back <type> | `/back death\|home\|spawn\|teleport\|tpa\|warp\|world` | Return to the last place of that type | per type (see Permissions) | Chat |
+| /essmigrar | `/essmigrar detectar\|simular\|aplicar\|forcar` | Migrate EssentialsPlus and AdminUI | `imperiumessentials.admin` or console | Chat |
+| /regras (`/rules`) | `/regras` | Server rules | open | Chat |
+| /discord | `/discord` | Server Discord text | open | Chat |
+| /motd | `/motd` | Welcome message | open | Chat |
+| /modlist (`/mods`) | `/modlist` · `/modlist esconder\|mostrar <name>` | Server mods; admins hide items | open · admin: `imperiumessentials.modlist.admin` | Screen or Chat |
+| /admin | `/admin` or `/admin <alias>` | Staff screens index (AdminUI aliases work) | `imperiumessentials.equipe` | Screen or Chat |
+
 ## Permissions
-| Node | Who should have it | What it grants |
-|---|---|---|
-| `imperiumessentials.admin` | Administrators | Panel, `/god`, `/fly`, `/clearchat`, `/whois`, kit to others, no teleport/heal delay, bypasses limits and every `essentialsplus.*` node |
-| `imperiumessentials.mapa.vertodos` | Staff | Sees every player on the map and compass even when the option is off |
-| `imperiumessentials.eco.admin` | Administrators | `/money add/remove/set/razao` |
-| `imperiumessentials.eco.ver` | Staff | `/money ver` and balance in `/whois` |
-| `imperiumessentials.chat.equipe` | Staff | Staff channel (`/eq`, `#msg`) and seeing vanished players in the list |
-| `imperiumessentials.chat.anunciar` | Staff | `/anunciar` |
-| `imperiumessentials.espiao` | Moderators | `/socialspy` and seeing vanished players in `/msg` |
-| `imperiumessentials.silenciar` | Moderators | `/mute`, `/unmute` |
-| `imperiumessentials.punir` | Moderators | `/tempban`, `/untempban`, `/expulsar`, `/historico` |
-| `imperiumessentials.warp.admin` | Administrators | `/setwarp`, `/delwarp` |
-| `imperiumessentials.warp.usar.<nome>` | Players | Use the warp (if `warpsAbertos = false`) |
-| `imperiumessentials.warp.usar.*` | Players | Use every warp (if `warpsAbertos = false`) |
-| `imperiumessentials.tpa.todos` | Staff | `/tpahereall` |
-| `imperiumessentials.kit.<kit>` | Players | Claim the kit |
-| `imperiumessentials.kits.admin` | Administrators | `/kitadm` kit editor (every click on the screen is checked again) |
-| `imperiumessentials.rank.<id>` | Per rank | Kits with a minimum rank (each rank's group gets its own; higher ranks inherit) |
-| `imperiumessentials.nick` | Players/VIP | `/nick` |
-| `imperiumessentials.fora` | Staff | Hidden from `/money top` |
-| `imperiumessentials.vip` | VIP | VIP perks (`vantagens.json`) |
-| `imperiumessentials.nivel.<level>` | Per rank | Level perks (`vantagens.json`) |
-| `essentialsplus.msg` | Players | `/msg` and `/r` (same node as EssentialsPlus) |
-| `essentialsplus.mail` | Players | `/mail` |
-| `essentialsplus.mail.send` | Players | `/mail enviar` |
-| `essentialsplus.home.self` | Players | `/home` |
-| `essentialsplus.homes` | Players | `/homes` |
-| `essentialsplus.sethome` | Players | `/sethome` |
-| `essentialsplus.sethome.limit.<N>` | Players/VIP | Number of homes (`.infinite` = no limit) |
-| `essentialsplus.delhome` | Players | `/delhome` |
-| `essentialsplus.warps` | Players | `/warps` |
-| `essentialsplus.warp.self` | Players | `/warp` |
-| `essentialsplus.warp.<nome>` | Players | Use the warp (same as `imperiumessentials.warp.usar.<nome>`) |
-| `essentialsplus.back.self` | Players | `/back` |
-| `essentialsplus.back.self.<type>` | Players | `/back` per type: `home`, `warp`, `tpa`, `teleport`, `death` |
-| `essentialsplus.tpa` | Players | `/tpa`, `/tpatoggle` |
-| `essentialsplus.tpahere` | Players | `/tpahere` |
-| `essentialsplus.tpaaccept` | Players | `/tpaaccept` |
-| `essentialsplus.tpadeny` | Players | `/tpadeny` |
-| `essentialsplus.kit.self` | Players | `/kitlist`, `/kitver` |
-| `essentialsplus.kit.<kit>` | Players | Claim the kit (same as `imperiumessentials.kit.<kit>`) |
-| `essentialsplus.nick.self` | Players | `/nick` |
-| `essentialsplus.realname` | Players | `/realname` |
-| `essentialsplus.seen` | Players | `/seen` |
-| `essentialsplus.near` | Players | `/near` |
-| `essentialsplus.heal.self` | Players | `/heal` |
-| `essentialsplus.afk.self` | Players | `/afk` |
+| Node | Who should have it | What it grants | Package |
+|---|---|---|---|
+| `imperiumessentials.admin` | Administrators | Panel, `/god`, `/fly`, `/clearchat`, `/whois`, kit to others, no teleport/heal delay, bypasses limits and every `essentialsplus.*` node | admin |
+| `imperiumessentials.mapa.vertodos` | Staff | Sees every player on the map and compass even when the option is off | moderador |
+| `imperiumessentials.eco.admin` | Administrators | `/money add/remove/set/razao` | admin |
+| `imperiumessentials.eco.ver` | Staff | `/money ver` and balance in `/whois` | moderador |
+| `imperiumessentials.chat.equipe` | Staff | Staff channel (`/eq`, `#msg`) and seeing vanished players in the list | moderador |
+| `imperiumessentials.chat.anunciar` | Staff | `/anunciar` | moderador |
+| `imperiumessentials.espiao` | Moderators | `/socialspy` and seeing vanished players in `/msg` | moderador |
+| `imperiumessentials.silenciar` | Moderators | `/mute`, `/unmute` | moderador |
+| `imperiumessentials.punir` | Moderators | `/tempban`, `/untempban`, `/expulsar`, `/historico` | moderador |
+| `imperiumessentials.warp.admin` | Administrators | `/setwarp`, `/delwarp` | admin |
+| `imperiumessentials.warp.usar.<nome>` | Players | Use the warp (if `warpsAbertos = false`) | jogador |
+| `imperiumessentials.warp.usar.*` | Players | Use every warp (if `warpsAbertos = false`) | jogador |
+| `imperiumessentials.tpa.todos` | Staff | `/tpahereall` | moderador |
+| `imperiumessentials.spawn.admin` | Admins | `/setspawn`, `/delspawn`, `/spawns` | admin |
+| `imperiumessentials.spawn.outro` | Staff | `/spawn <name>` | moderador |
+| `imperiumessentials.tp` | Staff | `/tp`, `/tphere` | moderador |
+| `imperiumessentials.tp.todos` | Admins | `/tpall` | admin |
+| `imperiumessentials.voltar.morte` | VIP | `/back death` (return to death location) | jogador |
+| `imperiumessentials.voltar.<type>` | Players | `/back <type>` (home, spawn, teleport, tpa, warp, world; the EP node `essentialsplus.back.self.<type>` also works) | jogador |
+| `imperiumessentials.teleporte.gratis` | VIP/Staff | No teleport cost when charging (Core `teleporte.cobrar`) is on | jogador |
+| `imperiumessentials.migrar` | Admins | `/essmigrar` (also requires `imperiumessentials.admin`) | admin |
+| `imperiumessentials.equipe` | Staff | `/admin` (each screen checks its own permission) | moderador |
+| `imperiumessentials.modlist.admin` | Admins | `/modlist esconder\|mostrar` | admin |
+| `imperiumessentials.afk.isento` | Staff/VIP | Never auto-marked "away" (there is no AFK kick) | jogador |
+| `imperiumessentials.equipe.ban` | Moderator | `/equipe ban|tempban|unban|bans` — NATIVE ban by name (account, never IP); undo only own bans or by non-staff authors | moderador |
+| `imperiumessentials.equipe.whitelist` | Moderator | `/equipe whitelist add|remover|lista` (on/off admin only) | moderador |
+| `imperiumessentials.equipe.backup` | Admin | `/equipe backup` and `criar` (delete, frequency and retention admin only) | admin |
+| `imperiumessentials.equipe.estatisticas` | Staff | `/equipe tps` — CPU, memory, uptime, TPS/MSPT per world | moderador |
+| `imperiumessentials.equipe.matar` · `.matartodos` | Moderator · Admin | Kill a player · kill all (with confirmation) | moderador · admin |
+| `imperiumessentials.equipe.modo` · `.modelo` | Admin | Game mode · model/skin of a player | admin |
+| `imperiumessentials.equipe.inventario` · `.inventario.mexer` | Moderator · Admin | See the inventory (read only) · edit it | moderador · admin |
+| `imperiumessentials.equipe.invisivel` · `.invisivel.outro` | Staff · Admin | Vanish (Core P22) self · others | moderador · admin |
+| `imperiumessentials.equipe.bastao` | Staff | `/bastao` and the Admin Staff clicks (checked on every click) | moderador |
+| `imperiumessentials.botao.<nome>` · `.botoes.admin` · `.botoes.servidor` | Owner's choice · Admin · owner | Press an admin button · all · the "as server" part (if the owner enabled it) | jogador · admin · admin |
+| `imperiumessentials.kit.<kit>` | Players | Claim the kit | jogador |
+| `imperiumessentials.kits.admin` | Administrators | `/kitadm` kit editor (every click on the screen is checked again) | admin |
+| `imperiumessentials.rank.<id>` | Per rank | Kits with a minimum rank (each rank's group gets its own; higher ranks inherit) | jogador |
+| `imperiumessentials.nick` | Players/VIP | `/nick` | jogador |
+| `imperiumessentials.fora` | Staff | Hidden from `/money top` | moderador |
+| `imperiumessentials.vip` | VIP | VIP perks (`vantagens.json`) | jogador |
+| `imperiumessentials.nivel.<level>` | Per rank | Level perks (`vantagens.json`) | jogador |
+| `essentialsplus.msg` | Players | `/msg` and `/r` (same node as EssentialsPlus) | jogador |
+| `essentialsplus.mail` | Players | `/mail` | jogador |
+| `essentialsplus.mail.send` | Players | `/mail enviar` | jogador |
+| `essentialsplus.home.self` | Players | `/home` | jogador |
+| `essentialsplus.homes` | Players | `/homes` | jogador |
+| `essentialsplus.sethome` | Players | `/sethome` | jogador |
+| `essentialsplus.sethome.limit.<N>` | Players/VIP | Number of homes (`.infinite` = no limit) | jogador |
+| `essentialsplus.delhome` | Players | `/delhome` | jogador |
+| `essentialsplus.warps` | Players | `/warps` | jogador |
+| `essentialsplus.warp.self` | Players | `/warp` | jogador |
+| `essentialsplus.warp.<nome>` | Players | Use the warp (same as `imperiumessentials.warp.usar.<nome>`) | jogador |
+| `essentialsplus.back.self` | Players | `/back` | jogador |
+| `essentialsplus.back.self.<type>` | Players | `/back` per type: `home`, `warp`, `tpa`, `teleport`, `death` | jogador |
+| `essentialsplus.tpa` | Players | `/tpa`, `/tpatoggle` | jogador |
+| `essentialsplus.tpahere` | Players | `/tpahere` | jogador |
+| `essentialsplus.tpaaccept` | Players | `/tpaaccept` | jogador |
+| `essentialsplus.tpadeny` | Players | `/tpadeny` | jogador |
+| `essentialsplus.kit.self` | Players | `/kitlist`, `/kitver` | jogador |
+| `essentialsplus.kit.<kit>` | Players | Claim the kit (same as `imperiumessentials.kit.<kit>`) | jogador |
+| `essentialsplus.nick.self` | Players | `/nick` | jogador |
+| `essentialsplus.realname` | Players | `/realname` | jogador |
+| `essentialsplus.seen` | Players | `/seen` | jogador |
+| `essentialsplus.near` | Players | `/near` | jogador |
+| `essentialsplus.heal.self` | Players | `/heal` | jogador |
+| `essentialsplus.afk.self` | Players | `/afk` | jogador |
 
 **Kit access:** `essentialsplus.kit.<kit>` or `imperiumessentials.kit.<kit>`, **or** the kit's minimum rank
 (`imperiumessentials.rank.<id>`), **or** the extra permission set in the editor. A new kit is staff-only until it gets a rank or a
@@ -360,7 +399,8 @@ filled in, otherwise off — and writes the value to the file. Nothing changes f
 4. If you use EssentialsPlus: turn its economy off (`economy.enabled = false`) and put in `disabledCommands` the commands this plugin
    should take over.
 5. Start the server; `config.json` and `vantagens.json` are created in `mods/ImperiumHub_ImperiumEssentials/`.
-6. Give the `essentialsplus.*` nodes to players and the `imperiumessentials.*` nodes to staff.
+6. Give the `essentialsplus.*` nodes to players and give staff the `imperiumessentials.<node>` nodes one by one (table above) — **no
+   wildcard** (`*` or `imperiumessentials.*`). The OWNER level comes only from the groups in `gruposDono` (empty = nobody above admins).
 7. Adjust `vantagens.json`, `teleporte.mundosSoPortal` and `teleporte.mundosFechados` to your server, through the Settings screen or
    in the file + `/essadm recarregar`.
 
@@ -428,6 +468,12 @@ database, pending operations and latest warnings/errors (details only with `impe
 - **How do I change the list key?** In the game's control settings; the default is F6.
 
 ## Version history
+- **1.9.1** (2026-12-27) — OWNER only from the `gruposDono` groups (never from a permission/wildcard); vanish does not leak in `/tphere`, `/spawn <nick>` and `/tp a b`; safe mode also when turning the whitelist off; a ban swap that fails without restoring blocks the account from joining.
+- **1.9.0** (2026-12-27) — OWNER > ADMIN > moderation hierarchy (`imperiumessentials.dono`); ban swaps never leave the player unbanned; staff teleport respects closed worlds, portals, combat and vanish; `/tp x y z` with safe ground; safe mode on admin actions; mute lookup error = blocked; migrator credits only when confirmed (`--forcar` redoes) and backs up kits; chat uses the Core filter's cleaned text.
+- **1.8.0** (2026-12-27) — `/equipe` (native ban/whitelist by name, backup, TPS per world, player actions, vanish, buttons) and `/bastao`.
+- **1.7.0** (2026-12-26) — Essentials owns `/spawn` and `/tp` (layered and first-join spawn); `/back <type>` (death VIP-only; never into a closed world); optional teleport cost (shown = charged); EssentialsPlus and AdminUI migrator (`/essmigrar`); MOTD, rules, announcements with an audience, AFK without kicks; `/modlist`; `/admin` index; bans and mutes keep applying even if a module fails.
+- **1.6.0** (2026-12-26) — isolated modules (a failing module turns off alone; the economy never goes down); whole values only, shown = debited; chat channel for other plugins (`ApiEssentials.canalDoChat`); per-kit/warp/rank permissions in autocomplete.
+- **1.5.0** (2026-12-26) — balance on the scoreboard and in texts without PlaceholderAPI (ImperiumCore engine + BetterScoreBoard registry); single Filter antispam on all chat, by account; permissions in LuckPerms autocomplete. Requires ImperiumCore 1.5.2+.
 - **1.4.7** (23/12/2026) — configurable currency: amounts use the config `economia.simbolo` (factory `$`, name `Moeda`/`Moedas`) and the ImperiumCore 1.4.4+ separators; `/essadm status` and `reload` in the requester's language; generic factory levels, prefix and `mundosSoPortal`.
 - **1.4.6** (2026-12-23) — truly optional database: `banco.ligado` (default `false`; an old config decides on its own and keeps what it
   used); requires ImperiumCore 1.4.3+; works on a server without VaultUnlocked.

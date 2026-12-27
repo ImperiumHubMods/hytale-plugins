@@ -1,12 +1,15 @@
 ![](banner.png)
 
-**[⬇️ Download (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumLive-1.0.4)** · **[⬇️ Download on CurseForge](https://www.curseforge.com/hytale/mods/imperiumlive)** · [💬 Help on Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+**[⬇️ Download on CurseForge](https://www.curseforge.com/hytale/mods/imperiumlive)** · [💬 Help on Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Report an issue](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
 
 [Português](README.md) · **English** · [All plugins](../README.en.md)
 
 # ImperiumLive — automatic camera for live streams
 
-> Version 1.0.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> ⚠️ **This plugin is now part of ImperiumDiscord.** Everything described here ships inside **ImperiumDiscord 1.3.3** (or newer) and
+> this separate jar no longer gets updates. Install only ImperiumDiscord and remove `ImperiumLive` from the `mods/` folder — your configuration keeps working.
+
+> Version 1.1.1 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumLive turns a staff account into a streaming camera. When turned on, the account enters Hytale's native spectator mode (the same one used by `/spectate`), becomes invisible to players and follows a randomly picked player in third person. Every interval (60 s by default) the camera switches to another player, if there is one.
@@ -161,6 +164,8 @@ To disable: `"ligado": false` in `espelho.json` (or delete the file). The startu
 **I removed the plugin with the live mode on and the account stayed in spectator.** Turn the live mode off before removing the plugin; if you already removed it, leave spectator mode with the game's own `/spectate`.
 
 ## Version history
+- **1.1.1** (2026-12-26) — with the module off or broken, `/live` answers "module off"; old jar checked before setup. Ships in ImperiumDiscord 1.3.1.
+- **1.1.0** (2026-12-26) — Live now ships **inside ImperiumDiscord 1.3.0** (module; do not install a separate jar). Same folder (`mods/ImperiumHub_ImperiumLive/`), same config, commands, permissions and texts; turn it on/off with `modulos.live.ligado` in the ImperiumDiscord config. With the old jar installed, the module waits for you to remove it.
 - **1.0.4** (2026-12-23) — tour center empty by default (`passeio.x/y/z` = `null` → spawn of the tour world); status, reload and point texts in the viewer's language; `en-US.lang` truly translated.
 - **1.0.3** (2026-12-23) — neutral camera subtitle (`hud.sub`) by default: "Live broadcast" (your server's name goes in `idiomas/`).
 - **1.0.2** (2026-12-23) — options editable from the ImperiumCore 1.4+ settings panel.

@@ -1,5 +1,17 @@
 # Changelog — ImperiumEspaco
 
+## 1.3.0 — Português
+- **Agora é módulo do ImperiumPortal 2.3.0** (não há mais jar próprio): instale o `ImperiumPortal-2.3.0.jar` e tire o
+  `ImperiumEspaco-1.2.3.jar`. Pasta `mods/ImperiumHub_ImperiumEspaco/`, permissões, textos e espaços continuam os mesmos.
+- **Proteção completa da ilha:** além de colocar, quebrar e usar, o visitante também não usa balde, não colhe, não gira bloco, não monta,
+  não empurra, e explosão ou fluido correndo não estragam a ilha (proteção única do ImperiumCore).
+
+## 1.3.0 — English
+- **Now a module of ImperiumPortal 2.3.0** (no standalone jar): install `ImperiumPortal-2.3.0.jar` and remove `ImperiumEspaco-1.2.3.jar`.
+  Folder `mods/ImperiumHub_ImperiumEspaco/`, permissions, texts and spaces are unchanged.
+- **Full island protection:** besides placing, breaking and using, visitors can't use buckets, harvest, rotate blocks, mount or push,
+  and explosions or flowing fluids don't damage the island (ImperiumCore single protection).
+
 ## 1.2.3 — Português
 - Primeira versão pública (com o aviso de licença `LICENSE.txt` dentro do jar).
 - Ilha privada para cada jogador autorizado, num mundo à parte, vazio e protegido (sem PvP, criaturas ou dano de queda).

@@ -6,7 +6,7 @@
 
 # ImperiumClas — Declared Clan Wars, with time windows, banner sieges and prestige
 
-> Version 1.2.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.6.2 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 ImperiumClas turns **SimpleClaims** clans into factions that can **declare war** on each other. The leader declares (paying a cost),
@@ -257,6 +257,12 @@ every 10 s (leaving and being kicked can't be told apart); invites, roles and gr
 - **Rewards weren't paid.** Without ImperiumEssentials 1.4.2+ they stay stored; staff pay them later in `/guerraadm` › Stored rewards.
 
 ## Version history
+- **1.6.2** (2026-12-27) — final fix: a war attacker standing in a third clan's land is blocked too (land checked at both positions); closed protection cancels damage only inside the land/regions of the read-only copy; item drop/grab follow Regions when closed; camelCase graves, the "closed" preset keeps entry closed, per-player rule for tamed damage.
+- **1.6.1** (2026-12-27) — re-review: during a war, a player inside a region with PvP denied (spawn) can neither hit nor be hit (both positions count); with land or Regions in error, PvP, fall, mobs and entry are closed too (not only blocks); an old `nucleo.json` restarts everyone's abandonment clock; owners can change PvP, friendly fire, entry and `tamed_damage` in the menu (locked by permission); expired temporary members no longer count for alliances; graves also recognised by camelCase, digits and plurals; clan chat closed without the Core filter; per-player password attempt cap.
+- **1.6.0** (2026-12-27) — security review: flags really apply (PvP at both positions, fall, mobs, tamed, entry, drop/grab); flags the game cannot control are no longer offered; abandonment counts only server-up time and is capped; graves are never chests; party password hashed outside the lock; chunk limit from the owner permission (up to 100,000 with ImperiumCore 1.5.6; above 1000 only round numbers); fail-closed with `ligado: "nao"` without the old mod; importers repeatable and never half-applied. Requires ImperiumCore 1.5.6+.
+- **1.5.0** (2026-12-27) — in-game screens: "My land" with 7 tabs (Visitors, Members/Roles, Player, Chests, Items, Creatures, Environment) with locks and reasons, presets, copy and undo, plus the clickable chunk map (left claims, right releases); party screen (invite, browser, HUD with health/distance sent only on change, ping on map and compass for 30 s, party PvP switch, stats and 10 milestones, ranking); Regions screen with flags and a wand mode (no item); clan disbanded after 90 days of owner inactivity (warning 7 days before) and temporary clan members; party XP shared through RPGLeveling (R19: split × size bonus); private chat filtered by ImperiumCore 1.5.5 `Texto.filtrarChat` when present (fail-closed if incompatible); old SimpleClaims JSON importer; messages in en-US.
+- **1.4.0** (2026-12-27) — complete own clan/land/party system + **Regions** module (ex-WorldProtect); `/clas`, `/grupo`, `/regiao` (`/rg`) commands; land menu with locks and presets; alliances only when both sides accept; private clan/party chat; SimpleClaims and WorldProtect importers (SimpleClaims database read with SimpleClaims' own driver, only during the import; preview first, nothing partial); the owner's machine works on its own land (requires ImperiumCore 1.5.3); wars read the own core; ImperiumTerreno 1.4.0 becomes a module and no longer requires SimpleClaims.
+- **1.3.0** (2026-12-26) — own clan/land/party core (turns on without SimpleClaims), party XP split with bonus, PartyPro importer, permissions in autocomplete.
 - **1.2.4** (2026-12-23) — server currency through ImperiumCore 1.4.4 (no fixed "R$"); `zonasSemGuerra` empty by default; `/guerraadm status` and `recarregar` in the reader's language.
 - **1.2.3** (23/12/2026) — truly optional database (`banco.ligado`, default `false`; old configs migrate on their own); requires
   ImperiumCore 1.4.3+; nothing from the origin server in the texts.

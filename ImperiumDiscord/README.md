@@ -6,7 +6,7 @@
 
 # ImperiumDiscord — ponte completa entre o servidor e o Discord
 
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> Versão 1.3.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 O ImperiumDiscord liga o seu servidor a um servidor do Discord através de um **robô seu**, sem biblioteca pesada (API REST e Gateway
@@ -79,14 +79,14 @@ mais — e o idioma do jogo de quem vê.
 O console pode usar todos os comandos de administração. O Tab completa cada parte (tipos de teste, canais e nicks online).
 
 ## Permissões
-| Nó | Quem deve ter | O que libera |
-|---|---|---|
-| `imperiumdiscord.vincular` | Todos os jogadores | `/discord vincular` |
-| `imperiumdiscord.confirmar` | Todos os jogadores | `/discord confirmar` |
-| `imperiumdiscord.desvincular` | Todos os jogadores | `/discord desvincular` |
-| `imperiumdiscord.convite` | Todos os jogadores | `/discord convite` |
-| `imperiumdiscord.admin` | Administradores | `/discordadm` e o painel de admin; desvincular mesmo com `permitirDesvincular` desligado |
-| `imperium.ver-invisiveis` | Equipe | Ver jogadores invisíveis (/vanish do EssentialsPlus) nas listas e sugestões de nick (nó comum aos plugins Imperium) |
+| Nó | Quem deve ter | O que libera | Pacote |
+|---|---|---|---|
+| `imperiumdiscord.vincular` | Todos os jogadores | `/discord vincular` | jogador |
+| `imperiumdiscord.confirmar` | Todos os jogadores | `/discord confirmar` | jogador |
+| `imperiumdiscord.desvincular` | Todos os jogadores | `/discord desvincular` | jogador |
+| `imperiumdiscord.convite` | Todos os jogadores | `/discord convite` | jogador |
+| `imperiumdiscord.admin` | Administradores | `/discordadm` e o painel de admin; desvincular mesmo com `permitirDesvincular` desligado | admin |
+| `imperium.ver-invisiveis` | Equipe | Ver jogadores invisíveis (/vanish do EssentialsPlus) nas listas e sugestões de nick (nó comum aos plugins Imperium) | moderador |
 
 ## Configuração
 Arquivo: `mods/ImperiumHub_ImperiumDiscord/config.json`. O **token do robô** fica num arquivo separado na mesma pasta (`arquivoToken`,
@@ -102,6 +102,8 @@ padrão `token.txt`), nunca no `config.json`: proteja-o e não o publique. Recar
 | `convite` | vazio | Link de convite mostrado no `/discord convite` |
 | `permitirTestes` | `false` | Libera `/discordadm testepresente` (deixe `false` em produção) |
 | `canais.chat` / `conquistas` / `status` / `console` / `online` / `registro` | vazio | IDs dos canais (vazio = recurso desligado) |
+| `canais.alertas` | vazio | Canal de alertas da equipe (Moderação, anticheat, sentinela, tradução desligada). Só aviso, nunca ban, sem IP. Vazio = alertas só no log. Fica quieto se o ImperiumCore já usa o webhook `alertaDiscordWebhook` |
+| `modulos.live.ligado` | `true` | Liga o módulo Live (câmera de live) dentro deste jar; vale no próximo reinício |
 | `cargos.vinculado` | vazio | Cargo de quem vinculou |
 | `cargos.ranks` / `cargos.grupos` | `{}` | Rank → cargo e grupo de permissão → cargo |
 | `cargos.apelidoIgualAoNick` | `true` | Troca o apelido no Discord pelo nick do jogo |
@@ -109,7 +111,7 @@ padrão `token.txt`), nunca no `config.json`: proteja-o e não o publique. Recar
 | `chat.jogoParaDiscord` / `discordParaJogo` | `true` / `true` | Sentidos do chat |
 | `chat.soVinculadoFala` | `true` | Do Discord para o jogo só fala quem vinculou (deixe ligado) |
 | `chat.maxCaracteres` | `256` | Tamanho máximo de uma mensagem do Discord no jogo (16–1000) |
-| `chat.aceitarCanceladoPeloEssentials` | `true` | Leva ao Discord a mensagem que o EssentialsPlus reformatou (menos de silenciados) |
+| `chat.aceitarCanceladoPeloEssentials` | `true` | Sem efeito desde a 1.3.2: mensagem cancelada (clã, grupo, /mute) nunca vai ao Discord |
 | `avisos.entrada` / `saida` / `primeiraVez` / `morte` | `true` | Avisos de presença |
 | `avisos.ligou` / `desligou` / `statusNoChat` | `true` | Servidor ligou/desligou (e também no canal de chat) |
 | `avisos.rankup` | `false` | Anúncio próprio de rank (desligado para não sair em dobro com os comandos do Rankup) |
@@ -180,7 +182,7 @@ apague o arquivo). O log da partida diz se o espelho ligou.
 
 **Exigências (obrigatório)**
 - Hytale `>=0.8.0 <0.9.0` (testado no servidor 0.8.3) · Java 25.
-- **ImperiumCore** `>=1.3.3` (1.4+ para o painel de configurações).
+- **ImperiumCore** `>=1.5.5`.
 - Um robô do Discord seu, com a **Message Content Intent** ligada no portal de desenvolvedores. Sem ela, o chat Discord → jogo e os
   comandos do console ficam desligados; o resto (avisos, contador, cargos, vínculo por mensagem privada) funciona.
 
@@ -199,7 +201,7 @@ apague o arquivo). O log da partida diz se o espelho ligou.
 1. Crie um aplicativo e um robô no portal de desenvolvedores do Discord, ligue a **Message Content Intent** (Bot › Privileged Gateway
    Intents) e convide o robô ao seu servidor do Discord.
 2. Pare o servidor do jogo.
-3. Coloque `ImperiumCore` e `ImperiumDiscord-1.2.2.jar` em `mods/`.
+3. Coloque `ImperiumCore` (1.5.5+) e `ImperiumDiscord-1.3.3.jar` em `mods/`. Se você usava o `ImperiumLive` à parte, tire o jar dele: o Live já vem dentro (mesma pasta e config).
 4. Suba o servidor; o `config.json` é criado em `mods/ImperiumHub_ImperiumDiscord/`.
 5. Grave o token do robô em `mods/ImperiumHub_ImperiumDiscord/token.txt` (acesso restrito) e preencha `servidor`, `convite`, os IDs dos
    canais e dos cargos, pela tela de Configurações (Core 1.4+) ou no `config.json`.
@@ -252,6 +254,10 @@ sobrescrito, até você consertar e usar `/discordadm recarregar`.
 - **Dá para ganhar o presente de vínculo duas vezes?** Não: ele é único por conta do jogo e por conta do Discord.
 
 ## Histórico de versões
+- **1.3.3** (27/12/2026) — voto de jogador desconhecido sai sem o nome enquanto houver invisível ainda não conhecido pelo nick; limite de alertas também por alerta (3/min), para um jogador em laço não calar o de outro; aviso no log com o chat do Reino desligado; nada de disco na thread do jogo.
+- **1.3.2** (27/12/2026) — invisível fora também dos avisos de morte (quem mata invisível não é citado), subida de rank (os cargos continuam sincronizando) e voto (online ou offline). Mensagem cancelada (chat de clã/grupo, /mute) nunca vai ao Discord. Exige ImperiumCore 1.5.5+.
+- **1.3.1** (26/12/2026) — só o **chat Geral** vai ao Discord, pelo canal que o ImperiumEssentials 1.6.0+ marca (o Comércio não vaza; o /ignore de alguém não cala o outro; sem o Essentials o chat não vai). Invisível fora dos avisos; masmorra em grupo = um aviso. IP nunca vai ao Discord (nem com cor no meio, nem digitado no chat). Limite de 5 avisos públicos e 20 alertas por minuto. Canal de alertas acompanha o webhook do Core sem recarregar. Live 1.1.1: `/live` responde "módulo desligado" quando o módulo caiu.
+- **1.3.0** (26/12/2026) — o **Live virou módulo deste jar** (um jar a menos; pasta, comandos, permissões e textos do Live não mudam; `modulos.live.ligado` liga/desliga; com o jar antigo do Live instalado o módulo fica desligado até você tirá-lo). Só o **chat geral** vai ao Discord (chat de grupo, clã, equipe ou comércio nunca). **Canal de alertas da equipe** (`canais.alertas`): Moderação, anticheat, sentinela de permissões e tradução desligada — só aviso, nunca ban, sem IP; se o ImperiumCore já manda os alertas pelo webhook, este canal fica quieto (sem alerta em dobro). Avisos de **chefe e masmorra pelos eventos do ImperiumCore**, com o mundo onde foi. Rede caindo: espera cresce até 15 min (sem martelar o Discord nem o log). Invisível lido do ImperiumCore. Todas as permissões aparecem no autocompletar do LuckPerms desde o boot. API pública `AvisosDiscord.publico` para outros plugins mandarem aviso (ex.: Fenda do Reino). Exige ImperiumCore 1.5.2+.
 - **1.2.3** (23/12/2026) — status do ADM (motivo do robô desligado) e exemplos do `/discordadm testar` nos dois idiomas.
 - **1.2.2** (23/12/2026) — textos e valores padrão neutros, sem o nome do servidor de origem (o seu vai no config e em `idiomas/`).
 - **1.2.1** — opções editáveis no painel de configurações do ImperiumCore 1.4+.
@@ -272,7 +278,7 @@ Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qual
 |---|---|---|
 | <img src="../ImperiumAventura/icone.png" alt="" width="32"> | [ImperiumAventura](../ImperiumAventura/README.md) | Masmorra sem fim e caçada às criaturas de elite. |
 | <img src="../ImperiumClas/icone.png" alt="" width="32"> | [ImperiumClas](../ImperiumClas/README.md) | Guerra de clãs. |
-| <img src="../ImperiumLive/icone.png" alt="" width="32"> | [ImperiumLive](../ImperiumLive/README.md) | Câmera automática para transmissões ao vivo. |
+| <img src="../ImperiumLive/icone.png" alt="" width="32"> | [ImperiumLive](../ImperiumLive/README.md) | Migrado: agora vem dentro do ImperiumDiscord. |
 | <img src="../ImperiumRankup/icone.png" alt="" width="32"> | [ImperiumRankup](../ImperiumRankup/README.md) | Ranks e prestígios com requisitos configuráveis. |
-| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.md) | API segura para agentes de IA da equipe. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.md) | Migrado: agora vem dentro do ImperiumRegistro. |
 | <img src="../ImperiumVotos/icone.png" alt="" width="32"> | [ImperiumVotos](../ImperiumVotos/README.md) | Recompensas por voto em listas de servidores. |

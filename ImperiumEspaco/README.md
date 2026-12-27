@@ -1,12 +1,15 @@
 ![](banner.png)
 
-**[⬇️ Baixar (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumEspaco-1.2.3)** · **[⬇️ Baixar no CurseForge](https://www.curseforge.com/hytale/mods/imperiumespaco)** · [💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+**[⬇️ Baixar no CurseForge](https://www.curseforge.com/hytale/mods/imperiumespaco)** · [💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
 
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumEspaco — ilha privada para cada jogador, num mundo à parte
 
-> Versão 1.2.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> ⚠️ **Este plugin agora faz parte do ImperiumPortal.** Tudo o que está descrito aqui vem dentro do **ImperiumPortal 2.4.2** (ou mais novo) e
+> este jar separado não recebe mais atualizações. Instale só o ImperiumPortal e remova o `ImperiumEspaco` da pasta `mods/` — a configuração continua valendo.
+
+> Versão 1.3.0 (módulo do ImperiumPortal 2.3.0) · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
 
 ## O que faz
 
@@ -184,6 +187,7 @@ O plugin grava na **auditoria central do ImperiumCore** (consulta em `/auditoria
 **Apaguei o espaço de um jogador. A ilha some?** Não: só o registro é apagado. Se ele criar de novo, nasce outra ilha.
 
 ## Histórico de versões
+- **1.3.0** (26/12/2026) — vira módulo do ImperiumPortal 2.3.0; ilha protegida também contra balde, colheita, girar, montar, empurrar e explosão.
 - **1.2.3** (23/12/2026) — moeda do ImperiumCore 1.4.4 (sem "R$" fixo no código).
 
 - **1.2.2** (23/12/2026) — aviso de licença (`LICENSE.txt`, pt/en) dentro do jar; nada muda no jogo.

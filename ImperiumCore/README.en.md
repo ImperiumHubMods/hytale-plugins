@@ -6,7 +6,7 @@
 
 # ImperiumCore — base of the ImperiumHub plugins, with admin panel and central audit log
 
-> Version 1.4.4 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
+> Version 1.5.8 · Hytale >=0.8.0 <0.9.0 (tested on 0.8.3) · Java 25 · Author: ImperiumHub
 
 ## What it does
 
@@ -85,6 +85,14 @@ None.
 | `/imperiumcore idioma lista` | Available plugins and languages | `imperiumcore.admin` |
 | `/imperiumcore idioma exportar <plugin>` | Creates the translation template for that plugin | `imperiumcore.admin` |
 | `/imperiumcore idioma conferir <plugin> <code>` | Checks a translation (missing, extra, wrong placeholders) | `imperiumcore.admin` |
+| `/imperiumcore interacoes` | Who owns each `CI_*` and `Imperium*` interaction (warns when another mod took one of our names) | `imperiumcore.admin` |
+| `/imperium placeholders` · `list` · `parse <me\|nick> <text>` · `reload` · `version` | Our placeholders (no argument opens the screen). `/papi` does the same when PlaceholderAPI is not installed | `imperiumcore.placeholders.admin` |
+| `/imperium desempenho [status\|zerar]` | TPS and tick time per world and the cost of plugin tasks | `imperiumcore.desempenho` |
+| `/imperium pacotes [status\|entradas\|medir <s>\|parar\|zerar]` | Measures packets and joins (only measures) | `imperiumcore.pacotes` |
+| `/imperium modulos status\|ligar\|desligar <module>` | Core modules (Filtro, Idioma, Interações, Pacotes) | `imperiumcore.admin` |
+| `/imperium migrador status\|previa\|aplicar <migrator>` | Data migration from old plugins: preview first, apply after | `imperiumcore.migrador` |
+| `/imperium licenca status\|recarregar` | State of the offline license for premium features | `imperiumcore.licenca.admin` |
+| `/imperium preferencias` | Your preferences | every player |
 | `/imperiumconfig` | Opens the Settings screen | `imperiumcore.config` |
 | `/imperiumconfig lista` · `ver <Plugin[/file.json]>` | Lists plugins / shows options | `imperiumcore.config` |
 | `/imperiumconfig definir <Plugin> <option> <value>` | Changes an option | `imperiumcore.config.editar` (or `.editar.<plugin>`) |
@@ -112,6 +120,12 @@ The console can use every command.
 | `imperiumcore.permissoes` | Staff | Permissions screen and command (grant/remove also needs the LuckPerms permission) |
 | `imperiumcore.auditoria` | Administrators | `/auditoria` screen and command, and health details on the other plugins' screens |
 | `imperiumcore.auditoria.operacoes` | Administrators | Finish, undo and release pending operations |
+| `imperiumcore.placeholders.admin` | Admins | `/imperium placeholders` (and `/papi` without PlaceholderAPI) |
+| `imperiumcore.desempenho` | Admins | `/imperium desempenho` and the Performance screen |
+| `imperiumcore.pacotes` | Admins | `/imperium pacotes` and the Packets/Join screen |
+| `imperiumcore.migrador` | Admins | `/imperium migrador` |
+| `imperiumcore.licenca.admin` | Server owner | `/imperium licenca` |
+| `imperiumcore.spawn.construir` | Build team | Building inside the protected spawn area |
 
 ## Configuration
 
@@ -130,6 +144,8 @@ Folder: `mods/ImperiumHub_ImperiumCore/` (created on first boot). Almost everyth
 | `luckPermsObrigatorio` | `false` | `true` = plugins' security decisions refuse when LuckPerms is not present |
 | `moeda.simbolo` | empty | Money symbol in every Imperium plugin. Empty = automatic: ImperiumEssentials' `economia.simbolo`, else the VaultUnlocked provider's, else `$` |
 | `moeda.separadorMilhar` · `moeda.separadorDecimal` | empty | Empty = automatic (`.` and `,` with `R$`; `,` and `.` otherwise) |
+| `teleporte.cobrar` | `false` | Turns teleport charging on. Off means no teleport costs anything |
+| `teleporte.custos` | 0 everywhere | Whole-number cost per type (`spawn`, `home`, `tpa`, `warp`, `rtp`, `back`); 0 or negative = free |
 
 The default post-boot entry fixes a known problem: shops that look for the economy before it is registered.
 
@@ -202,7 +218,7 @@ and dashboards. The file is still the source of truth: the game never depends on
 ## Installation
 
 1. Stop the server.
-2. Copy `ImperiumCore-1.4.3.jar` into the `mods/` folder.
+2. Copy `ImperiumCore-1.5.8.jar` into the `mods/` folder. If you had `ImperiumFiltro` or `ImperiumIdioma` installed separately, remove their jars: they now come inside the Core (folder, config and permissions stay the same). If you forget, nothing breaks: the module waits, turned off, until you remove the old jar.
 3. (Optional) Install LuckPerms and VaultUnlocked.
 4. Install the Imperium plugins you want.
 5. Start the server; the `mods/ImperiumHub_ImperiumCore/` folder is created.
@@ -247,6 +263,16 @@ on purpose: nobody with `config.editar` can grant themselves access by hiding a 
 **Does it work without VaultUnlocked and LuckPerms?** Yes. Without them the economy shows as missing and Hytale's own groups are used.
 
 ## Version history
+- **1.5.8** — chat filter: letters from other alphabets that imitate ours, fake dots and invisible spaces no longer hide an address; every official domain recognized; fewer false positives on "word.Word"; the area mark with ore never expires and a forward date jump does not erase marks.
+- **1.5.7** — chat filter: disguised addresses (glued underscore, full-width letters, fake dots like 。, .de/.us and other domains) become [link]; the placed-block record no longer marks areas forever (the mark expires after 30 days without activity, configurable) and does not grow past the chosen limit.
+- **1.5.6** — chat filter: an address hidden behind colour codes or glued to punctuation no longer slips through; number-by-permission accepts wide ranges (e.g. chunk limits up to 100 000) without flooding the permission plugin.
+- **1.5.5** — saved placed blocks no longer turn natural after a restart with a full record; deliberately filling the record only pushes out your own filler; chat filter in the Core (no colours, links or invisible characters, one anti-spam for every channel); protection tells rule from failure; the player bond lists each tie separately.
+- **1.5.4** — placed blocks no longer turn natural when the record is full (the area that leaves keeps a marker; ore leaves last; compact record of up to 5 million blocks, cleaned in the background without stalling the world); machine owner marks expire and are cleaned, with a warning near the limit; long names no longer break the file; each plugin can host its own modules.
+- **1.5.3** — placed blocks are still recognised after a restart (record saved to disk, with a memory limit that drops only the least used areas); protection knows who owns a machine that changes a block with no player (with no known owner, it stays blocked).
+- **1.5.2** — the amount shown is always the amount charged: whole values show ",00" and, if a charge has cents, the cents are shown (before, the display dropped them).
+- **1.5.1** — money always whole with ",00"; warning for a numbered permission out of range; teleport charging in the config (off); anti-spam in the Filtro module; "only with the mod" license.
+- **1.5.0** — Filtro and Idioma become Core modules (one jar less each, with a switch per module); protection in one single place (block, fluid, fire); our own placeholders with `/papi` as a fallback; `/imperium desempenho`, `/imperium pacotes`, offline license and player preferences; safer saving (`.bak`, quarantine); `CI_*` interactions replacing CheeInteracts; pt-PT clients get pt-BR.
+
 - **1.4.4** — single currency (`moeda.*`, `Moeda.formatar`) for every plugin, no fixed "R$"; each plugin's `banco.ligado` switch on the Settings screen; `/imperiumcore status`, `recarregar` and `grupos` in both languages.
 
 - **1.4.3** — centralized optional database: `banco.ligado` (true/false) in each plugin; turned off never connects. License notice (`LICENSE.txt`) inside the jar.
@@ -272,17 +298,17 @@ Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale se
 | <img src="../ImperiumClas/icone.png" alt="" width="32"> | [ImperiumClas](../ImperiumClas/README.en.md) | Clan wars. |
 | <img src="../ImperiumCompeticao/icone.png" alt="" width="32"> | [ImperiumCompeticao](../ImperiumCompeticao/README.en.md) | 1v1 PvP colosseum, seasons and events. |
 | <img src="../ImperiumDiscord/icone.png" alt="" width="32"> | [ImperiumDiscord](../ImperiumDiscord/README.en.md) | Chat and announcements between server and Discord. |
-| <img src="../ImperiumEspaco/icone.png" alt="" width="32"> | [ImperiumEspaco](../ImperiumEspaco/README.en.md) | Private island for each player. |
+| <img src="../ImperiumEspaco/icone.png" alt="" width="32"> | [ImperiumEspaco](../ImperiumEspaco/README.en.md) | Migrated: now ships inside ImperiumPortal. |
 | <img src="../ImperiumEssentials/icone.png" alt="" width="32"> | [ImperiumEssentials](../ImperiumEssentials/README.en.md) | Essential commands: economy, homes, warps, kits, punishments. |
-| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.en.md) | Removes repeated harmless warnings from the console. |
+| <img src="../ImperiumFiltro/icone.png" alt="" width="32"> | [ImperiumFiltro](../ImperiumFiltro/README.en.md) | Migrated: now ships inside ImperiumCore. |
 | <img src="../ImperiumForja/icone.png" alt="" width="32"> | [ImperiumForja](../ImperiumForja/README.en.md) | Tools and weapons that level up with use. |
 | <img src="../ImperiumFrascos/icone.png" alt="" width="32"> | [ImperiumFrascos](../ImperiumFrascos/README.en.md) | Store and transfer XP between skills (MMOSkillTree). |
 | <img src="../ImperiumGeradores/icone.png" alt="" width="32"> | [ImperiumGeradores](../ImperiumGeradores/README.en.md) | Creature drop generators, lag-free. |
 | <img src="../ImperiumGuarda/icone.png" alt="" width="32"> | [ImperiumGuarda](../ImperiumGuarda/README.en.md) | Escalating punishments, no-fly zones and combat tag. |
 | <img src="../ImperiumHistoria/icone.png" alt="" width="32"> | [ImperiumHistoria](../ImperiumHistoria/README.en.md) | Story with NPCs, guild and professions. |
-| <img src="../ImperiumIdioma/icone.png" alt="" width="32"> | [ImperiumIdioma](../ImperiumIdioma/README.en.md) | Server console in Portuguese. |
+| <img src="../ImperiumIdioma/icone.png" alt="" width="32"> | [ImperiumIdioma](../ImperiumIdioma/README.en.md) | Migrated: now ships inside ImperiumCore. |
 | <img src="../ImperiumInvasao/icone.png" alt="" width="32"> | [ImperiumInvasao](../ImperiumInvasao/README.en.md) | Scheduled cooperative boss fight. |
-| <img src="../ImperiumLive/icone.png" alt="" width="32"> | [ImperiumLive](../ImperiumLive/README.en.md) | Automatic camera for live streams. |
+| <img src="../ImperiumLive/icone.png" alt="" width="32"> | [ImperiumLive](../ImperiumLive/README.en.md) | Migrated: now ships inside ImperiumDiscord. |
 | <img src="../ImperiumMercador/icone.png" alt="" width="32"> | [ImperiumMercador](../ImperiumMercador/README.en.md) | Chest that sells its contents at shop price. |
 | <img src="../ImperiumMissoes/icone.png" alt="" width="32"> | [ImperiumMissoes](../ImperiumMissoes/README.en.md) | Daily reward, quests and season pass. |
 | <img src="../ImperiumPortal/icone.png" alt="" width="32"> | [ImperiumPortal](../ImperiumPortal/README.en.md) | Safe random teleport by level. |
@@ -295,6 +321,6 @@ Copyright © 2026 ImperiumHub. All rights reserved. Free to use on any Hytale se
 | <img src="../ImperiumTerreno/icone.png" alt="" width="32"> | [ImperiumTerreno](../ImperiumTerreno/README.en.md) | Extra options for claims (SimpleClaims). |
 | <img src="../ImperiumTesouros/icone.png" alt="" width="32"> | [ImperiumTesouros](../ImperiumTesouros/README.en.md) | Extra treasure in world chests. |
 | <img src="../ImperiumTumulo/icone.png" alt="" width="32"> | [ImperiumTumulo](../ImperiumTumulo/README.en.md) | Grave that keeps your items on death. |
-| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Secure API for staff AI agents. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.en.md) | Migrated: now ships inside ImperiumRegistro. |
 | <img src="../ImperiumVip/icone.png" alt="" width="32"> | [ImperiumVip](../ImperiumVip/README.en.md) | Timed VIP ranks (LuckPerms). |
 | <img src="../ImperiumVotos/icone.png" alt="" width="32"> | [ImperiumVotos](../ImperiumVotos/README.en.md) | Rewards for server list votes. |

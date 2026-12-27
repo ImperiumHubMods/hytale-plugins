@@ -1,5 +1,21 @@
 # Changelog — ImperiumLive
 
+## 1.1.1 — Português
+- Com o módulo desligado ou com erro, o `/live` responde "módulo desligado" em vez de rodar pela metade. O jar antigo é conferido antes
+  do setup (nunca dois /live). Vem no ImperiumDiscord 1.3.1.
+
+## 1.1.1 — English
+- With the module off or broken, `/live` answers "module off" instead of half-running. The old jar is checked before setup (never two
+  /live). Ships in ImperiumDiscord 1.3.1.
+
+## 1.1.0 — Português
+- Agora é um módulo do ImperiumDiscord 1.3.0 (não é mais um jar separado). Mesma pasta, config, `/live`, permissões e textos; liga e
+  desliga em `modulos.live.ligado` no config do ImperiumDiscord. Com o jar antigo instalado, o módulo fica desligado até ele sair.
+
+## 1.1.0 — English
+- Now a module of ImperiumDiscord 1.3.0 (no longer a separate jar). Same folder, config, `/live`, permissions and texts; turn it on and
+  off with `modulos.live.ligado` in the ImperiumDiscord config. With the old jar installed, the module stays off until it is removed.
+
 ## 1.0.4 — Português
 - Primeira versão pública.
 - Câmera de transmissão com o espectador nativo do Hytale: segue jogadores sorteados em terceira pessoa e troca sozinha a cada intervalo.

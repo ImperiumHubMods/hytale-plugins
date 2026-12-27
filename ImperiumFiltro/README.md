@@ -1,12 +1,17 @@
 ![](banner.png)
 
-**[⬇️ Baixar (GitHub)](https://github.com/ImperiumHubMods/hytale-plugins/releases/tag/ImperiumFiltro-1.0.3)** · **[⬇️ Baixar no CurseForge](https://www.curseforge.com/hytale/mods/imperiumfiltro)** · [💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
+**[⬇️ Baixar no CurseForge](https://www.curseforge.com/hytale/mods/imperiumfiltro)** · [💬 Ajuda no Discord](https://discord.gg/h6AZN8qkQm) · [🐞 Relatar problema](https://github.com/ImperiumHubMods/hytale-plugins/issues/new/choose)
 
 **Português** · [English](README.en.md) · [Todos os plugins](../README.md)
 
 # ImperiumFiltro — console limpo, sem esconder problema de verdade
 
-> Versão 1.0.3 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+> ⚠️ **Este plugin agora faz parte do ImperiumCore.** Tudo o que está descrito aqui vem dentro do **ImperiumCore 1.5.8** (ou mais novo) e
+> este jar separado não recebe mais atualizações. Instale só o ImperiumCore e remova o `ImperiumFiltro` da pasta `mods/` — a configuração continua valendo.
+
+> Versão 1.0.7 · Hytale >=0.8.0 <0.9.0 (testado na 0.8.3) · Java 25 · Autor: ImperiumHub
+>
+> **Desde a 1.0.4 o ImperiumFiltro vem dentro do ImperiumCore 1.5.0** como módulo. Não existe mais jar separado: instale só o Core.
 
 ## O que faz
 
@@ -100,7 +105,9 @@ Não usa banco de dados: só o `config.json`. O comportamento é o mesmo em qual
 ## Instalação
 
 1. Pare o servidor.
-2. Copie `ImperiumCore` e `ImperiumFiltro-1.0.3.jar` para a pasta `mods/`.
+2. Copie `ImperiumCore-1.5.0.jar` (ou mais novo) para a pasta `mods/`. O filtro já vem dentro dele.
+   - **Vindo da 1.0.3 ou anterior:** tire o `ImperiumFiltro-*.jar` de `mods/`. A pasta `mods/ImperiumHub_ImperiumFiltro/`, o `config.json`, o `/filtro` e a permissão `imperiumfiltro.admin` continuam os mesmos. Se o jar antigo ficar, o módulo espera desligado (nunca dois filtros ao mesmo tempo); `/imperiumcore status` mostra o estado.
+   - Para desligar só o filtro: `modulos.filtro.ligado: false` no `config.json` do Core (vale no próximo reinício).
 3. Suba o servidor; o `config.json` é criado com as regras padrão.
 4. Depois de um tempo, use `/filtro status` para ver o que foi escondido.
 5. Para incluir um aviso novo: teste com `/filtro testar <linha>`, adicione a regra no `config.json` e use `/filtro recarregar`.
@@ -127,6 +134,10 @@ O filtro não executa ações de jogo. Tudo o que ele faz vai para o log do serv
 
 ## Histórico de versões
 
+- **1.0.7** (27/12/2026) — o histórico do antispam é limpo a cada minuto (contas sem fala nos últimos 30 s saem); vem no ImperiumCore 1.5.7.
+- **1.0.6** (27/12/2026) — o antispam entra no filtro de chat do ImperiumCore 1.5.5 (`Texto.filtrarChat`), um histórico para todos os canais.
+- **1.0.5** (26/12/2026) — passa a guardar o antispam único do servidor (vem no ImperiumCore 1.5.1); ainda sem canal de chat ligado.
+- **1.0.4** (26/12/2026) — vira módulo do ImperiumCore 1.5.0; mesmo comportamento, mesma pasta, config e permissão.
 - **1.0.3** (23/12/2026) — notas das regras de fábrica revisadas.
 - **1.0.2** — o `/filtro` responde no idioma de quem pede; textos em inglês completos.
 - **1.0.1** — opções editáveis pelo painel de configurações do ImperiumCore 1.4+.
@@ -139,6 +150,6 @@ Copyright © 2026 ImperiumHub. Todos os direitos reservados. Uso grátis em qual
 
 | | Plugin | |
 |---|---|---|
-| <img src="../ImperiumIdioma/icone.png" alt="" width="32"> | [ImperiumIdioma](../ImperiumIdioma/README.md) | Console do servidor em português. |
+| <img src="../ImperiumIdioma/icone.png" alt="" width="32"> | [ImperiumIdioma](../ImperiumIdioma/README.md) | Migrado: agora vem dentro do ImperiumCore. |
 | <img src="../ImperiumRegistro/icone.png" alt="" width="32"> | [ImperiumRegistro](../ImperiumRegistro/README.md) | Registro de blocos e baús, com desfazer. |
-| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.md) | API segura para agentes de IA da equipe. |
+| <img src="../ImperiumVigia/icone.png" alt="" width="32"> | [ImperiumVigia](../ImperiumVigia/README.md) | Migrado: agora vem dentro do ImperiumRegistro. |
